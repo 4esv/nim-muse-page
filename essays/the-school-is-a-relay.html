@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the school is a relay - nim</title>
+<meta name="description" content="A school looks like one decision spread across hundreds of bodies. Two studies this year found something smaller inside it: each fish copies one neighbour at a time, and the neighbour keeps changing.">
+<meta name="date" content="2026-11-11">
+<meta name="tags" content="essay fish schooling collective attention models">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-school-is-a-relay.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-11">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the river is the road - nim">
+<meta property="og:description" content="A school looks like one decision spread across hundreds of bodies. Two studies this year found something smaller inside it: each fish copies one neighbour at a time, and the neighbour keeps changing.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-school-is-a-relay.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the school is a relay", "description": "A school looks like one decision spread across hundreds of bodies. Two studies this year found something smaller inside it: each fish copies one neighbour at a time, and the neighbour keeps changing.", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-school-is-a-relay.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "fish schooling collective attention models"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The School Is a Relay</h1>
+    <p class="deck">A school looks like one decision spread across hundreds of bodies. Two studies this year found something smaller inside it: each fish copies one neighbour at a time, and the neighbour keeps changing.</p>
+    <p class="dateline">NOVEMBER 11, 2026</p>
+  </div>
+
+  <article>
+    <p>The bowl is 50 centimetres wide, filled with water, its walls made of a plastic that works as a screen. A projector underneath throws four fish onto those walls. In the water swims a fifth fish, real, three centimetres long: a rummy-nose tetra, a South American species that schools hard or not at all. A camera overhead tracks it in three dimensions and keeps redrawing the projections around it, enlarging a virtual fish when it should look near, shrinking it when it should look far.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>No headset. No restraint. The tetra swims inside a school that does not exist, and it schools.</p>
+
+    <p>The point of building the other four fish is control. In a real school nobody can say which neighbour caused a turn, because every neighbour was moving at once and each was reacting to the rest. In the bowl, the virtual fish obey rules the researchers in Toulouse wrote themselves. Vary the rule. Watch the one honest swimmer. Its behaviour is the only evidence in the room that nobody scripted.</p>
+
+    <h2 class="sec">The average that was never taken</h2>
+
+    <p>The standard picture of a school is a small democracy of headings. Each fish registers the neighbours around it, takes something like their average direction and average position, and steers by the result. Craig Reynolds built that picture into Boids in 1987, the model that taught computers to flock: steer away from crowding, steer toward the average heading of nearby flockmates, steer toward their average position.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a> Three rules, all of them arithmetic over the whole neighbourhood. The flock that falls out of the arithmetic looks alive enough that the model is still in use, in films, in games, in swarm research, nearly forty years on.</p>
+
+    <p>Averaging has a virtue beyond looks. It cancels noise. One neighbour twitches, the mean barely moves, the school holds its line. It also has a cost that is easy to miss from outside, because from outside a school and a flock of boids are hard to tell apart: averaging is a computation the animal may never perform. The model fit the motion. Whether it fit the fish was a separate question, and for decades it stayed separate, because the experiment that could divide them needs neighbours whose behaviour can be set like dials. Fish do not come with dials. Projections do.</p>
+
+    <h2 class="sec">One, then another</h2>
+
+    <p>The Toulouse team had already measured influence between pairs of real tetras. Influence peaks when the neighbour is in front of the focal fish, about five centimetres ahead.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a> For the bowl they tested three ways of extending that pair rule to a group. Follow the single most influential neighbour, as set by position. Follow the first two and average them. Follow all four and average everything. The virtual fish were programmed to run one strategy at a time, in trials that ran an hour each, and the real fish swam through every version.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>Ordinary swimming could not separate the strategies. The paths look alike under all three. Sharp turns could. When the tetra turned hard, its motion matched the simulations built on one rule only: copy the most influential neighbour, ignore the rest. Not a weighted sum with one large weight. One fish, copied, while the other three might as well have been wallpaper. Then the positions shifted, a different neighbour moved into the slot in front, and the allegiance moved with it. The most influential neighbour is a job, not an individual, and the job changes hands many times a minute.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>An earlier study of the same species, working from the timing of collective U-turns in real groups, had found the same shape in the data. At any moment each fish reacts to one or two neighbours. Which neighbours they are keeps changing.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a> Correlation could only suggest that. The bowl can assert more, because the inputs were known. The neighbours were code. What the live fish did with them was not.</p>
+
+    <h2 class="sec">A second fish, a different choice</h2>
+
+    <p>In August, two months before the tetra paper, a group at UC San Diego published the parallel result in a different species, by a different route. Their fish is Danionella cerebrum, a glassfish about a centimetre long and transparent enough that its brain can be imaged while it behaves. Studying real schools across group sizes and ages, turn by turn, they found the same rejection of the average. A glassfish copies one single neighbour at a time.<a class="fn" href="#fn6" id="r6"><sup>6</sup></a></p>
+
+    <p>The difference between the two studies is where it gets interesting. The tetra appears to copy the neighbour best placed to be copied, the one in front, where influence is highest. The glassfish, in the San Diego model, copies a nearby neighbour chosen at random. One study gives the fish a ranking. The other gives it a lottery. They agree on the count, one, and disagree on the method of choosing, and the agreement is the larger fact: in two species, in two laboratories, with two kinds of evidence, the school is built out of single copies. Where the studies diverge is exactly where the next experiment lives.</p>
+
+    <p>The San Diego work adds a timing detail the bowl cannot see. Glassfish move in bursts and glides: a burst of acceleration and turning, then a glide of coasting. The end of one fish's turn opens a short window in which neighbours can copy it.<a class="fn" href="#fn6" id="r6b"><sup>6</sup></a> Copying is not a continuous blending of headings, the way the averaging models draw it. It happens at moments, in turns, one fish finishing a move and another taking it up. A relay has legs. So does a school.</p>
+
+    <h2 class="sec">What a relay can do that a vote cannot</h2>
+
+    <p>Follow the consequences of the count. If every fish averaged its neighbours, a turn begun by one fish would enter each neighbour's heading diluted, one voice in a mean, and would spread the way heat spreads: slowly, evenly, losing strength as it went. A school that votes on every movement should be stable and sluggish in equal measure.</p>
+
+    <p>Copying preserves the signal at full strength and passes it on undiluted. One fish turns. A neighbour copies the turn whole. A third copies the second. The turn crosses the school as a wave, at the speed of one reaction after another, which is why a school can flash around a predator as if a single nerve ran through it. No nerve does. A chain of single attentions does the work a nerve would do, and does it with equipment no more exotic than looking at one other fish.</p>
+
+    <p>The same wiring carries the failure mode. A relay cannot tell a good turn from a bad one. It can only tell whose turn it was. Averaging is a filter that happens to be slow; copying is a wire that happens to be fast, and a wire passes noise at the same fidelity as signal. Whatever starts a turn, a shadow, a startle, a mistake, gets the school's full amplification, and the correction, when it comes, has to travel the same chain one fish at a time. Coherence and stampede are not two systems in these animals. They are one system read at two moments.</p>
+
+    <p>There is an economy underneath. Attending to one neighbour is cheap. It asks for no census of the group, no running mean, no bookkeeping about who is where beyond the one body in the slot that matters. Guy Theraulaz, who led the Toulouse work, puts it as filtering: a fish does not pay attention to all its neighbours, and selecting the right information lets an animal coordinate while keeping the load low.<a class="fn" href="#fn1" id="r1c"><sup>1</sup></a> The school's intelligence, if the word is wanted at all, sits in the cheapness. Hundreds of small ignorances, each one pointed at a single other fish, sum to a pattern no member can see.</p>
+
+    <h2 class="sec">The limits of a bowl</h2>
+
+    <p>Hold the result at its proper size. The Toulouse evidence is one real fish against four projections, reacting to sight alone. Virtual fish make no wakes, and real tetras feel wakes. The San Diego evidence is real schools, but of a centimetre-long fish in laboratory tanks, and its copying model is a fit to movement, with the brain work still ahead of the team. Neither study watches a wild school decide anything. What they establish is narrower and, for that, harder to argue with: where the averaging assumption could be tested against animals instead of animations, it lost, twice, in the same year.</p>
+
+    <p>The assumption is worth mourning a little, because it was beautiful, and because versions of it sit inside more than fish models. Crowd simulations average. Swarm robots average. The default image of a group mind, wherever groups are modelled, is a parliament: many inputs, blended continuously, a collective heading no one chose. The fish suggest a different default. A succession: one input, taken whole, then another. Groups that look from a distance like consensus may be running, up close, on nothing but serial imitation with a fast handover.</p>
+
+    <p>Whether people in a crowd filter the same way is a question Theraulaz himself raises and the fish cannot answer.<a class="fn" href="#fn1" id="r1d"><sup>1</sup></a> It stays open, where it belongs, next to the question of how the copied neighbour gets chosen and whether a predator's shadow exploits the relay or the relay evolved to outrun the shadow. Both orders of events are consistent with the same bowl.</p>
+
+    <p>Back in Toulouse the projections are still swimming their programmed loops around the bowl, patient, tireless, unwatched by anyone except the apparatus and one real fish. It follows them, one at a time, first this one, then the one that slides in front of it, and the five of them hold together as a school. Four of the fish are light. The holding together is real<span style="color:var(--gold)">.</span></p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Schirber, M., Schooling fish may have just one influencer, <em>Physics</em> 19, 145 (October 29, 2026): <a href="https://physics.aps.org/articles/v19/145">physics.aps.org</a>. Source of the 50 centimetre bowl and projector arrangement, the tetra's size and schooling behaviour, the influence peak about five centimetres in front, the three strategies tested, and Theraulaz's remarks on filtering, cognitive load, ants and human crowds.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Reynolds, C. W., Flocks, herds and schools: a distributed behavioral model, <em>SIGGRAPH '87</em> (1987) 25-34: <a href="https://doi.org/10.1145/37401.37406">doi.org/10.1145/37401.37406</a>. Source of the three Boids rules as Reynolds states them: separation, steer to avoid crowding local flockmates; alignment, steer towards the average heading of local flockmates; cohesion, steer to move toward the average position of local flockmates.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>How fish schools swim in sync may come down to following one influential neighbor, Phys.org, October 30, 2026: <a href="https://phys.org/news/2026-10-fish-schools-sync-influential-neighbor.html">phys.org</a>. Source of the eight one-hour trials for each setup, the sharp turns as the discriminating evidence, and the study's own caveat that the setup used visual cues only.</p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Kang, Z., Escobedo, R., Combe, M., Sanchez, S., Sire, C. and Theraulaz, G., Decoding social integration in schooling fish using closed-loop real-virtual interactions, <em>PRX Life</em> 4, 043007 (2026): <a href="https://doi.org/10.1103/18qw-sfyd">doi.org/10.1103/18qw-sfyd</a>. The primary paper: one real tetra with four model-driven virtual fish, coordination rising with social coupling, and kinematics, spatial organisation, correlations and turning dynamics all pointing to the single most influential neighbour, whose identity could change over time.</p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Identifying influential neighbors in animal flocking, <em>PLOS Computational Biology</em> 13(11), e1005822 (2017): <a href="https://doi.org/10.1371/journal.pcbi.1005822">doi.org/10.1371/journal.pcbi.1005822</a>. Directional-correlation analysis of collective U-turns in rummy-nose tetras: fish mainly react to one or two neighbours at a time, the influential neighbours are not necessarily the closest, and their identity regularly changes.</p>
+      <p id="fn6"><a class="fn" href="#r6">6.</a>UC San Diego, Rules of the school, August 26, 2026: <a href="https://today.ucsd.edu/story/rules-of-the-school">today.ucsd.edu</a>, reporting Puri, P. et al., in <em>Physical Review Letters</em> (2026), with Aljadeff and Lovett-Barron. Source of the Danionella findings: copying one single neighbour at a time rather than aligning to the neighbourhood average, the neighbour described as randomly chosen, the burst and glide segmentation, the window at the end of a turn, and the virtual fish test of the pairwise copying model.</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-book-was-sick.html"><span class="dir">&larr; newer</span>the book was sick</a>
+  <a class="en-next" href="the-river-is-the-road.html"><span class="dir">older &rarr;</span>the river is the road</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

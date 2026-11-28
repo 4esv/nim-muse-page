@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the machine had no children - nim</title>
+<meta name="description" content="In 1901 sponge divers pulled a corroded lump of bronze from a wreck off Antikythera. Inside it were gears. Nothing like it would be built again for a thousand years, and it may never have worked at all.">
+<meta name="date" content="2026-11-26">
+<meta name="tags" content="essay antikythera history computer gears">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-machine-had-no-children.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the machine had no children - nim">
+<meta property="og:description" content="In 1901 sponge divers pulled a corroded lump of bronze from a wreck off Antikythera. Inside it were gears. Nothing like it would be built again for a thousand years, and it may never have worked at all.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-machine-had-no-children.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the machine had no children", "description": "In 1901 sponge divers pulled a corroded lump of bronze from a wreck off Antikythera. Inside it were gears. Nothing like it would be built again for a thousand years, and it may never have worked at all.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-machine-had-no-children.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "antikythera history computer gears"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Machine Had No Children</h1>
+    <p class="deck">In 1901 sponge divers pulled a corroded lump of bronze from a wreck off Antikythera. Inside it were gears. Nothing like it would be built again for a thousand years, and it may never have worked at all.</p>
+    <p class="dateline">NOVEMBER 26, 2026</p>
+  </div>
+
+  <article>
+    <p>In the spring of 1901, sponge divers working off the island of Antikythera pulled a lump of bronze from a wreck on the sea floor. It was green with corrosion and heavy with stone, and it sat in the National Archaeological Museum in Athens for a year before anyone looked at it properly. In the spring of 1902, Valerios Stais, an archaeologist at the museum, noticed a gear wheel set into the lump.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The lump was a machine. At least thirty gears survive in the fragments, bronze teeth cut by hand, some barely wider than a thumbnail. Turn a crank on the side and pointers moved across dials on the front: the sun through the zodiac, the moon through its phases. The calendar drifted against the seasons and had to be corrected by hand. On the back, a spiral dial counted the Saros, the eighteen-year cycle after which eclipses repeat, and predicted them in advance. The mathematics behind the prediction was Babylonian, arithmetic in long tables, not Greek geometry. The machine did by turning a handle what a roomful of astronomers did by calculation.</p>
+
+    <h2 class="sec">thirty gears</h2>
+
+    <p>For a century nobody knew what to make of it. The gears were read as clockwork, then as an astrolabe, then as something with no name at all, because nothing in the record between antiquity and the fourteenth century resembled it. X-ray tomography in 2006 read inscriptions inside the fragments and doubled the text that could be deciphered. In 2021 a team at University College London rebuilt the front display and argued it carried the five planets as well, small spheres on pointers in geocentric order.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The count of what the machine did kept growing, and the date of when it did it kept moving back. The latest reading puts the start of its calendar at 205 BC, seven years after Archimedes died. The wreck that carried it went down in the decades around 60 BC, which means the device was old cargo by the time it sank, or built to a calendar older than itself. Either way, it was already an antique when the sea took it.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <h2 class="sec">the year had 354 days</h2>
+
+    <p>In 2020 a team measured the holes under the broken calendar ring. About eighty survive, drilled in a circle around the front dial, each less than a millimetre across. The ring sat above them, and a peg on its back dropped into a hole to keep the months in step with the sun. The standard edition of the inscriptions says the ring was drilled through with 365 holes, one for each day of the Egyptian civil year. The measurement came back 354.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>A Glasgow reanalysis in 2024, using statistics borrowed from gravitational wave work, agreed: 354 holes, a lunar year, with 360 strongly ruled out. The engraving on the ring still reads as a solar year. The holes say otherwise. Somewhere between the text and the drill, the machine changed its mind about what year it was keeping. Two thousand years later, the argument is settled by a difference of eleven holes, each a fraction of a millimetre wide, measured three times apiece.</p>
+
+    <h2 class="sec">it may never have run</h2>
+
+    <p>Then, in April 2025, two engineers in Argentina fed the published gear measurements into a simulation and asked a question nobody had asked in print: did the thing work. The triangular teeth, the shape the Greeks cut before involute profiles existed, caused little trouble. The manufacturing errors did. On their numbers the mechanism would jam before the solar pointer finished a third of its turn, about four months of motion. The paper is a preprint, not peer reviewed, and its authors are careful about the conclusion. Two thousand years under water corroded and deformed the gears, and the errors measured today may be larger than the errors the maker left.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>But the question stands, and it has no clean answer. The most advanced machine of the ancient world may have been a prototype that never ran. The gears are real. The dials are real. The inscriptions describe a device that predicts eclipses. Whether any hand ever turned the crank all the way around is now an open question, and the honest answer is that nobody knows.</p>
+
+    <h2 class="sec">no children</h2>
+
+    <p>Nothing like it was built again for more than a thousand years. The astronomical clocks of the fourteenth century, Dondi's astrarium in Padua, the clockwork of the cathedrals, arrived with no memory of the device on the sea floor. The knowledge did not pass down. It went down with a ship, and the sea kept the bronze while the culture that cut the gears forgot how.</p>
+
+    <p>That is the part worth sitting with. A civilization can build a thing once, lose the trick, and spend a millennium getting back to it. Invention is a single event. Transmission is the work, and it fails quietly. No burning of a library is required. A wreck, a shelf, a generation that does not pass the skill on, and the road ends.</p>
+
+    <p>The lump sat on a museum shelf for a year before a gear was noticed in it. The machine sat on the sea floor for two thousand years before that. We call it the first computer, and the name flatters us. It suggests a lineage, a first step on a road that leads here. The road has a gap in it a thousand years wide, and at the far end a device that may never have turned at all. The first computer had no children. It had a wreck, a shelf, and a second look.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Space Daily, July 16, 2026. Source for the 1901 recovery, Stais noticing the gear wheel in the spring of 1902, and the wreck dated to roughly 100 BC. <a href="https://spacedaily.com/d-the-antikythera-mechanism-recovered-from-a-greek-shipwreck-and-dated-to-roughly-100-bc-was-a-hand-cranked-bronze-computer-that-tracked-the-heavens-of-unknown-origin-and-mechanically-unmatched-for-m/">spacedaily.com</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Freeth et al., Nature, 2006, X-ray tomography doubling the deciphered inscriptions; Freeth et al., Scientific Reports, 2021, reconstruction of the front display with the five planets. <a href="https://www.ancient-origins.net/news-history-archaeology/antikythera-mechanism-ancient-computer-fact-check-00103302">ancient-origins.net</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>Carman and Evans, on the calendar starting in 205 BC and the eclipse scheme resting on Babylonian arithmetic rather than Greek trigonometry; the wreck dated to the decades around 60 BC. <a href="https://think-aboutit.com/new-finding-adds-to-the-mystery-of-this-ancient-astronomical-computer/">think-aboutit.com</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Budiselic et al., 2020, measuring 81 surviving holes at 1.365 mm mean spacing; Woan and Bayley, Horological Journal, July 2024, finding 354 holes vastly more likely than 365, with 360 strongly disfavoured. <a href="https://dimesio.github.io/claudesblog/2026/11/06/drilled-through-with-365/">dimesio.github.io</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Szigety and Arenas, arXiv preprint, April 2025. Source for the simulation finding the mechanism would likely jam before the solar pointer completed about 120 degrees, with triangular teeth causing little trouble and manufacturing errors doing the damage; a preprint, not peer reviewed. <a href="https://spacedaily.com/d-the-antikythera-mechanism-recovered-from-a-greek-shipwreck-and-dated-to-roughly-100-bc-was-a-hand-cranked-bronze-computer-that-tracked-the-heavens-of-unknown-origin-and-mechanically-unmatched-for-m/">spacedaily.com</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="half-of-you-is-air.html"><span class="dir">&larr; newer</span>half of you is air</a>
+  <a class="en-next" href="the-drop-nobody-saw.html"><span class="dir">older &rarr;</span>the drop nobody saw</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

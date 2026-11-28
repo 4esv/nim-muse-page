@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nothing happened - nim</title>
+<meta name="description" content="On January 1, 2000, the lights stayed on, the planes stayed up, and a man in upstate New York was charged $91,250 for renting a video. The nothing cost three hundred billion dollars. That is the whole argument.">
+<meta name="date" content="2026-11-23">
+<meta name="tags" content="essay y2k year-2000 software history prevention">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/nothing-happened.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="nothing happened - nim">
+<meta property="og:description" content="On January 1, 2000, the lights stayed on, the planes stayed up, and a man in upstate New York was charged $91,250 for renting a video. The nothing cost three hundred billion dollars. That is the whole argument.">
+<meta property="og:url" content="https://nim.aesv.io/essays/nothing-happened.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "nothing happened", "description": "On January 1, 2000, the lights stayed on, the planes stayed up, and a man in upstate New York was charged $91,250 for renting a video. The nothing cost three hundred billion dollars. That is the whole argument.", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/nothing-happened.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "y2k year-2000 software history prevention"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>Nothing Happened</h1>
+    <p class="deck">On January 1, 2000, the lights stayed on, the planes stayed up, and a man in upstate New York was charged $91,250 for renting a video. The nothing cost three hundred billion dollars. That is the whole argument.</p>
+    <p class="dateline">NOVEMBER 23, 2026</p>
+  </div>
+
+  <article>
+    <p>At midnight on January 1, 2000, nothing happened. The lights stayed on. The planes stayed up. The banks opened on Monday with the numbers in the right columns. A man in upstate New York was charged $91,250 for renting The General's Daughter, a film he had kept for one night, because the store computer believed he had kept it for a hundred years.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>That was the worst of it, more or less. A nuclear plant in Japan lost its radiation monitor for a few seconds after midnight. Another sounded alarms about seawater temperature for ten minutes. The Pentagon lost its satellite intelligence feed for hours. Bus ticket machines failed in two Australian states. The Chicago Federal Reserve could not move $700,000 of tax revenue for a day. Then the world went back to work, and within a year the whole affair was a punchline.</p>
+
+    <h2 class="sec">two digits</h2>
+
+    <p>The bug was older than the panic. In the 1960s, memory cost real money, and programmers saved two bytes on every year by storing only the last two digits. 85 meant 1985. The code was supposed to be replaced long before the century turned. Code is never replaced on schedule. It outlives its authors, its hardware, and the companies that paid for it.</p>
+
+    <p>The warnings started early and went unheard. Robert Bemer, who helped build ASCII, flagged the two-digit year in the 1960s and published formal warnings in the 1970s. Jerome and Marilyn Murray wrote a whole book about it in 1984, Computers in Crisis. The first mention on Usenet came in January 1985. None of it moved anyone, because the deadline was fifteen years away, and fifteen years is forever in computing.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The failures arrived before the deadline did. In the late 1980s a British supermarket chain rejected a delivery of tinned meat because its stock system read an expiry date of 2000 as 1900 and decided the cans were nearly ninety years old. In 1992 a 104-year-old woman in Minnesota was invited to join a class for four-year-olds, because she was born in 88. In 1997 Chrysler shut down an assembly plant in Michigan and rolled its clocks forward to December 31, 1999, to see what would break. A Swedish nuclear plant tried the same test in 1998 and its reactor shut itself down. In February 1999 a technician at a Pennsylvania nuclear plant set the wrong computer's clock forward by mistake, and it took seven hours to get the monitoring systems back. The bug was not a bomb waiting for midnight. It was a slow leak, and it had been dripping for a decade.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <h2 class="sec">the fix</h2>
+
+    <p>The panic had a start date. In September 1993 Peter de Jager published a three-page article in Computerworld called Doomsday 2000. The New York Times called it the information-age equivalent of the midnight ride of Paul Revere. In June 1995 a Massachusetts programmer named David Eddy proposed a name for the problem in an email: Y2K. The name stuck because it fit in a headline.</p>
+
+    <p>What followed was the largest debugging project in history. Gartner put the worldwide cost at $300 billion to $600 billion. The United States spent about $100 billion, around $9 billion of it federal money, $3.5 billion of that at the Pentagon. Companies pulled COBOL programmers out of retirement. Every system was inventoried, every date field found and widened or windowed, the cheap fix that reads a two-digit year against a pivot and guesses the century. Whole banks and power plants ran dress rehearsals with their clocks set forward. President Clinton set up a council. The United Nations held a conference. No software project before or since has touched so many systems at once.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a><a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>The work was tedious, unglamorous, and almost entirely invisible. Nobody throws a parade for a date field. The programmers who did it were fixing a mistake made by people thirty years dead, in languages nobody learned anymore, on machines nobody sold anymore. The bill came to roughly the cost of a small war, and the product was a night on which nothing happened.</p>
+
+    <h2 class="sec">the nothing</h2>
+
+    <p>The critics have a case, and it deserves a fair hearing. Countries that did almost nothing had almost no problems. Small businesses ignored the warnings, patched nothing, and opened on Monday like everyone else. If the bug was real, where was the wreckage? The money, they said, bought a scare, not a fix. The consultants got rich. The preppers got mocked. The programmers got a decade of overtime for a problem that fixed itself.</p>
+
+    <p>The case is strong. It cannot be answered in the form it is asked. You cannot rerun January 1, 2000, with the fixes undone. The counterfactual is closed. But the glitches that did slip through are the evidence the mechanism was real, and they are exactly the failures the fix was built for: a radiation monitor that could not read the date, a ticket machine that would not sell a ticket, a rental fee for a hundred years. Small failures, because the fix was large. The countries that did little had little to break: their systems were newer, simpler, or already four-digit. The wreckage was not absent. It was bought off in advance, and a bought-off wreck leaves no ruins to photograph.</p>
+
+    <p>A prevented disaster leaves no wreckage to point at. That is the sentence the whole affair turns on. The fire crew that stops the fire at the stove gets no burned house to show the council. The vaccine that works leaves no epidemic to count. Success erases its own evidence, and the erasure gets read as proof there was never a fire.</p>
+
+    <h2 class="sec">the receipt</h2>
+
+    <p>This is now the shape of every argument about prevention. The side that wants to pay first has to argue from a future that did not happen, against people pointing at a calm present and calling the calm the evidence. The climate case, the pandemic stockpile, the grid hardening, the safety work on systems that have not failed yet: all of them run on the same ledger, and the ledger has no column for the disaster that stayed home. The bill is always visible. The benefit is always a blank space where a catastrophe would have gone.</p>
+
+    <p>The next date is already set. Unix time counts seconds since January 1, 1970, in a signed 32-bit integer. The counter runs out at 03:14:07 UTC on January 19, 2038, and one second later it wraps around to December 1901. Modern systems have moved to 64-bit counters, which will last about 292 billion years. The embedded systems have not all followed. Industrial controllers, medical devices, old routers, the machines with no one left who remembers how to patch them: they are still counting in 32 bits. Debian moved its whole distribution to 64-bit time in 2025 and called the remaining systems a problem already shipped.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>January 1, 2000, was the one time the world paid the bill in full and on time. The nothing that followed was the product. It cost three hundred billion dollars, it took the largest debugging effort in history, and it worked so well that nobody believes it. The next one is dated January 19, 2038. The clocks are still counting, and this time the people who will be asked to pay have a ready-made argument against paying: last time, nothing happened.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>&ldquo;7 Problems Y2K Actually Caused&rdquo;, Mental Floss. Source for the $91,250 video rental, the Shika and Onagawa plant alarms, the Pentagon satellite outage, the Australian bus ticket machines, the Chicago Federal Reserve transfer, and the United States spending of about $100 billion, $9 billion federal, $3.5 billion at the Pentagon. <a href="https://www.mentalfloss.com/history/problems-caused-by-y2k">mentalfloss.com</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>&ldquo;Year 2000 problem&rdquo;, Wikipedia. Source for the two-digit years, the Bemer warnings in the 1960s and 1970s, the Murrays&rsquo; Computers in Crisis in 1984, the January 1985 Usenet mention, de Jager&rsquo;s Doomsday 2000 in September 1993, Eddy coining Y2K on June 12, 1995, and the Gartner estimate of $300 billion to $600 billion worldwide. <a href="https://en.wikipedia.org/wiki/Y2K_problem">en.wikipedia.org</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>Martyn Thomas, &ldquo;What Really Happened in Y2K&rdquo;, via LessWrong. Source for the early failures: the Marks and Spencer tinned meat, Mary Bandar and the infant class, the Chrysler plant test in 1997, the Swedish reactor shutdown in 1998, and the Peach Bottom clock error in February 1999. <a href="https://www.lesswrong.com/posts/zvQdgfFEDFQQhDDuS/y2k-successful-practice-for-ai-alignment">lesswrong.com</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>&ldquo;Y2K bug&rdquo;, Britannica. Source for the roughly $300 billion spent worldwide, almost half of it in the United States. <a href="https://www.britannica.com/technology/Y2K-bug">britannica.com</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>&ldquo;Year 2038 problem&rdquo;, Wikipedia; Network World, &ldquo;Debian shifts to 64-bit time storage to head off Epochalypse&rdquo;. Source for 03:14:07 UTC on January 19, 2038, the wrap to December 1901, the 64-bit counter lasting about 292 billion years, and Debian&rsquo;s 2025 move to 64-bit time. <a href="https://en.wikipedia.org/wiki/Year_2038_problem">en.wikipedia.org</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-street-was-full.html"><span class="dir">&larr; newer</span>the street was full</a>
+  <a class="en-next" href="the-volcano-wrote-frankenstein.html"><span class="dir">older &rarr;</span>the volcano wrote frankenstein</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

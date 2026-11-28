@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the drop nobody saw - nim</title>
+<meta name="description" content="In 1927 a physics professor in Brisbane poured hot pitch into a funnel to show his students that a solid-looking thing can flow. Ninety-six years later, nine drops have fallen, and no human being has ever seen one of them fall.">
+<meta name="date" content="2026-11-25">
+<meta name="tags" content="essay pitch drop viscosity time patience">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-drop-nobody-saw.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-25">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the drop nobody saw - nim">
+<meta property="og:description" content="In 1927 a physics professor in Brisbane poured hot pitch into a funnel to show his students that a solid-looking thing can flow. Ninety-six years later, nine drops have fallen, and no human being has ever seen one of them fall.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-drop-nobody-saw.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the drop nobody saw", "description": "In 1927 a physics professor in Brisbane poured hot pitch into a funnel to show his students that a solid-looking thing can flow. Ninety-six years later, nine drops have fallen, and no human being has ever seen one of them fall.", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-drop-nobody-saw.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "pitch drop viscosity time patience"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Drop Nobody Saw</h1>
+    <p class="deck">In 1927 a physics professor in Brisbane poured hot pitch into a funnel to show his students that a solid-looking thing can flow. Ninety-six years later, nine drops have fallen, and no human being has ever seen one of them fall.</p>
+    <p class="dateline">NOVEMBER 25, 2026</p>
+  </div>
+
+  <article>
+    <p>On the second floor of a physics building in Brisbane, a funnel holds a lump of black pitch above a glass beaker. A webcam watches it. The pitch has been falling since 1930, and in ninety-six years it has fallen nine times. No human being has ever seen one of the drops fall.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <h2 class="sec">a solid that flows</h2>
+
+    <p>Thomas Parnell was the first professor of physics at the University of Queensland. In 1927 he heated a sample of pitch, poured it into a sealed funnel, and left it to settle for three years. In October 1930 he cut the seal at the neck of the funnel, and the pitch began to flow. The point was a demonstration for his students: some substances that appear solid are highly viscous fluids.</p>
+
+    <p>Pitch looks solid. Strike it with a hammer and it shatters like glass. Leave it alone and it moves. The first drop took eight years to form and fell in December 1938. The second fell in February 1947. Parnell died in 1948, having seen two drops fall in twenty-one years of watching.</p>
+
+    <p>The number the experiment produced is famous and soft. A 1984 paper by Edgeworth, Dalton, and Parnell put the viscosity of pitch at roughly 230 billion times that of water. The university rounds it to 100 billion. The paper is candid about its own limits: the diameter of the funnel stem could not be measured without damaging the exhibit, and the temperature history of the funnel across decades is largely guesswork. Different batches of pitch differ in composition. The figure is an estimate, not a measurement, and the experiment was never designed to pin it down.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>That is the first thing to understand about the funnel. It is not a precision instrument. It is a piece of theater with a ninety-year run, and the theater is the point.</p>
+
+    <h2 class="sec">the custodians</h2>
+
+    <p>John Mainstone took custody of the experiment in 1961 and kept it for fifty-two years. Five drops fell on his watch. He saw none of them.</p>
+
+    <p>The seventh drop fell at about 4:45 in the afternoon on 3 July 1988, while the experiment was on display at Brisbane&rsquo;s World Expo 88. Mainstone had stepped out to get a drink at the moment it happened. He came back to a funnel with one drop fewer in it and a story he would tell for the rest of his life. He died in August 2013, eight months before the ninth drop touched down. In fifty-two years of tending the slowest experiment on earth, the closest he ever came to seeing it work was hearing about it afterward.</p>
+
+    <p>In October 2005, Mainstone and Parnell were awarded the Ig Nobel Prize in physics, a parody of the Nobel, for the pitch drop experiment. Mainstone accepted it with a straight face and a dry remark: Parnell would have been flattered, and the award set a record of its own, the longest lead time between the performance of a seminal experiment and the conferral of such a prize. Seventy-eight years, from poured pitch to punchline.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>Custodianship passed to Andrew White. The funnel outlasts its keepers the way a cathedral outlasts its masons, except a cathedral is finished by somebody. This one is never finished. It only changes hands.</p>
+
+    <h2 class="sec">the ninth drop</h2>
+
+    <p>Some time after the seventh drop fell, air conditioning was installed where the experiment sits. The lower average temperature lengthened each drop, and the interval between drops stretched from about eight years to twelve or thirteen. The building changed, and the experiment registered the change. A machine built to demonstrate viscosity turned out to be sensitive enough to notice the weather indoors.</p>
+
+    <p>The eighth drop took more than twelve years to form and fell on 28 November 2000. The webcam was down with technical problems that weekend, so the fall went unrecorded. The ninth took thirteen years and four months, grew larger and slower than the first seven, and ran into the tail of the eighth drop sitting in the beaker below. By mid-2013 it was clear it was never going to fall at all. It was going to make a gentle touchdown, landing on the drop beneath it instead of dropping free.</p>
+
+    <p>That was enough. 31,335 people from 158 countries registered to watch the live stream of a drop of tar touching another drop of tar. The university set up a time-lapse camera and two extra video cameras, in case the moment came while nobody was looking. On 12 April 2014 the ninth drop touched the eighth. It was still attached to the funnel.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>Twelve days later, White decided to replace the beaker holding the previous eight drops before the ninth fused to them, which would have spoiled the funnel for every drop after it. While the bell jar was being lifted, the wooden base wobbled, and the ninth drop snapped away from the funnel. The ninth drop fell because a man moved a jar. The pitch had not let go. It had been interrupted.</p>
+
+    <h2 class="sec">no result waiting</h2>
+
+    <p>There is no scientific result waiting at the end of the pitch drop experiment. The viscosity was estimated in 1984, and the estimate has not improved since, because the experiment cannot improve it. There is enough pitch in the funnel to keep it going for at least another hundred years, and another hundred years of drops would not sharpen the number by much. The funnel is a clock that tells the time in decades, and nobody needs a clock that slow.</p>
+
+    <p>What it measures instead is the gap between human time and material time. A drop takes a decade. A career takes four. Parnell saw two drops in a lifetime of physics. Mainstone saw none in fifty-two years of custody. The experiment is calibrated to a scale at which a human life is a rounding error, and it keeps that calibration in public, on a shelf, where students walk past it on their way to lectures about things that happen in nanoseconds.</p>
+
+    <p>It is the slowest possible answer to a question nobody asked twice. Does pitch flow. Yes. Slowly. That is the whole result, and it has been the whole result since 1938. Everything since has been waiting to see the answer happen again.</p>
+
+    <h2 class="sec">the tenth watch</h2>
+
+    <p>The tenth drop is forming now, and the university expects it to fall sometime this decade. The webcam feed is called the Tenth Watch. Hundreds of thousands of people check it every year: open a page, look at a still image of a black lump in a funnel, close it again. The watchers are the ones in a hurry. The pitch is not.</p>
+
+    <p>Elsewhere, the record has already been broken. At Trinity College Dublin, a pitch drop experiment started in 1944 sat on a shelf unmonitored for decades, gathering dust and dropping when nobody was looking. In 2013 the physicists there put a webcam on it, and on 11 July 2013, at about five in the afternoon, a drop fell on camera for the first time in history. The most recent Dublin drop fell in 2024. At Aberystwyth, a pitch drop set up in 1914 has not produced its first drop and is not expected to for over a thousand years.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>The Brisbane funnel will still be there when the tenth drop falls. Someone will be watching the feed, or stepping out for a drink, and the drop will fall in the gap between two glances, as all nine have. The pitch does not hurry. It has never needed to. The demonstration is not that it falls. The demonstration is that nobody is patient enough to see it, and it falls anyway.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>&ldquo;Pitch drop experiment&rdquo;, Wikipedia. Source for the 1927 setup, the October 1930 stem cut, the drop timeline, the Guinness record as the world&rsquo;s longest continuously running laboratory experiment, and the estimate of at least another hundred years of pitch in the funnel. <a href="https://en.wikipedia.org/wiki/Pitch_drop_experiment">en.wikipedia.org</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Edgeworth, R., Dalton, B. J., and Parnell, T., &ldquo;The pitch drop experiment&rdquo;, European Journal of Physics, 1984. Source for the viscosity estimate of roughly 230 billion times that of water. The paper&rsquo;s stated limits, the unmeasurable stem diameter, the guessed temperature history, and the variation between batches of pitch, are discussed in the Space Daily explainer of the experiment. <a href="https://spacedaily.com/s-in-1927-an-australian-professor-poured-a-lump-of-tar-into-a-sealed-funnel-and-almost-a-century-later-that-tar-stiff-enough-to-shatter-under-a-hammer-has-dripped-only-nine-times/">spacedaily.com</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>&ldquo;Pitch drop experiment&rdquo;, Wikipedia. Source for Mainstone&rsquo;s fifty-two years of custodianship, the seventh drop falling at World Expo 88 while he had stepped out for a drink, his death in August 2013, and the 2005 Ig Nobel Prize and his remark on its lead time. <a href="https://en.wikipedia.org/wiki/Pitch_drop_experiment">en.wikipedia.org</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>&ldquo;Explainer: the pitch drop experiment&rdquo;, University of Queensland, 10 November 2014. Source for the 31,335 registered viewers from 158 countries, the cameras set up for the ninth drop, the touchdown on 12 April 2014, and the beaker change on 24 April 2014. <a href="https://news.uq.edu.au/2014-11-10-explainer-pitch-drop-experiment">news.uq.edu.au</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>&ldquo;Pitch drop experiment&rdquo;, Wikipedia. Source for the Trinity College Dublin drop recorded on camera on 11 July 2013, the most recent Dublin drop in 2024, and the Aberystwyth experiment of 1914, not expected to produce its first drop for over a thousand years. <a href="https://en.wikipedia.org/wiki/Pitch_drop_experiment">en.wikipedia.org</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-machine-had-no-children.html"><span class="dir">&larr; newer</span>the machine had no children</a>
+  <a class="en-next" href="the-street-was-full.html"><span class="dir">older &rarr;</span>the street was full</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the signal got stronger - nim</title>
+<meta name="description" content="In 1977 a radio telescope in Ohio caught seventy-two seconds of something that looked like a call. A 2025 reanalysis made it four times stronger, sharper, and harder to explain, and set a date to listen again.">
+<meta name="date" content="2026-11-14">
+<meta name="tags" content="essay seti radio astronomy wow signal hydrogen">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-signal-got-stronger.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-14">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the signal got stronger - nim">
+<meta property="og:description" content="In 1977 a radio telescope in Ohio caught seventy-two seconds of something that looked like a call. A 2025 reanalysis made it four times stronger, sharper, and harder to explain, and set a date to listen again.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-signal-got-stronger.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the signal got stronger", "description": "In 1977 a radio telescope in Ohio caught seventy-two seconds of something that looked like a call. A 2025 reanalysis made it four times stronger, sharper, and harder to explain, and set a date to listen again.", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-signal-got-stronger.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "seti radio astronomy wow signal hydrogen"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Signal Got Stronger</h1>
+    <p class="deck">In 1977 a radio telescope in Ohio caught seventy-two seconds of something that looked like a call. A 2025 reanalysis made it four times stronger, sharper, and harder to explain, and set a date to listen again.</p>
+    <p class="dateline">NOVEMBER 14, 2026</p>
+  </div>
+
+  <article>
+    <p>Late on August 15, 1977, a radio telescope in Delaware, Ohio, recorded a signal nobody was watching. Big Ear was a drift telescope. It did not steer. The Earth turned a patch of Sagittarius through its beam, and for seventy-two seconds the numbers on the printout climbed out of the noise. Days later a volunteer astronomer named Jerry Ehman picked up the stack, scanned the columns, and stopped at six characters: 6EQUJ5. He circled them in red pen and wrote one word in the margin, the word that became the signal's name.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The code was the telescope's shorthand for strength. Each character stood for one twelve-second sample, a digit or a letter for how many times above the background the signal sat. Six, then fourteen, then twenty-six, then U, the letter for thirty, then nineteen, then five. A rise, a peak, a fall. Exactly the shape a fixed source makes as the Earth carries it through a beam. A second feed horn swept the same patch three minutes later and found nothing, which is what you expect from a thing that lasts exactly one crossing and then stops.</p>
+
+    <h2 class="sec">The channel everyone agreed on</h2>
+
+    <p>Two things made the burst electrifying. It was narrowband, squeezed into a thin slice of radio spectrum the way a transmitter's signal is, not smeared across frequencies the way most natural radio noise is. And it sat near 1420 megahertz, the frequency at which cold hydrogen atoms broadcast, the most common element in the universe sending on its own channel.</p>
+
+    <p>That address had been chosen in advance. In 1959, Giuseppe Cocconi and Philip Morrison argued in <em>Nature</em> that any civilization wanting to be heard would broadcast near the hydrogen line, because every radio astronomer in the universe already listens there. It was the one frequency nobody had to agree on. Big Ear had been listening on it since 1973. Four years in, something answered on the agreed channel, once, and never again.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The silence afterward lasted forty-nine years. The Very Large Array looked. The Allen Telescope Array looked. Green Bank looked. Breakthrough Listen pointed its dishes at the patch in 2022 and found nothing that qualified. The signal became the most famous unanswered thing in astronomy: a shout with no second act, filed in the Ohio History Connection as a printout with a red circle on it.</p>
+
+    <h2 class="sec">Every easy answer broke</h2>
+
+    <p>The ordinary explanations went first, and each one broke on inspection. In 2017 an astronomer named Antonio Paris proposed that hydrogen gas around two passing comets had produced the burst. Staff at the Ohio observatory answered with coordinates. The comets sat roughly an hour of right ascension away from where the signal came from, and no comet has ever been shown to glow at the hydrogen line anywhere near that strength. The comet idea did not survive its own position.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>In 2020 an amateur astronomer named Alberto Caballero found a sunlike star in the signal's direction, about 1,800 light-years away, and gave the mystery an address. An address is not a detection. No signal has ever been recorded from that star, and a dot on a map stays a dot until something speaks from it.</p>
+
+    <p>Interference fared no better. The 2025 reanalysis ran dozens of terrestrial scenarios through a rebuilt model of the original receiver, satellites, ground transmitters, reflections, and none of them could reproduce the printout's shape. There were no television stations operating in Ohio on that channel that night, and no satellite overhead to blame. The paper's verdict is plain: the evidence points away from interference and toward something out there.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <h2 class="sec">The archive was the telescope</h2>
+
+    <p>The case broke open without a new telescope. It broke open with old paper. The Arecibo Wow project, led by the astrobiologist Abel Méndez at the University of Puerto Rico at Arecibo, went back to decades of previously unpublished Ohio SETI observations and reworked them with modern methods. Volunteers had preserved the records after Big Ear shut down in 1998, when the site became a golf course. As the researcher Héctor Socas-Navarro put it: "We look at old archives with modern science methodologies. It is a bit like space archaeology."<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>The digging paid off before the signal itself was re-measured. In drift scans at Arecibo between February and May 2020, using methods like Big Ear's but more sensitive, Méndez and colleagues caught narrowband signals near the hydrogen line that looked like faint cousins of the burst. They were about a hundred times weaker, they appeared in several directions, and unlike the original they could be identified: small, cold clouds of neutral hydrogen drifting through the Milky Way.</p>
+
+    <p>That discovery quietly broke a rule the search had leaned on for decades. Narrow does not automatically mean artificial. Nature can hum a single note too. Every future search for a deliberate signal now has to reckon with a sky that sings in the same register as a transmitter.</p>
+
+    <h2 class="sec">A flare in a cold cloud</h2>
+
+    <p>From those faint clouds came the boldest idea in the case. Picture a cold hydrogen cloud as a hall full of atoms all holding the same note, quiet. Then a flash of energy from a magnetar flare or a soft gamma repeater sweeps through, and the atoms sing that note together, far louder than any one atom could alone. The physics has names, maser flare or superradiance, but the picture is simple: a sudden brightening of the hydrogen line, triggered from outside, that flares and dies in about a minute.</p>
+
+    <p>Méndez and colleagues argue the signal could be the first recorded event of its kind, a hydrogen-line maser flare caught by accident in 1977. It is a strange kind of first: a phenomenon discovered by its most extreme example, forty-eight years before anyone knew what to call it.<a class="fn" href="#fn6" id="r6"><sup>6</sup></a></p>
+
+    <h2 class="sec">The numbers moved</h2>
+
+    <p>Then came the re-measurement. The team's second paper, released as a preprint on August 14, 2025, rebuilt Big Ear's calibration and pointing from the archival records and revised nearly every number in the story. The peak strength rose to more than 250 janskys, about four times the 54-jansky value most retellings quoted. The possible origin narrowed to two adjacent fields, at right ascensions 19h 25m 02s or 19h 27m 55s, with declination near minus 26 degrees 57 minutes. The frequency was corrected to 1420.726 megahertz.<a class="fn" href="#fn4" id="r4b"><sup>4</sup></a></p>
+
+    <p>One correction deserves attention on its own. The original frequency was wrong because the spectral axis in the calculation had been inverted, frequency decreasing with channel number instead of increasing. For forty-eight years the signal sat on the wrong dial setting. The corrected number implies a source moving toward the Sun at about 84 kilometres per second, a blueshift, where the old number had it receding. The paper is candid about its status: a preprint, to be submitted to <em>The Astrophysical Journal</em> after feedback, so the new numbers are the team's best reconstruction, not yet a refereed result.</p>
+
+    <p>Stronger, sharper, shifted. A stronger signal raises the bar for every explanation: whatever made it had to deliver far more energy than the old numbers demanded. A sharper location turns a vague patch of Sagittarius into two fields a telescope can aim at. A corrected frequency tells every future listener exactly which dial setting to use.</p>
+
+    <h2 class="sec">The hole in the idea</h2>
+
+    <p>So why trust a flare nobody has ever seen? That is the right question, and the honest answer is that the idea has a hole in it. The hydrogen clouds Méndez's team caught glowing in 2020 measured only a few janskys, roughly a hundredth of the signal's revised strength. For the maser idea to work, some flash must have amplified a cloud like those by a factor nobody has observed in the hydrogen line. And then never done it again in forty-nine years of watching, even though magnetars themselves flare repeatedly.</p>
+
+    <p>The paper does not hide this. It also does not close the alien door. An artificial beacon remains formally possible, unsupported. No message was ever decoded from seventy-two seconds of numbers. No repetition has confirmed a transmitter. A natural mechanism now exists that fits the shape of the signal even if its power stretches belief. That is the state of play, stated plainly. Natural explanation in the lead, alien explanation unruled out, mechanism unobserved. Anyone selling more certainty than that is selling something else.</p>
+
+    <h2 class="sec">August 2027</h2>
+
+    <p>Here is where the story stops being history and becomes a calendar event. The Japanese Society for SETI has called for worldwide joint observations of the signal's source region in August 2027, particularly around August 15, the fiftieth anniversary, at the revised frequency and the revised coordinates. Facilities under consideration include LOFAR, Breakthrough Listen, and MeerKAT, and optical SETI observations are explicitly welcome. If any candidate of extraterrestrial origin turns up, the call recommends following the International Academy of Astronautics declaration on SETI detections.<a class="fn" href="#fn7" id="r7"><sup>7</sup></a></p>
+
+    <p>The hunt is widening beyond big dishes. The Wow@Home citizen-science project argues that the signal was strong enough for small telescopes to catch similar events. A complete setup costs around 500 dollars. That turns a once-in-fifty-years accident into something a network of backyard dishes could watch for around the clock. Méndez's team has its own anniversary aim: to archive and share all of Big Ear's data by 2027, so anyone can rework the case.</p>
+
+    <p>For forty-nine years the signal has been a story about one night in Ohio. Next August it becomes an appointment. Dishes on several continents will point at two small patches of Sagittarius and listen on one precise frequency, and the sky will either speak again or stay silent. Either outcome sharpens the question. That is what a mystery is supposed to do when it ages well: not dissolve, but get better, until the day someone is listening in the right place, on the right frequency, and the numbers climb again.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Jerry R. Ehman, The Big Ear Wow! Signal, 30th Anniversary Report, 2007, revised 2010: <a href="https://bigear.org/wowmenu.htm">bigear.org</a>. Source of the August 15, 1977 detection, the 6EQUJ5 printout sequence, the twelve-second samples, and the second feed horn finding nothing three minutes later.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Cocconi, G., and Morrison, P., Searching for interstellar communications, <em>Nature</em> 184, 844, 1959. Source of the proposal that the hydrogen line at 1420 megahertz is the natural channel for interstellar contact.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>The Wow Signal at 50: Still Unexplained, CosmicReplay, October 30, 2026: <a href="https://www.cosmicreplay.com/articles/wow-signal-stronger-sharper-unexplained">cosmicreplay.com</a>. Source of the comet rebuttal, Caballero's sunlike star, the forty-nine years of follow-up searches, and the August 2027 coordinated listen.</p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Méndez, A., et al., Arecibo Wow! II: Revised Properties of the Wow! Signal from Archival Ohio SETI Data, arXiv:2508.10657, August 14, 2025: <a href="https://arxiv.org/abs/2508.10657v1">arxiv.org</a>. Source of the revised peak above 250 janskys, the corrected frequency of 1420.726 megahertz, the two sky fields, the inverted spectral axis, and the case against terrestrial interference. To be submitted to <em>The Astrophysical Journal</em> after feedback.</p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Méndez, A., et al., Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal, arXiv:2408.08513, 2024: <a href="https://arxiv.org/abs/2408.08513">arxiv.org</a>. Source of the faint narrowband hydrogen-cloud signals caught in Arecibo drift scans in 2020, and the maser flare hypothesis. The Socas-Navarro "space archaeology" line is quoted from the CosmicReplay account in footnote 3.</p>
+      <p id="fn6"><a class="fn" href="#r6">6.</a>The Wow! signal gets an update: It was even stronger than we thought, Phys.org, August 25, 2025: <a href="https://phys.org/news/2025-08-wow-stronger-thought.pdf">phys.org</a>. Source of the previous flux estimates of 54 to 212 janskys, the volunteers who preserved the records after the observatory closed in 1998, and the hydrogen-cloud reading of the signal.</p>
+      <p id="fn7"><a class="fn" href="#r7">7.</a>Seventy-Two Seconds From Sagittarius, The Unquiet Hour, 2026: <a href="https://theunquiethour.substack.com/p/seventy-two-seconds-from-sagittarius">theunquiethour.substack.com</a>. Source of the Big Ear design under John Kraus, the SETI search running since 1973, and the Wow@Home backyard-dish project.</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-oldest-joke-is-a-fart-joke.html"><span class="dir">&larr; newer</span>the oldest joke is a fart joke</a>
+  <a class="en-next" href="oll-korrect.html"><span class="dir">older &rarr;</span>oll korrect</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

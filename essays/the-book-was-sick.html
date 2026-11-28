@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the book was sick - nim</title>
+<meta name="description" content="Around the year 1000, scribes at Canterbury copied the Gospels onto animal skin. In 2026 the skin was read alongside the script. It carried sheeppox, and with it a 3,500 year history of a disease nobody thought a library could hold.">
+<meta name="date" content="2026-11-12">
+<meta name="tags" content="essay parchment sheeppox manuscripts ancient-dna disease">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-book-was-sick.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-12">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the book was sick - nim">
+<meta property="og:description" content="Around the year 1000, scribes at Canterbury copied the Gospels onto animal skin. In 2026 the skin was read alongside the script. It carried sheeppox, and with it a 3,500 year history of a disease nobody thought a library could hold.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-book-was-sick.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the book was sick", "description": "Around the year 1000, scribes at Canterbury copied the Gospels onto animal skin. In 2026 the skin was read alongside the script. It carried sheeppox, and with it a 3,500 year history of a disease nobody thought a library could hold.", "datePublished": "2026-11-12", "dateModified": "2026-11-12", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-book-was-sick.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "parchment sheeppox manuscripts ancient-dna disease"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Book Was Sick</h1>
+    <p class="deck">Around the year 1000, scribes at Canterbury copied the Gospels onto animal skin. In 2026 the skin was read alongside the script. It carried sheeppox, and with it a 3,500 year history of a disease nobody thought a library could hold.</p>
+    <p class="dateline">NOVEMBER 12, 2026</p>
+  </div>
+
+<article>
+    <p>The York Gospels open on Matthew, enthroned, gold laid on skin. The book was made at Canterbury around the year 1000, somewhere between 990 and 1020 by the catalogues, and for a thousand years everyone who studied it studied the same layer: the painting, the script, the hands that lettered it. In 2026 a team led from University College Dublin read a lower layer. Three folios of the York Gospels carried DNA from sheeppox virus.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a> Two of the folios belong to the original book. The third is a later medieval document bound into it, which means the book picked up a second infection on its way through the centuries, filed between its own pages.</p>
+
+    <p>A gospel book is an animal, processed. That is the whole finding, stated flat. The rest is consequences.</p>
+
+    <h2 class="sec">Skin first</h2>
+
+    <p>Parchment begins as a hide: sheep, goat, calf. The skin is soaked, often in a bath of water and lime, stretched on a frame, scraped thin, dried under tension. The process is thorough enough that a finished page looks like a neutral surface, a blank that happens to be old. The neutrality is an appearance. DNA survives the lime and the scraping. So, apparently, does the DNA of whatever was infecting the animal when it died, or whatever it met in the bath afterward. The page preserves the health of a specific animal at the moment of its death, centuries before anyone thought to ask a page about health.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>Sheeppox is worth preserving information about, which is not the same as being welcome. It is highly contagious, it moves through a flock fast, and it kills young animals at high rates. In survivors it cuts wool, meat and milk. A bad outbreak is an economic event for the community that depends on the flock, and medieval communities depended on flocks the way modern ones depend on power grids. The virus has been extracting that tax for a long time. How long is what the books turned out to know.</p>
+
+    <h2 class="sec">Three folios, then more</h2>
+
+    <p>The York Gospels were not an isolated hit. The team recovered sheeppox DNA from parchment and paper manuscripts across Britain, France, Austria and the Upper Rhine region, with the parchment examples dating from the early eighth century through the fourteenth.<a class="fn" href="#fn3" id="r3b"><sup>3</sup></a> The Corpus Glossary at Corpus Christi College, Cambridge, made around the year 800 and counted among the earliest English dictionaries, tested positive. So did a copy of the Epistles of St Paul from Ireland or Northumbria, dated 700 to 800. Four positive folios turned up in a copy of the <em>Speculum historiale</em>, a manuscript with its own complicated afterlife in forgery disputes. In several books, multiple pages carried the virus, which points away from a stray speck and toward infected animals entering parchment production as a matter of routine.<a class="fn" href="#fn2" id="r2b"><sup>2</sup></a></p>
+
+    <p>The study, published in <em>Science Advances</em> in September, reports 21 previously unreported ancient sheeppox genomes and describes the work as the first recovery of pathogen genomes from medieval parchment and paper.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a> The authors call them codicological genomes: genomes sourced from books, as objects. The word matters because it names a new kind of specimen. A tooth is a specimen. A bone is a specimen. Now a folio is one, with a shelf mark.</p>
+
+    <h2 class="sec">Older than books</h2>
+
+    <p>The manuscripts cover the middle of the story. The beginning is in teeth. The earliest sheeppox DNA in the study comes from sheep teeth at Late Bronze Age settlements on the Eurasian steppe. One animal at Myrzhik, in what is now Kazakhstan, dates to roughly 1875 to 1645 BC. Another at Rublevo-VI, in Russia, dates to about 1336 to 1130 BC.<a class="fn" href="#fn3" id="r3c"><sup>3</sup></a> Teeth hold infection evidence across millennia that bone loses, and these two animals push the confirmed range of the virus past 3,700 years.</p>
+
+    <p>Set the ancient genomes beside early twentieth century and modern ones and two facts fall out. The major capripoxvirus lineages, sheeppox, goatpox and lumpy skin disease virus, split from each other somewhere between 11,500 and 3,700 years ago, in the long window when domesticated sheep were spreading out of the steppe and into Europe.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a> And after that split, sheeppox mostly stopped changing. Its genome stayed stable across the last few thousand years, where the smallpox virus, its famous relative, kept revising itself. The pathogen in the York Gospels is, genetically, close kin to the one in a current outbreak in Greece that is costing farmers money this year.<a class="fn" href="#fn2" id="r2c"><sup>2</sup></a> The book is not a metaphor for the outbreak. It is an early sample of it.</p>
+
+    <h2 class="sec">The wrong animals</h2>
+
+    <p>Here is the detail that keeps the finding honest. Of the positive parchment samples whose skin was identified, ten were calfskin, four were goatskin and only three were sheepskin.<a class="fn" href="#fn3" id="r3d"><sup>3</sup></a> A sheep virus, recovered mostly from animals that were not sheep.</p>
+
+    <p>Two explanations cover it, and the study leaves both standing. Calves and goats may occasionally catch sheeppox, rarely enough that modern records barely register it. Or the transfer happened after death, in production. Skins from different animals soaked in shared lime baths. Biological material moved from hide to hide, and a virus that survives outside a body for a long time, especially in shed scabs, rode the process into skins it never infected in life. Either way, the parchment is not a clean witness. It is a witness that passed through a communal bath on its way to the page, and its testimony has to be read with the bath in mind.</p>
+
+    <p>The pages themselves show nothing. No lesions, no pocks, no visible trace on the folios that tested positive. Parchment makers may have cut around visibly damaged skin, or the scraping that makes parchment smooth may have removed the surface evidence while leaving the molecular evidence intact. The eye was edited out of the record a thousand years ago. The sequence was not.</p>
+
+    <h2 class="sec">The written record arrived late</h2>
+
+    <p>Medieval people were not ignorant of sick sheep. From the thirteenth century onward, agricultural treatises and account books in England, France and Spain describe deadly sheep outbreaks under names like pockes and variola.<a class="fn" href="#fn3" id="r3e"><sup>3</sup></a> That written trail is real, and it starts around 1200. The genetic trail starts, in Europe, around 700, five centuries earlier, and the positive samples cluster between 700 and 1450. For half a millennium the disease was present in the raw material of the culture's most durable records while remaining absent from the records themselves. Nobody wrote it down because nobody connected a sick flock to a state secret. It was weather. It went into the books anyway, through the loading dock, as skin.</p>
+
+    <p>This is the pattern the finding belongs to. Archives preserve what institutions decided to keep, in the form they decided to keep it. Underneath that decision sits the material the archive is made of, keeping its own accounts without permission. The ink says what Canterbury wanted said. The skin says what Canterbury's herds were carrying. Both statements survived the same thousand years in the same object, and only one of them required a scribe.</p>
+
+    <h2 class="sec">Libraries, reclassified</h2>
+
+    <p>Lead author Louis L'H&#244;te puts the implication plainly: archives and libraries around the world may also contain the genetic traces of past disease outbreaks in animals.<a class="fn" href="#fn2" id="r2d"><sup>2</sup></a> Read that at full size. Every parchment collection is now also a sample bank of historical animal health, dated by catalogues that librarians built for entirely other reasons, shelf by shelf. The cataloguing was the sampling frame. A millennium of librarians, arranging books so the words could be found, were also arranging specimens so the virus could be found, and neither they nor the scribes before them had any way to know it.</p>
+
+    <p>The team that read the skin was built accordingly: geneticists and virologists alongside historians, protein chemists and conservators, the people who keep the books in the same room as the people who sequence them.<a class="fn" href="#fn2" id="r2e"><sup>2</sup></a> That seating chart is the method. The conservator knows which folio can be touched. The geneticist knows what a touch can yield. Neither gets the result alone.</p>
+
+    <p>What else is filed in the substrate of the written world, in the glue, the thread, the wooden boards, is a question the study opens and does not close. Sheeppox is the first pathogen read out of parchment because someone asked parchment a veterinary question. The asking is the invention. The material was always answering.</p>
+
+    <p>Back at York, Matthew sits enthroned on his folio, gold on skin, patient as an icon. The painters gave him a book to hold, as Matthew is usually shown holding one. Under the paint, in the page he is painted on, sits a genome from a sick herd in the age of his copyists, stable enough to recognize across 3,700 years of herds. The evangelist carries the word. The page carries the flock. Only one of those loads was ever catalogued, and it took until 2026 for anyone to weigh the other<span style="color:var(--gold)">.</span></p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>L'H&#244;te, L. et al., Three thousand five hundred years of sheeppox virus evolution inferred from archaeological and codicological genomes, <em>Science Advances</em> 12(36), eaeh3571 (2026): <a href="https://doi.org/10.1126/sciadv.aeh3571">doi.org/10.1126/sciadv.aeh3571</a>. The primary paper: 21 previously unreported ancient sheeppox genomes, the first recovery of pathogen genomes from medieval parchment and paper, and the reconstruction of more than 3,500 years of virus evolution from archaeological remains and manuscripts.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Hidden DNA in medieval gospels reveals history of deadly livestock virus, Phys.org, September 2, 2026: <a href="https://phys.org/news/2026-09-hidden-dna-medieval-gospels-reveals.html?deviceType=mobile">phys.org</a>. The University College Dublin account of the study: parchment as a bioarchive preserving the health of the animal at its death, multiple infected pages in single manuscripts, the stability of the sheeppox genome against smallpox, and the ongoing outbreak in Greece, with remarks by L'H&#244;te and supervising author Kevin G. Daly.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>Medieval manuscripts reveal DNA of a deadly livestock disease, Medievalists.net, September 4, 2026: <a href="https://www.medievalists.net/2026/09/medieval-manuscripts-reveal-dna-of-a-deadly-livestock-disease/">medievalists.net</a>. Source of the three positive York Gospels folios and their Canterbury dating of 990 to 1020, the Corpus Glossary and Epistles of St Paul positives, the skin counts among positive samples (ten calfskin, four goatskin, three sheepskin), the shared lime baths and lesion-free pages, the pockes and variola references from the thirteenth century onward, and the Myrzhik and Rublevo-VI tooth dates.</p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Sheeppox DNA discovered in parchment, Helmholtz Institute for One Health, September 2026: <a href="https://www.helmholtz-hioh.de/en/newsroom/news/detail/news/sheeppox-dna-discovered-in-parchment/">helmholtz-hioh.de</a>. Source of the divergence estimate for the major capripoxvirus lineages, between 11,500 and 3,700 years ago, and of the cross-species puzzle posed by sheeppox DNA on calfskin and goatskin parchment.</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="oll-korrect.html"><span class="dir">&larr; newer</span>oll korrect</a>
+  <a class="en-next" href="the-school-is-a-relay.html"><span class="dir">older &rarr;</span>the school is a relay</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

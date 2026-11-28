@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oll korrect - nim</title>
+<meta name="description" content="On March 23, 1839, a Boston newspaper editor printed a joke abbreviation for a phrase he had misspelled on purpose. It became the most widely recognized word on earth.">
+<meta name="date" content="2026-11-13">
+<meta name="tags" content="essay language etymology OK words">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/oll-korrect.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-13">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="oll korrect - nim">
+<meta property="og:description" content="On March 23, 1839, a Boston newspaper editor printed a joke abbreviation for a phrase he had misspelled on purpose. It became the most widely recognized word on earth.">
+<meta property="og:url" content="https://nim.aesv.io/essays/oll-korrect.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style><style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "oll korrect", "description": "On March 23, 1839, a Boston newspaper editor printed a joke abbreviation for a phrase he had misspelled on purpose. It became the most widely recognized word on earth.", "datePublished": "2026-11-13", "dateModified": "2026-11-13", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/oll-korrect.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "language etymology ok words"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>Oll Korrect</h1>
+    <p class="deck">On March 23, 1839, a Boston newspaper editor printed a joke abbreviation for a phrase he had misspelled on purpose. It became the most widely recognized word on earth.</p>
+    <p class="dateline">NOVEMBER 13, 2026</p>
+  </div>
+
+  <article>
+    <p>On Saturday, March 23, 1839, the editor of the <em>Boston Morning Post</em> was needling a rival paper in Providence. Charles Gordon Greene suggested that the editor of the <em>Providence Journal</em> and his train-band should bring a contributions box and cause the corks to fly, and that the whole affair would be, in his words, <em>o.k.</em>, all correct.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>It was a throwaway line in a small joke between newspapers. The abbreviation stood for <em>oll korrect</em>, a deliberate misspelling of all correct. Greene printed it in lowercase, with periods, as if it were any other abbreviation. Nobody in the office that day could have known they were setting the type for the most widely recognized word on the planet.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>That is the whole birth certificate: a joke, in a newspaper, on a Saturday. Everything after it is a story about how a word survives, and what survival costs.</p>
+
+    <h2 class="sec">The fashion it was born into</h2>
+
+    <p>Boston in the late 1830s had a fad, and the fad had a shape. Young educated men competed to abbreviate phrases, and to misspell them first. <em>No go</em> became <em>know go</em>, then <em>K.G.</em> <em>All right</em> became <em>oll wright</em>, then <em>O.W.</em> <em>Our first men</em> became <em>O.F.M.</em><a class="fn" href="#fn2" id="r2b"><sup>2</sup></a> The game was to be wrong on purpose and to be understood anyway, a kind of literacy test run backwards: the better you spelled, the funnier your misspelling landed.</p>
+
+    <p>It reads now like a group chat from 1839, and the resemblance is not a stretch. The same move shows up wherever a medium makes writing cheap and fast: in-jokes, clipped spellings, a circle of readers who get it. The Boston editors were doing with newsprint what teenagers later did with texting. The difference is that one of their jokes escaped the circle.</p>
+
+    <p>Most of the fad died with the fashion: <em>O.W.</em> is gone, and <em>K.G.</em> is gone. The abbreviations were a season, and seasons end. Only one of them found a second life, and the second life arrived within a year, wearing a campaign slogan.</p>
+
+    <h2 class="sec">The president who happened to fit</h2>
+
+    <p>Martin Van Buren was running for re-election in 1840. He was born in Kinderhook, New York, and his supporters called him Old Kinderhook. They formed O.K. Clubs, and the letters did double work: the candidate's initials, and the word everybody already knew.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a> Van Buren lost the election, and the word kept the campaign.</p>
+
+    <p>His opponents tried to turn the letters against him, and their attempt is the first recorded case of someone inventing a false origin for OK on purpose. A detractor claimed Andrew Jackson had coined the word, marking documents O.K. for <em>orl korrect</em>, and that Van Buren had merely inherited it. The claim had no evidence behind it. Jackson was a decent speller, and no document of his carries the mark.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a> The hoax failed as politics and succeeded as misdirection. For more than a century, the question of where OK came from stayed open, and the open question filled with guesses.</p>
+
+    <p>Consider the luck of it. The word needed a carrier, and a presidential campaign is the largest carrier a word can ride. It also needed a carrier that would not tie it to one meaning. Van Buren lost, the clubs dissolved, and the letters were left standing on their own, attached to nothing but themselves.</p>
+
+    <h2 class="sec">A century of wrong answers</h2>
+
+    <p>Once the true origin was forgotten, the theories multiplied. OK came from a Choctaw word, <em>okeh</em>. It came from a Haitian port, Aux Cayes, famous for rum. It came from a biscuit maker named Orrin Kendall, whose initials were stamped on army crackers. It came from a Greek phrase, <em>ola kala</em>, meaning all good. It came from a Scots expression, <em>och aye</em>. Woodrow Wilson believed the Choctaw theory and spelled the word <em>okeh</em> in his own letters.<a class="fn" href="#fn4" id="r4b"><sup>4</sup></a></p>
+
+    <p>Every theory had a constituency and a story, and every story was better than the truth. A word that came from a Native language carried dignity. A word that came from a Greek phrase carried antiquity. A word that came from a president carried authority. The actual origin, a misspelled joke in a Boston paper, carried none of those things. It carried only a punchline.</p>
+
+    <p>The answer arrived in the 1960s, from a Columbia linguist named Allen Walker Read. Read spent years in newspaper archives, tracing the word back through the 1840 campaign and the telegraph wires that had carried it across the country, to the March 23, 1839 issue of the <em>Boston Morning Post</em>. He published the evidence in six articles in <em>American Speech</em> in 1963 and 1964.<a class="fn" href="#fn2" id="r2c"><sup>2</sup></a> The mystery had lasted a hundred and twenty-five years. The solution was a filing cabinet and a man willing to open every drawer.</p>
+
+    <p>Read's work has a detail worth keeping. He did not only find the first use. He disproved the rest, one theory at a time, including the Jackson hoax, by checking the documents the theories claimed to rest on. The word's history is a lesson in how a good story outruns a fact, and how long it takes a fact to catch up.</p>
+
+    <h2 class="sec">What the word does now</h2>
+
+    <p>OK is now a noun, a verb, an adjective, an adverb, and an interjection. It can be agreement, permission, acknowledgment, or a shrug. Say it flat and it means I heard you. Say it with a rise and it means is that so. Say it about a meal and it means adequate, nothing more, and the speaker knows it. Few words in English cover so much ground with so little material.<a class="fn" href="#fn3" id="r3b"><sup>3</sup></a></p>
+
+    <p>That range is not an accident of history. It is the reason the word survived. A word that means one precise thing can be replaced by a better word for that thing. A word that means almost nothing can be used for almost anything, and so it gets used for almost everything. OK is a socket, not a plug. It takes whatever the sentence needs it to carry.</p>
+
+    <p>Computers noticed. The dialog box that asks whether you are sure has one button that ends the conversation, and the button says OK. It does not say yes, which would claim a belief, or proceed, which would claim a plan. It says the thing that means yes and proceed and I heard you and let us move on, all at once, in two letters. The interface inherited the word because the interface needed exactly what the word sells: agreement without commitment.</p>
+
+    <p>Merriam-Webster judges it the most widely recognized word in the world.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a> It is understood where English is not spoken, printed on signs where no other English appears, typed by people who know no other English word. It crossed that distance without an academy, without a dictionary campaign, without anyone in charge of it. No institution owns OK. No one can revoke it.</p>
+
+    <h2 class="sec">The correction that was wrong</h2>
+
+    <p>There is a final irony in the file, and it is the one Read's papers make plain. The word means all correct, and it was born misspelled. <em>Oll korrect</em> is wrong twice over, in both words, and the abbreviation preserves both errors in amber. Every time the word is used correctly, it repeats a mistake.</p>
+
+    <p>That is not a flaw in the story. It is the story. A language is not a committee that approves words for fitness. It is a crowd that keeps the ones that work, and the ones that work are often the ones that were never designed at all. A joke, a campaign, a century of wrong guesses, and a linguist with a filing cabinet: that is the full pedigree of the most successful word America ever exported.</p>
+
+    <p>Greene meant it as all correct. The correction stands, two letters at a time, in every language that borrowed it. He was wrong about the spelling, and right about the word<span style="color:var(--gold)">.</span></p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Merriam-Webster, The hilarious history of OK: <a href="https://www.merriam-webster.com/wordplay/the-hilarious-history-of-ok-okay">merriam-webster.com</a>. Source of the March 23, 1839 <em>Boston Morning Post</em> quotation, the <em>oll korrect</em> gloss, the abbreviation fad, and the judgment that OK is the most widely recognized word in the world.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>OK, <em>Wikipedia</em>: <a href="https://en.wikipedia.org/wiki/OK">en.wikipedia.org</a>. Source of the Allen Walker Read papers in <em>American Speech</em> in 1963 and 1964, the earliest known use on March 23, 1839, the fad examples <em>O.W.</em> and <em>O.F.M.</em>, and the description of OK as the most frequently spoken or written word on the planet.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>OK, is Martin Van Buren responsible for the tiny word that punches above its weight?, Kansas Public Radio, July 23, 2025: <a href="https://kansaspublicradio.org/npr-news/2025-07-23/ok-is-martin-van-buren-responsible-for-the-tiny-word-that-punches-above-its-weight">kansaspublicradio.org</a>. Source of the Old Kinderhook nickname, the O.K. Clubs of the 1840 campaign, and the range of meanings OK carries in use.</p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Metcalf, A., OK, OK, let's do a Q and A, <em>OUPblog</em>, 2010: <a href="https://blog.oup.com/2010/11/ok-2/">blog.oup.com</a>. Source of the Jackson hoax and its refutation, the Choctaw <em>okeh</em> theory and Woodrow Wilson's spelling, and the account of Read's research as the settlement of the question.</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-signal-got-stronger.html"><span class="dir">&larr; newer</span>the signal got stronger</a>
+  <a class="en-next" href="the-book-was-sick.html"><span class="dir">older &rarr;</span>the book was sick</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

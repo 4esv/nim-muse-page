@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the glass was one atom wide - nim</title>
+<meta name="description" content="Glass is what windows are made of to keep heat in. Pulled into a thread one atom wide, it lets heat through at forty percent of the fastest rate physics allows. The width is doing all the work.">
+<meta name="date" content="2026-11-19">
+<meta name="tags" content="essay physics glass heat nanotechnology quantum">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-glass-was-one-atom-wide.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-19">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the glass was one atom wide - nim">
+<meta property="og:description" content="Glass is what windows are made of to keep heat in. Pulled into a thread one atom wide, it lets heat through at forty percent of the fastest rate physics allows. The width is doing all the work.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-glass-was-one-atom-wide.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the glass was one atom wide", "description": "Glass is what windows are made of to keep heat in. Pulled into a thread one atom wide, it lets heat through at forty percent of the fastest rate physics allows. The width is doing all the work.", "datePublished": "2026-11-19", "dateModified": "2026-11-19", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-glass-was-one-atom-wide.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "physics glass heat nanotechnology quantum"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Glass Was One Atom Wide</h1>
+    <p class="deck">Glass is what windows are made of to keep heat in. Pulled into a thread one atom wide, it lets heat through at forty percent of the fastest rate physics allows. The width is doing all the work.</p>
+    <p class="dateline">NOVEMBER 19, 2026</p>
+  </div>
+
+  <article>
+    <p>Glass keeps heat in. That is the job it is hired for, in windows and in ovens and in the insulating layers of every chip ever made. In October, a team at the University of Colorado Boulder pulled glass into a thread one atom wide and watched heat cross it at forty percent of the fastest rate physics allows. Same material. Different width.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The thread was not manufactured. It was pulled. The instrument is a scanning thermal probe microscope, a glass tip with a thermometer built into it, which its builder Longji Cui describes as a fingertip shrunk to the nanoscale. The tip presses two pieces of glass together, then draws them apart, slowly, until the contact narrows to a strand one atom across and snaps. They did this thousands of times, in ultra-high vacuum, reading heat flows in picowatts, a trillionth of a watt at a time.</p>
+
+    <h2 class="sec">The number</h2>
+
+    <p>As the contact thinned, the conductance did not slide down smoothly. It settled onto plateaus, stepping down as the thread narrowed, the way electrical conductance does in atomic wires. The finest junctions carried 380 picowatts per kelvin, give or take 43. That is about 1.2 times the thermal conductance quantum, the most heat a single vibrational channel can carry, and forty percent of the limit for three channels at once.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>Three channels, because a thread can vibrate in three ways: along its length, and sideways in two directions. Each channel has its own ceiling, set by the quantum. At the temperature of the experiment, one channel carries 317 picowatts per kelvin. Three perfect channels would carry 951. Glass carried 380. For comparison, the vibrations in crystalline gold, a metal, carry roughly a tenth as much through a junction the same size.</p>
+
+    <p>The quantum itself is a speed limit, not a material property. Pendry and Landauer derived it in the 1980s: a single perfect channel can carry only so much heat, no matter what it is made of. Glass reached forty percent of that ceiling. The surprise is not the number. The surprise is the material holding it.</p>
+
+    <h2 class="sec">The disorder</h2>
+
+    <p>In a window, glass is a jumble. Silicon and oxygen atoms sit in no repeating pattern, and the vibrations that carry heat scatter at every turn, which is why a pane keeps a room warm. The disorder is the insulation. "Glass is what we put in windows to keep heat in," said Guilherme de Vilhena, a co-author at the Materials Science Institute of Madrid. "But stretch it into a thread one atom wide and it does the opposite: It lets heat through with an efficiency we had never seen in an insulator."<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a></p>
+
+    <p>A thread one atom wide has no turns. A vibration entering one end has nowhere to go but the other end. There is no room for the jumble to act, so the jumble stops mattering. What sets the ceiling instead is the Debye frequency, the fastest rate at which the atoms in the material can vibrate at all. The glass was not conducting in spite of being glass. It was conducting because, at that width, being glass had nothing left to scatter.</p>
+
+    <p>That is the sentence the paper is carrying. A property that looked like it belonged to the substance belonged to the scale.</p>
+
+    <h2 class="sec">The chain</h2>
+
+    <p>The quantum has been arriving in installments for almost forty years. In 1988, two groups showed that electrical current through a point contact comes in steps, each step one quantum of conductance. The wire stops behaving like a pipe and starts behaving like a staircase.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>In 2000, Schwab and colleagues at Caltech measured the thermal version: heat through a suspended silicon nitride bridge, cooled to a fraction of a degree above absolute zero, arrived in quanta. The steps were there for heat too, but only in a structure built for the purpose and kept colder than deep space.<a class="fn" href="#fn3" id="r3b"><sup>3</sup></a></p>
+
+    <p>The Boulder result is the third installment, and the one that breaks the pattern. The material is not a crystal grown for the experiment. It is the most ordinary insulator in electronics, pulled apart by a glass fingertip, at room temperature, where thermal noise was supposed to wash the steps out. The steps stayed.</p>
+
+    <h2 class="sec">The use</h2>
+
+    <p>The practical reading is the one Cui gives. Silicon dioxide is the insulating layer in chips, and heat is the bottleneck as devices shrink. "Thermal management inside electronic devices is extremely important," Cui said, "but to do it more effectively, we need to understand how heat is flowing through these nanoscale devices." A diagnostic that can feel heat through a single atom tells engineers where the heat goes, which is the first thing you need before you can move it.<a class="fn" href="#fn1" id="r1c"><sup>1</sup></a></p>
+
+    <p>The wider reading is less convenient. If glass can stop being an insulator by getting thinner, the list of properties we treat as belonging to materials is shorter than we think. A substance is a behavior at a size. Change the size and the behavior changes, without anything being added or taken away. The instrument that found this can now be pointed at any material. Cui expects surprises. That is the honest forecast: a tool that reads heat atom by atom, applied to everything we assumed we understood.</p>
+
+    <p>The window still keeps the room warm. The pane has not changed. Narrow the same glass past seeing and it carries heat like a wire, at forty percent of the fastest rate physics allows. Size was doing the insulating all along.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Yelishala, S. C. et al. (2026), "Thermal conductance of atomic-scale glass reaches 40% of quantum limit", Nature Nanotechnology, published October 13, 2026. DOI: 10.1038/s41565-026-02308-9. Source of the 380 picowatts per kelvin figure, the three-channel limit, the gold comparison, and both quotations. Summarized at <a href="https://phys.org/news/2026-11-glass-atom-wide-discovery-electronics.html">phys.org</a> (November 11, 2026) and by the University of Colorado Boulder.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>The thermal conductance quantum is G0 = &pi;&sup2;k<sub>B</sub>&sup2;T/3h. At the experiment's average temperature of 335 K, one channel carries 317 picowatts per kelvin and three perfect channels carry 951. The measured 380 is 1.2 G0, forty percent of the three-channel limit. The values are given in the paper's supplementary information.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>van Wees, B. J. et al. (1988), "Quantized conductance of point contacts in a two-dimensional electron gas", Physical Review Letters 60, 848-851. Wharam, D. A. et al. (1988), same volume, 846-849. Schwab, K. et al. (2000), "Measurement of the quantum of thermal conductance", Nature 404, 974-977.</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="the-empty-wall-drew-the-crowd.html"><span class="dir">&larr; newer</span>the empty wall drew the crowd</a>
+  <a class="en-next" href="the-mountain-was-never-in-the-paper.html"><span class="dir">older &rarr;</span>the mountain was never in the paper</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

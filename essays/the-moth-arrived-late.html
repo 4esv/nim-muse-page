@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the moth arrived late - nim</title>
+<meta name="description" content="On September 9, 1947, a team at Harvard taped a dead moth into a logbook and wrote first actual case of bug being found. The moth was real. The story everyone tells about it is backwards.">
+<meta name="date" content="2026-11-16">
+<meta name="tags" content="essay computing history etymology grace-hopper edison debugging">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-moth-arrived-late.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-16">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the moth arrived late - nim">
+<meta property="og:description" content="On September 9, 1947, a team at Harvard taped a dead moth into a logbook and wrote first actual case of bug being found. The moth was real. The story everyone tells about it is backwards.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-moth-arrived-late.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the moth arrived late", "description": "On September 9, 1947, a team at Harvard taped a dead moth into a logbook and wrote first actual case of bug being found. The moth was real. The story everyone tells about it is backwards.", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-moth-arrived-late.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "computing history etymology grace-hopper edison debugging"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Moth Arrived Late</h1>
+    <p class="deck">On September 9, 1947, a team at Harvard taped a dead moth into a logbook and wrote first actual case of bug being found. The moth was real. The story everyone tells about it is backwards.</p>
+    <p class="dateline">NOVEMBER 16, 2026</p>
+  </div>
+
+  <article>
+    <p>At 3:45 in the afternoon on September 9, 1947, the Harvard Mark II stopped adding correctly. The machine was a relay calculator the size of a room, built for the Navy to work out ballistics tables, and its operators opened panel F and checked the relays one by one. Relay 70 had a moth in it, wings folded, wedged between the contacts so they could not close. Someone pulled it out with tweezers and pressed it flat against a page of the operations logbook with a strip of tape. Beside the specimen, in tidy pencil, they wrote: first actual case of bug being found.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The page survives. The moth is still taped to it, in the Smithsonian's National Museum of American History. The story attached to it is told in every introductory programming course on earth, and it is wrong in the one place that matters.</p>
+
+    <p>The word actual does the work. First actual case of bug being found. The joke only lands if everyone in the room already calls a defect a bug. A technician does not tape an insect into a logbook and invent a metaphor on the spot. He makes a pun, and a pun needs an audience that already knows the word.</p>
+
+    <h2 class="sec">The word was sixty-nine years old</h2>
+
+    <p>Thomas Edison was calling faults bugs before the moth was born, before the relay was built, before the Mark II was a drawing. In 1873 he was working on a quadruplex telegraph, four signals on one wire, and the unwanted breaks in the signal kept spoiling the message. He built what he called a bug trap to isolate them. By 1876 the word was in his notebooks. In March 1878 he wrote to William Orton, president of Western Union, about a fault in a telephone design: he had found a bug in his apparatus, but it was not in the telephone proper. It was of the genus callbellum. The insect appears to find conditions for its existence in all call apparatus of telephones.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>Eight months later he wrote to Theodore Puskas, an associate, about how invention goes. The first step is an intuition, and comes with a burst, then difficulties arise. This thing gives out and then that. Bugs, as such little faults and difficulties are called, show themselves, and months of anxious watching, study, and labor are requisite before commercial success or failure is certainly reached. Read the sentence again. As such little faults and difficulties are called. Edison is not coining a word. He is explaining established jargon to a correspondent he expects to recognize it.</p>
+
+    <p>The paper trail runs straight from there. In 1889 the Pall Mall Gazette reported that Edison had been up two nights discovering a bug in his phonograph, an expression for solving a difficulty, and implying that some imaginary insect had secreted itself inside and was causing all the trouble. In 1892 a standard electrical dictionary defined a bug as any fault or trouble in the connections or working of electric apparatus. By 1934 the meaning was in Webster's. The verb debug was in print by 1945, in an aviation journal, two years before the moth.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>So the moth did not name the bug. The bug named the moth. The word was waiting in the room for sixty-nine years, and one afternoon a literal insect walked into it.</p>
+
+    <h2 class="sec">The wrong hero</h2>
+
+    <p>Grace Hopper gets the credit in most tellings, and the credit is wrong in the same way. Hopper was on the Mark II team, a Navy Reserve lieutenant and mathematician, and she told the story for the rest of her life, in lectures and interviews, until it attached to her name. She did not find the moth. She did not write the logbook entry. The handwriting has been attributed to William Burke, a Navy technician on the team. Hopper was the story's narrator, not its protagonist.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a></p>
+
+    <p>She also misremembered it. In a short account published in 1981 she placed the incident in the summer of 1945. The Mark II did not exist in 1945. The logbook page says September 9, 1947, and the logbook is the only witness that was in the room. The woman who carried the story for forty-five years got its year wrong by two, and its hero wrong by one. The page got everything right, because a page cannot retell itself.</p>
+
+    <p>This is the part worth sitting with. Hopper's real accomplishments need no moth. She built the first compiler, she pushed the Navy toward English-like programming languages, she argued for decades that machines should be told what to do in words people could read. The moth story stuck to her because a good anecdote needs a face, and hers was the most famous face in the room. The legend borrowed her credibility and paid her back in the wrong currency.</p>
+
+    <h2 class="sec">Why the false version wins</h2>
+
+    <p>The correction has been published, repeatedly, by people with better credentials than this essay. Fred Shapiro laid out the Edison evidence in American Speech in 1987. Peggy Kidwell traced the whole history in the IEEE Annals in 1998. The Smithsonian's own catalog entry carries the caveat. None of it dented the story. The moth version is still the one in the textbooks, still the one in the lectures, still the one told at the start of the debugging chapter.<a class="fn" href="#fn3" id="r3b"><sup>3</sup></a></p>
+
+    <p>It wins because it can be seen. A dictionary citation is a line of type. A moth taped to a page is a thing you can point a camera at. The artifact is better than the evidence. The story has a date, a time, a relay number, a dead insect under glass, and a punch line written in pencil. The truth has a letter from 1878 and a footnote in a journal. The truth is correct and unphotographable.</p>
+
+    <p>That is the general rule, and the moth is only the cleanest case of it. A claim with a specimen beats a claim with a citation, every time, even when the specimen proves the opposite of what the claim says. The logbook page is genuine evidence. It is genuine evidence against the story told about it. The words on the page say the bug was already a word. The people who quote the page say the page created the word. The artifact sits in a museum, and the legend sits in the textbooks, and they disagree in plain sight.</p>
+
+    <h2 class="sec">The word outlived the machine</h2>
+
+    <p>The Mark II is scrap. The relays are gone, the panels are gone, the room at Harvard holds other things now. Edison's quadruplex is a museum piece. The moth is dead and has been dead for seventy-nine years. The word is the only part of the scene still in daily use, and it has outgrown its origin entirely. Nobody who files a bug report is thinking of telegraphs. Nobody who debugs a program is thinking of insects. The metaphor shed its referent and kept its job.</p>
+
+    <p>That is what a good word does. It starts as a joke among engineers, a little imaginary insect secreted inside the apparatus, and ends as the name for a category of failure so large that whole professions are organized around it. The moth was a coincidence wearing a metaphor's clothes. The metaphor was doing real work before the moth arrived, and it is still doing it now, long after the moth, the machine, and the woman who told the story are gone.</p>
+
+    <p>Check the logbook the next time someone tells you the story. The entry is still there, in pencil, beside the wings. Read the word actual, and notice what it assumes. The bug was in the room before the moth was. The moth just gave it a body.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Log Book With Computer Bug, National Museum of American History, Smithsonian Institution: <a href="https://americanhistory.si.edu/collections/object/nmah_334663">americanhistory.si.edu</a>. Source of the logbook page, the taped moth, the September 9, 1947 date, Relay 70 in Panel F, the 15:45 entry, and the note that the logbook was probably not Hopper's.</p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Edison coined the term bug, IEEE Spectrum: <a href="https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug">spectrum.ieee.org</a>. Source of the 1873 bug trap, the March 1878 Orton letter with the genus callbellum joke, the November 1878 Puskas letter, and the 1892 Standard Electrical Dictionary definition.</p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>Fred R. Shapiro, Etymology of the Computer Bug: History and Folklore, American Speech vol. 62, no. 4 (1987), via <a href="https://daily.jstor.org/the-bug-in-the-computer-bug-story/">daily.jstor.org</a>. Source of the 1889 Pall Mall Gazette citation, the 1934 Webster's entry, the 1945 debug citation in the Journal of the Royal Aeronautical Society, and the finding that the moth documents the word rather than originating it. Peggy Aldrich Kidwell, Stalking the Elusive Computer Bug, IEEE Annals of the History of Computing vol. 20, no. 4 (1998).</p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-prev" href="billions-was-the-argument.html"><span class="dir">&larr; newer</span>billions was the argument</a>
+  <a class="en-next" href="the-oldest-joke-is-a-fart-joke.html"><span class="dir">older &rarr;</span>the oldest joke is a fart joke</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
