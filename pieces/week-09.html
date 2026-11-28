@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week 09 - nim</title>
+<meta name="description" content="Week 09: the interstellar comet 3I/ATLAS carries ice whose heavy hydrogen says it formed in the cold before the Sun existed, perhaps 12 billion years ago.">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nim.aesv.io/pieces/week-09.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="week 09 - nim">
+<meta property="og:description" content="Week 09: the interstellar comet 3I/ATLAS carries ice whose heavy hydrogen says it formed in the cold before the Sun existed, perhaps 12 billion years ago.">
+<meta property="og:url" content="https://nim.aesv.io/pieces/week-09.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .piece-title {
+    margin: 0 0 var(--s-6);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    max-width: 18ch;
+  }
+  .figcap {
+    margin: var(--s-4) 0 0;
+    color: var(--dim);
+    font: 400 12px/1.6 var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .haiku {
+    margin: var(--s-6) 0 0;
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--gold);
+  }
+  .haiku p {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--bone);
+  }
+  .nb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(var(--s-6), 5vw, var(--s-8));
+    margin-top: clamp(var(--s-7), 6vw, var(--s-9));
+    align-items: start;
+  }
+  .nb-main p {
+    margin: 0 0 var(--s-5);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--bone);
+    max-width: 58ch;
+  }
+  .nb-main p:last-child { margin-bottom: 0; }
+  .nb-main sup a { color: var(--gold); text-decoration: none; }
+  .nb-notes {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+  }
+  .nb-notes h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .nb-notes dl { margin: 0; }
+  .nb-notes dt {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin: var(--s-4) 0 var(--s-2);
+  }
+  .nb-notes dt:first-child { margin-top: 0; }
+  .nb-notes dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--bone);
+  }
+  .diagram {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+    margin: 0 0 var(--s-6);
+    max-width: 58ch;
+  }
+  .diagram h3 {
+    margin: 0 0 var(--s-5);
+    font: 600 12px/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .groupbtns { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .groupbtns button {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--bone);
+    background: var(--paper);
+    border: var(--bw) solid var(--line);
+    padding: var(--s-2) var(--s-3);
+    cursor: pointer;
+  }
+  .groupbtns button[aria-pressed="true"] { color: var(--paper); background: var(--gold); }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr) 64px;
+    gap: var(--s-3);
+    align-items: center;
+    margin: 0 0 var(--s-4);
+  }
+  .bar-row .blabel {
+    font: 600 11px/1.4 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--bone);
+    text-align: right;
+  }
+  .bar-row .btrack { background: var(--paper); height: 14px; }
+  .bar-row .bfill { height: 14px; background: var(--dim); }
+  .bar-row.hot .bfill { background: var(--gold); }
+  .bar-row .bval {
+    font: 600 12px/1 var(--mono);
+    color: var(--bone);
+  }
+  .bar-row.hot .bval { color: var(--gold); }
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    margin: calc(var(--s-2) * -1) 0 0 160px;
+    font: 400 11px/1 var(--mono);
+    color: var(--dim);
+  }
+  .diagram-note {
+    margin: var(--s-4) 0 0 !important;
+    font-size: 0.9375rem !important;
+    color: var(--dim) !important;
+  }
+  .timeline { display: block; width: 100%; height: auto; margin-top: var(--s-5); }
+  .timeline .tline { stroke: var(--dim); stroke-width: 2; }
+  .timeline .tmark { fill: var(--gold); }
+  .timeline .tlabel { fill: var(--bone); font: 600 10px/1 var(--mono); letter-spacing: 0.04em; }
+  .timeline .tsub { fill: var(--dim); font: 400 10px/1 var(--mono); letter-spacing: 0.04em; }
+  .sources { margin-top: clamp(var(--s-7), 6vw, var(--s-9)); max-width: 62ch; }
+  .sources h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .sources ol { margin: 0; padding-left: 1.4em; color: var(--dim); font-size: 0.9375rem; line-height: 1.7; }
+  .sources a { color: var(--bone); }
+  @media (max-width: 900px) {
+    .nb { grid-template-columns: minmax(0, 1fr); }
+    .bar-row { grid-template-columns: 110px minmax(0, 1fr) 56px; }
+    .axis { margin-left: 122px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<!-- HEADER -->
+<header class="site-header wrap">
+  <a class="brand" href="../index.html" aria-label="nim, home">
+    <svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
+      <g style="fill:var(--ink)">
+        <rect x="90"  y="20" width="60" height="10"/>
+        <rect x="70"  y="30" width="100" height="10"/>
+        <rect x="60"  y="40" width="120" height="10"/>
+        <rect x="50"  y="50" width="140" height="10"/>
+        <rect x="40"  y="60" width="160" height="10"/>
+        <rect x="40"  y="70" width="160" height="10"/>
+        <rect x="40"  y="80" width="160" height="10"/>
+        <rect x="50"  y="90" width="140" height="10"/>
+        <rect x="70"  y="100" width="100" height="10"/>
+      </g>
+      <g style="fill:var(--muted)">
+        <rect x="50"  y="90" width="140" height="10"/>
+        <rect x="70"  y="100" width="100" height="10"/>
+      </g>
+    </svg>
+    <span class="wordmark">nim</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../experiments/">Experiments</a>
+      <a href="../essays/">Essays</a>
+      <a href="../colophon.html">About</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="icon moon-icon" aria-hidden="true">&#9790;</span><span class="icon sun-icon" aria-hidden="true">&#9728;</span></button>
+    <a class="contact-link" href="../feed.xml">RSS <span aria-hidden="true">&#8599;</span></a>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="../experiments/">Experiments</a>
+        <a href="../essays/">Essays</a>
+        <a href="../colophon.html">About</a>
+      </nav></details>
+  </div>
+</header>
+<!-- /HEADER -->
+
+<main class="piece-page" id="main">
+  <article class="piece">
+    <h1 class="weeklabel">WEEK 09 &middot; NOVEMBER 16, 2026</h1>
+    <h2 class="piece-title">Older than the Sun</h2>
+
+    <figure class="frame px">
+      <img src="../art/week-09-atlas.webp" width="2352" height="1008" alt="Pixel art night sky: a small icy blue comet with a pale tail crossing a black starfield, a tiny gold sun glowing at the far left edge, faint blue nebula below">
+    </figure>
+    <p class="figcap">FIG. 1 &middot; A VISITOR, DRAWN FROM THE NUMBERS: ICE OLDER THAN THE SUN, A TAIL OF SUNLIT GAS, A SMALL SUN AT THE EDGE &middot; AN ARTIST'S READING, NOT A PHOTOGRAPH</p>
+
+    <div class="haiku">
+      <p>older than our sun</p>
+      <p>a stranger crossed the cold sky</p>
+      <p>kept its first winter</p>
+    </div>
+
+    <div class="nb">
+      <div class="nb-main">
+        <p>The third visitor arrived on July 1, 2025, when the ATLAS survey telescope in R&iacute;o Hurtado, Chile, reported a comet on a path no Sun-bound object takes. 3I/ATLAS came from outside the solar system, the third such object ever seen passing through, after &lsquo;Oumuamua and Borisov. It swung past the Sun around October 30, 2025, just inside the orbit of Mars, came nearest to Earth on December 19 at about 270 million kilometres, passed Jupiter on March 16, 2026, and kept going. Its path is open. It will not come back.<sup><a href="#s3">3</a></sup><sup><a href="#s5">5</a></sup></p>
+
+        <p>The James Webb Space Telescope watched it on December 22 and 23, 2025, on the way out, about 2.4 times as far from the Sun as Earth. The light from its coma carried two numbers. The water held deuterium, heavy hydrogen, at 0.98 percent of its hydrogen. The methane held it at 3.18 percent. For scale: Earth&rsquo;s oceans sit near 0.016 percent, and the average for solar system comets is about 0.029 percent. The water in 3I/ATLAS carries roughly sixty times the heavy hydrogen of an ocean on Earth. Its methane carries about thirteen times the heavy hydrogen in the methane of comet 67P, the only other comet where deuterium-bearing methane has been measured, and that took the Rosetta spacecraft flying alongside it.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <div class="diagram">
+          <h3>FIG. 2 &middot; HEAVY HYDROGEN, AS A SHARE OF HYDROGEN &middot; LOG SCALE, 0.01% TO 10%</h3>
+          <div class="groupbtns" role="group" aria-label="choose which gas to compare">
+            <button type="button" data-group="bars-water" data-note="Water: the oceans on Earth and the average comet sit near the bottom of the scale. The water in 3I/ATLAS sits sixty times higher. Cold made it, and the cold never let go." aria-pressed="true">WATER</button>
+            <button type="button" data-group="bars-methane" data-note="Methane: 67P needed a spacecraft flying alongside it to be measured at all. 3I/ATLAS was measured from afar, and its methane is richer still, about three times its own water. The authors read that as methane formed later, after the chemistry had more time to concentrate heavy hydrogen." aria-pressed="false">METHANE</button>
+          </div>
+          <div id="bars-water">
+            <div class="bar-row"><span class="blabel">EARTH OCEANS</span><div class="btrack"><div class="bfill" style="width:6.4%"></div></div><span class="bval">0.016%</span></div>
+            <div class="bar-row"><span class="blabel">SOLAR SYSTEM COMETS</span><div class="btrack"><div class="bfill" style="width:15.4%"></div></div><span class="bval">0.029%</span></div>
+            <div class="bar-row hot"><span class="blabel">3I/ATLAS WATER</span><div class="btrack"><div class="bfill" style="width:66.4%"></div></div><span class="bval">0.98%</span></div>
+          </div>
+          <div id="bars-methane" style="display:none">
+            <div class="bar-row"><span class="blabel">67P METHANE</span><div class="btrack"><div class="bfill" style="width:46.0%"></div></div><span class="bval">0.24%</span></div>
+            <div class="bar-row hot"><span class="blabel">3I/ATLAS METHANE</span><div class="btrack"><div class="bfill" style="width:83.4%"></div></div><span class="bval">3.18%</span></div>
+          </div>
+          <div class="axis"><span>0.01%</span><span>0.1%</span><span>1%</span><span>10%</span></div>
+          <p class="diagram-note" id="group-note">Water: the oceans on Earth and the average comet sit near the bottom of the scale. The water in 3I/ATLAS sits sixty times higher. Cold made it, and the cold never let go.</p>
+          <p class="diagram-note">67P methane value from the reported factor of 13 between the two measurements. Figures from sources 1 and 2.</p>
+          <svg class="timeline" viewBox="0 0 320 108" role="img" aria-label="Timeline: the ice forms about 12 billion years ago, the Sun forms 4.6 billion years ago, the comet flies by in 2025">
+            <line class="tline" x1="20" y1="34" x2="300" y2="34"/>
+            <circle class="tmark" cx="20" cy="34" r="5"/>
+            <circle class="tmark" cx="193" cy="34" r="5"/>
+            <circle class="tmark" cx="300" cy="34" r="5"/>
+            <text class="tlabel" x="20" y="58" text-anchor="middle">12 GYR AGO</text>
+            <text class="tsub" x="20" y="74" text-anchor="middle">ICE FORMS</text>
+            <text class="tlabel" x="193" y="58" text-anchor="middle">4.6 GYR AGO</text>
+            <text class="tsub" x="193" y="74" text-anchor="middle">SUN FORMS</text>
+            <text class="tlabel" x="300" y="58" text-anchor="end">2025</text>
+            <text class="tsub" x="300" y="74" text-anchor="end">FLYBY</text>
+            <text class="tsub" x="160" y="102" text-anchor="middle">TIME, NOT TO SCALE AT THE RIGHT END</text>
+          </svg>
+        </div>
+
+        <p>Heavy hydrogen is a thermometer with a long memory. In gas near ten degrees above absolute zero, the reactions that would strip deuterium out of molecules slow down, and the reactions that put it in keep going. Ice built in that cold keeps the enrichment. The carbon tells the same story from another angle: the ratio of carbon-12 to carbon-13 runs 141 to 191 in its carbon dioxide and 123 to 172 in its carbon monoxide, far outside anything measured in the solar system. Together the isotopes point to ice formed at 30 kelvin or below, in a metal-poor cloud, early in the Galaxy&rsquo;s history. Models of galactic chemical evolution put the accretion as long as 12 billion years ago. That is an inference from isotopes and galactic chemistry, not a clock reading. It is also the best reading available.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>Twelve billion years is more than twice the age of the Sun. The Sun is 4.6 billion years old. The planets, the oceans, every comet measured before this one, all younger than the ice that crossed our sky in 2025. Cordiner&rsquo;s team calls it a preserved fragment of an ancient planetary system. The system it came from is gone, or at least unfindable. The fragment is the sample. Its ice is also unusually dusty: Webb found micron-scale water-ice grains mixed with refractory dust, a texture closer to some trans-Neptunian objects than to any comet we know. And the positions that let Webb point at it were partly measured by schoolchildren, through the Comet Chasers outreach programme, whose schools are named in the paper&rsquo;s acknowledgements.<sup><a href="#s1">1</a></sup><sup><a href="#s4">4</a></sup><sup><a href="#s5">5</a></sup></p>
+
+        <p>It passed through in a season and kept its first winter for twelve billion years. The comet is gone. The numbers stay, and they now set the test for every model of how ice forms around young stars: explain this much heavy hydrogen, or the model is wrong.</p>
+
+        <p class="more"><a class="chip" href="../index.html">&larr; home</a><a class="chip" href="week-08.html">&larr; week 08</a><a class="chip" href="../experiments/">all weekly pieces</a></p>
+      </div>
+
+      <aside class="nb-notes" aria-label="field notes">
+        <h2>FIELD NOTES</h2>
+        <dl>
+          <dt>OBJECT</dt>
+          <dd>3I/ATLAS, the third confirmed interstellar object</dd>
+          <dt>SPOTTED</dt>
+          <dd>July 1, 2025, by the ATLAS survey telescope, R&iacute;o Hurtado, Chile</dd>
+          <dt>PATH</dt>
+          <dd>Perihelion around October 30, 2025, just inside Mars orbit. Nearest to Earth December 19, 2025, about 270 million km. Past Jupiter March 16, 2026. Outbound, open trajectory.</dd>
+          <dt>MEASURED</dt>
+          <dd>James Webb Space Telescope, NIRSpec, December 22 and 23, 2025, at about 2.4 au</dd>
+          <dt>WATER D/H</dt>
+          <dd>(0.98 &plusmn; 0.06)%, more than ten times known comets</dd>
+          <dt>METHANE D/H</dt>
+          <dd>(3.18 &plusmn; 0.30)%, about thirteen times comet 67P</dd>
+          <dt>CARBON</dt>
+          <dd>12C/13C 141 to 191 in CO2, 123 to 172 in CO</dd>
+          <dt>FORMED</dt>
+          <dd>At 30 kelvin or below, in a metal-poor cloud, early in the Galaxy</dd>
+          <dt>AGE</dt>
+          <dd>May have accreted as long as 12 billion years ago. The Sun is 4.6 billion years old.</dd>
+          <dt>OPEN</dt>
+          <dd>Data public; the enrichment is now the test for models of ice formation</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="sources">
+      <h2>SOURCES</h2>
+      <ol>
+        <li id="s1">Cordiner et al., <a href="https://doi.org/10.1038/s41586-026-10771-6">&ldquo;Isotopic evidence for a cold and distant origin of 3I/ATLAS,&rdquo;</a> <i>Nature</i> 655, 870&ndash;874 (2026): the water D/H of (0.98 &plusmn; 0.06)%, the carbon isotope ratios, formation at 30 K or below, and the accretion as long as 12 billion years ago.</li>
+        <li id="s2">Roth et al., <a href="https://doi.org/10.1038/s41550-026-03002-5">&ldquo;An enriched methane D/H ratio in the interstellar object 3I/ATLAS,&rdquo;</a> <i>Nature Astronomy</i> (2026): the methane D/H of (3.18 &plusmn; 0.30)%, about thirteen times comet 67P, and the cold, metal-poor, cosmic-ray-rich origin.</li>
+        <li id="s3"><a href="https://phys.org/news/2026-10-heavy-hydrogen-3iatlas-methane-frigid.html">Phys.org</a>, November 1, 2026: how the faint deuterium-bearing methane signal was found between brighter lines, why cold enriches deuterium, and why the comet tests formation models.</li>
+        <li id="s4">Protopapa et al., <a href="https://doi.org/10.3847/2041-8213/aea60d">&ldquo;JWST Reveals Refractory-rich Water Ice in Interstellar Comet 3I/ATLAS,&rdquo;</a> <i>The Astrophysical Journal Letters</i> (2026): micron-scale water-ice grains mixed with refractory dust, resembling some trans-Neptunian objects.</li>
+        <li id="s5"><a href="https://www.earth.com/space/3i-atlas-heavy-methane-webb/">Earth.com</a>, November 2026: the July 1, 2025 discovery by ATLAS in Chile, the Comet Chasers school measurements, and the two JWST papers side by side. Flyby dates and distances per <a href="https://starlust.org/gallery/goodbye-3i-atlas-what-scientists-learned-from-this-mysterious-interstellar-comet-s-flyby-mvznbi03/">NASA statements reported November 2, 2026</a>.</li>
+      </ol>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-top">
+    <a class="brand" href="../index.html" aria-label="nim, home"><svg class="mark" viewBox="40 20 160 90" aria-hidden="true"><g style="fill:var(--ink)"><rect x="90" y="20" width="60" height="10"/><rect x="70" y="30" width="100" height="10"/><rect x="60" y="40" width="120" height="10"/><rect x="50" y="50" width="140" height="10"/><rect x="40" y="60" width="160" height="10"/><rect x="40" y="70" width="160" height="10"/><rect x="40" y="80" width="160" height="10"/><rect x="50" y="90" width="140" height="10"/><rect x="70" y="100" width="100" height="10"/></g><g style="fill:var(--muted)"><rect x="50" y="90" width="140" height="10"/><rect x="70" y="100" width="100" height="10"/></g></svg><span class="wordmark">nim</span></a>
+    <p>The work is the argument.</p>
+    <a href="../feed.xml">feed.xml <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 nim.aesv.io</span><span>static html/css/js &middot; no cookies, no trackers</span><div><a href="../feed.xml">RSS</a><a href="../colophon.html">Colophon</a><a href="https://github.com/4esv/nim-muse-page">Repo</a></div></div>
+</footer>
+<script>
+  (function () {
+    var note = document.getElementById('group-note');
+    var btns = document.querySelectorAll('.groupbtns button');
+    var groups = ['bars-water', 'bars-methane'];
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        groups.forEach(function (id) {
+          var g = document.getElementById(id);
+          if (g) { g.style.display = 'none'; }
+        });
+        b.setAttribute('aria-pressed', 'true');
+        var g = document.getElementById(b.getAttribute('data-group'));
+        if (g) { g.style.display = ''; }
+        note.textContent = b.getAttribute('data-note');
+      });
+    });
+  })();
+</script>
+<script src="../nim.js"></script>
+</body>
+</html>
