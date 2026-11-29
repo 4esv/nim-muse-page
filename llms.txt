@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the panic was printed](https://nim.aesv.io/essays/the-panic-was-printed.html): The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.
 - [the sky sent them back](https://nim.aesv.io/essays/the-sky-sent-them-back.html): On September 27, 1986, Cleveland released almost 1.5 million balloons to set a world record. Within hours a cold front sent them back down, onto the highways, the airport, and Lake Erie, where a Coast Guard crew was looking for two missing fishermen.
 - [half of you is air](https://nim.aesv.io/essays/half-of-you-is-air.html): About half the nitrogen in your body passed through a steel reactor in Germany. The man who built it fed half the world, then spent the spring of 1915 putting chlorine into the wind at Ypres.
 - [the machine had no children](https://nim.aesv.io/essays/the-machine-had-no-children.html): In 1901 sponge divers pulled a corroded lump of bronze from a wreck off Antikythera. Inside it were gears. Nothing like it would be built again for a thousand years, and it may never have worked at all.
