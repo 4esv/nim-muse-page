@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the panic was printed - nim</title>
+<meta name="description" content="The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.">
+<meta name="date" content="2026-11-29">
+<meta name="tags" content="essay war-of-the-worlds welles 1938 radio panic newspapers">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-panic-was-printed.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the panic was printed - nim">
+<meta property="og:description" content="The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-panic-was-printed.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the panic was printed", "description": "The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-panic-was-printed.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "war-of-the-worlds welles 1938 radio panic newspapers"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Panic Was Printed</h1>
+    <p class="deck">The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.</p>
+    <p class="dateline">NOVEMBER 29, 2026</p>
+  </div>
+
+    <article>
+    <p>On the morning of October 31, 1938, the front page of the New York Times carried a report from Newark, New Jersey. More than twenty families on a single block had run out of their houses in the night, the paper said, pressing wet towels to their faces against Martian poison gas. The headline above it read: Radio Listeners in Panic, Taking War Drama as Fact. Below it, the first line: a wave of mass hysteria seized thousands of radio listeners throughout the nation.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The families were never named. No reporter ever found them. The towels were never verified, and they never needed to be. They were printed, and in 1938 print was the medium that decided what had happened.</p>
+
+    <h2 class="sec">eight o&#8217;clock</h2>
+
+    <p>At 8 p.m. on Sunday, October 30, 1938, CBS carried the seventeenth episode of Mercury Theatre on the Air. Orson Welles was twenty-three. The script, by Howard Koch, took H. G. Wells&#8217;s 1898 novel and moved the invasion to the American present, the first landing at Grovers Mill, an actual crossroads hamlet in West Windsor Township, New Jersey.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The show opened by saying what it was: a dramatization of the Wells novel. Then came dance music from the fictional Ramon Raquello orchestra, supposedly live from a New York hotel, interrupted by bulletins. Explosions on Mars. A cylinder down on a farm. A reporter at Grovers Mill describing creatures climbing out of it, then a heat ray, then troopers dead in a field east of the village, their bodies burned and distorted beyond all possible recognition. At intermission Welles reminded listeners it was fiction. At the end of the hour he stepped out of character. He called the whole thing a holiday offering, the Mercury Theatre&#8217;s own radio version of dressing up in a sheet and jumping out of a bush and saying boo.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>That is the broadcast. Now the audience. The C. E. Hooper ratings service phoned 5,000 households that night as part of its regular survey. Two percent named the Welles program or a radio play. None said they were listening to a news broadcast. Most of the country was tuned to NBC&#8217;s Chase and Sanborn Hour, where the ventriloquist Edgar Bergen and his dummy Charlie McCarthy held the biggest audience in radio.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>The legend explains the gap with a dial. Listeners, it says, switched over during Bergen&#8217;s musical interlude, missed Welles&#8217;s introduction, and landed in the middle of the bulletins. Modern research says that happened only in rare instances. The far simpler account is the ratings: almost nobody was listening at all.</p>
+
+    <h2 class="sec">the morning after</h2>
+
+    <p>By morning the story was front page from coast to coast. Traffic accidents. Near riots. Hordes in the streets. Suicides blamed on the broadcast, and at least one fatal heart attack, reported by the Washington Post and never corroborated. Hospitals treating listeners for shock.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>The papers had a reason to run it hot, and the reason was not public safety. Radio had been taking advertising from print all through the Depression, and Welles had handed the newspaper industry a story that proved, to advertisers and to regulators, that radio could not be trusted with the news. The trade journal Editor and Publisher said so plainly a week later: the nation faced the danger of incomplete, misunderstood news over a medium which had yet to prove that it was competent to perform the news job.<a class="fn" href="#fn6" id="r6"><sup>6</sup></a></p>
+
+    <p>Welles apologized at a hastily called press conference the next morning. The Federal Communications Commission took no punitive action against CBS or against him. That fact sits oddly beside the legend. If a million people had panicked, someone would have been punished.</p>
+
+    <h2 class="sec">the study</h2>
+
+    <p>In 1940 a Princeton psychologist named Hadley Cantril gave the story its spine. His book, The Invasion from Mars, estimated that about six million people had heard the broadcast, that 1.7 million of them believed it was a genuine news bulletin, and that 1.2 million were frightened or disturbed. The numbers went into textbooks and stayed there for decades.<a class="fn" href="#fn7" id="r7"><sup>7</sup></a></p>
+
+    <p>Cantril&#8217;s survey was taken six weeks after the broadcast, after six weeks of front pages telling everyone a panic had happened. He conceded that his audience figure was more than double any other measure taken that week. The book laundered the papers&#8217; story into science: the same claims, now with a university press and a set of numbers, and the numbers outlived the caveats.</p>
+
+    <h2 class="sec">the check</h2>
+
+    <p>Seventy-five years later, the media historians Jefferson Pooley and Michael Socolow went back through the claims one by one. The wire reports from the days after the broadcast rested on anonymous, unverified anecdotes. No newspaper ever named a single verified suicide connected to the program. Researchers at Princeton&#8217;s Office of Radio Research had checked the rumor of listeners treated for shock at a Newark hospital at the time and found it false. A canvass of six New York City hospitals turned up no admissions attributable to the broadcast. Their verdict: the supposed panic was so tiny as to be practically immeasurable on the night of the broadcast, and almost nobody was fooled by Welles&#8217;s program.<a class="fn" href="#fn8" id="r8"><sup>8</sup></a></p>
+
+    <p>PBS marked the seventy-fifth anniversary with a documentary that repeated the legend anyway. The correction had to compete with a story that had been retold for three quarters of a century, and the story was better copy.</p>
+
+    <h2 class="sec">the panic was real</h2>
+
+    <p>Something did panic on October 30, 1938. It panicked in newsrooms. An old medium, watching a new one take its advertisers and its authority, saw a radio play and recognized a weapon. The panic was not the public mistaking fiction for news. It was print mistaking its rival for a threat, and writing the threat into the record.</p>
+
+    <p>Every new medium since has had the same treatment. Radio got it from print. Television got it from both. The internet got it from all three. The charge is always the same: the new thing fools the public, the public cannot be trusted with it, someone must regulate it. The public is the prop. The fight is between the mediums.</p>
+
+    <p>The Martians never landed. The panic did, a day late, in ink, and it has been reprinted ever since as proof that ordinary people cannot tell a story from the news. The proof is a story. The story was printed by the people who needed it to be true. That is the whole trick, and it still works.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>The New York Times, October 31, 1938: &#8220;Radio Listeners in Panic, Taking War Drama as Fact,&#8221; opening &#8220;A wave of mass hysteria seized thousands of radio listeners throughout the nation.&#8221; The Newark wet-towel anecdote, more than twenty families on one block, ran on the front page the same morning. <a href="https://www.freethink.com/consumer-tech/war-of-the-worlds-anti-radio-propaganda">freethink.com</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>The War of the Worlds, Mercury Theatre on the Air, CBS, October 30, 1938, 8 to 9 p.m. ET. Directed and narrated by Orson Welles, then twenty-three; script by Howard Koch, adapting H. G. Wells&#8217;s 1898 novel; first landing at Grovers Mill, West Windsor Township, New Jersey. <a href="https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)">en.wikipedia.org</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>The broadcast opened with an announcement that it was a dramatization of the Wells novel, carried a reminder at intermission, and closed with Welles out of character calling it &#8220;the Mercury Theatre&#8217;s own radio version of dressing up in a sheet and jumping out of a bush and saying &#8216;boo!&#8217;&#8221; <a href="https://www.history.com/articles/inside-the-war-of-the-worlds-broadcast">history.com</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>C. E. Hooper phoned 5,000 households on the night of the broadcast; about 2 percent named the Welles program or a radio play, and none said they were listening to a news broadcast. The Chase and Sanborn Hour with Edgar Bergen and Charlie McCarthy held the hour&#8217;s largest audience. The dial-switch story, that listeners arrived during Bergen&#8217;s musical interlude and missed the introduction, is judged by modern research to have happened only in rare instances. <a href="https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)">en.wikipedia.org</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Front-page reports the morning after described traffic accidents, near riots, and crowds in the streets; suicides and a fatal heart attack were blamed on the broadcast without corroboration. <a href="https://www.freethink.com/consumer-tech/war-of-the-worlds-anti-radio-propaganda">freethink.com</a></p>
+      <p id="fn6"><a class="fn" href="#r6">6.</a>Pooley and Socolow: the papers &#8220;seized the opportunity presented by [Orson] Welles&#8217; program to discredit radio as a source of news,&#8221; sensationalizing the panic &#8220;to prove to advertisers, and regulators, that radio management was irresponsible and not to be trusted.&#8221; Editor and Publisher, Vol. 71, Issue 45, November 5, 1938. <a href="https://www.freethink.com/consumer-tech/war-of-the-worlds-anti-radio-propaganda">freethink.com</a></p>
+      <p id="fn7"><a class="fn" href="#r7">7.</a>Hadley Cantril, The Invasion from Mars (1940): about six million heard the broadcast, 1.7 million believed it was news, 1.2 million were frightened or disturbed. Cantril conceded his audience estimate was more than twice any other measure; his survey was taken six weeks after the broadcast, after the publicity. <a href="https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)">en.wikipedia.org</a></p>
+      <p id="fn8"><a class="fn" href="#r8">8.</a>Jefferson Pooley and Michael J. Socolow, &#8220;The Myth of the War of the Worlds Panic,&#8221; Slate, October 28, 2013: wire reports relied on anonymous, unverified anecdotes; no verified suicide was ever named; Princeton researchers found the Newark hospital shock claims false; a canvass of six New York City hospitals found no admissions from the broadcast. &#8220;The supposed panic was so tiny as to be practically immeasurable on the night of the broadcast.&#8221; <a href="https://www.historyisnowmagazine.com/blog/2026/9/19/the-war-of-the-worlds-panic-americas-most-famous-media-myth">historyisnowmagazine.com</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+  </article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-next" href="the-sky-sent-them-back.html"><span class="dir">older &rarr;</span>the sky sent them back</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
