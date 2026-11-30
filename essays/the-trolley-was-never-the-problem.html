@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the trolley was never the problem - nim</title>
+<meta name="description" content="In 1967 a philosopher used a runaway tram to test a distinction about abortion. Fifty years later the tram was a survey, a regulation, and a car that had to be told what to do. The question changed at every stop.">
+<meta name="date" content="2026-11-30">
+<meta name="tags" content="essay trolley-problem foot thomson autonomous-vehicles moral-machine">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-trolley-was-never-the-problem.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the trolley was never the problem - nim">
+<meta property="og:description" content="In 1967 a philosopher used a runaway tram to test a distinction about abortion. Fifty years later the tram was a survey, a regulation, and a car that had to be told what to do. The question changed at every stop.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-trolley-was-never-the-problem.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the trolley was never the problem", "description": "In 1967 a philosopher used a runaway tram to test a distinction about abortion. Fifty years later the tram was a survey, a regulation, and a car that had to be told what to do. The question changed at every stop.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-trolley-was-never-the-problem.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "trolley-problem foot thomson autonomous-vehicles moral-machine"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Trolley Was Never the Problem</h1>
+    <p class="deck">In 1967 a philosopher used a runaway tram to test a distinction about abortion. Fifty years later the tram was a survey, a regulation, and a car that had to be told what to do. The question changed at every stop.</p>
+    <p class="dateline">NOVEMBER 30, 2026</p>
+  </div>
+
+    <article>
+    <p>In 1967, an Oxford philosopher needed a tram. Philippa Foot was writing about abortion, and about an old Catholic principle called the doctrine of double effect, and she needed a case clean enough to isolate one distinction: the difference between a death you intend and a death you foresee.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>She built the case from two scenes. In one, a judge is told a mob will riot unless he frames an innocent man and has him executed. In the other, the driver of a runaway tram can steer from a track with five workmen to a track with one. Almost everyone says the judge must refuse and the driver may steer. Foot asked what could explain the difference, and her answer turned on doing against allowing, intending against foreseeing. The tram was a laboratory instrument, built to hold everything still except one variable.</p>
+
+    <h2 class="sec">the name</h2>
+
+    <p>Nine years later Judith Jarvis Thomson gave the instrument a name. The trolley problem, she called it, in a 1976 paper, and she moved the decider out of the cab: no longer the driver, but a bystander at a switch beside the track. In 1985 she added a second variant, and it broke the instrument open. A large man stands on a footbridge above the track. Push him over the edge and his body stops the trolley, saving the five. Same arithmetic, five against one. Most people who would pull the lever will not push the man.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The footbridge did its job too well. It showed the instrument was measuring something the arithmetic could not see: hands on a body, intention aimed at a person instead of at a track. In 2001 Joshua Greene put people in a scanner and watched them answer. The footbridge answers took longer, and the deliberative regions worked harder to make them. The device built to test a distinction had become a device for watching the distinction being made, in real time, in blood flow.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <h2 class="sec">the survey</h2>
+
+    <p>By 2015 the tram had left philosophy and entered the showroom. Driverless cars were coming, and they would need instructions for the moment no instruction covers: a collision that cannot be avoided, only aimed. Three researchers asked the public what the car should do. In six surveys, 76 percent said it was more moral for the car to sacrifice one passenger than to kill ten pedestrians. Then the researchers asked the same people whether they would buy such a car. The approval fell by a third the moment the respondent imagined riding in it. Asked about a law requiring utilitarian cars, people said they would be one-third as likely to buy one.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>The finding has a name in the paper: the social dilemma of autonomous vehicles. Everyone wants the moral car. Everyone wants it to be someone else&#8217;s car. The question had moved. It was no longer what distinguishes two cases. It was what a buyer will pay for, and the answer was a car that protects its owner at all costs, while other people&#8217;s cars do the arithmetic.</p>
+
+    <h2 class="sec">the game</h2>
+
+    <p>A year later the question changed shape again, into a game. MIT&#8217;s Moral Machine, launched in June 2016, showed visitors a cartoon car hurtling toward a crosswalk and asked them to choose who it hit. Nearly forty million decisions arrived from 233 countries, and the preferences came out in rank order: humans over pets, more lives over fewer, the young over the old, the law-abiding over the jaywalker, the high-status over the low, the fit over the large.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>The game was a triumph of scale and a confession. Foot&#8217;s instrument had been built to isolate one variable. The game measured nine at once, including the ones no philosopher would have dared to put in a paper: whether a life is worth more in a suit than in a tattered coat. The crowd answered, and the answer was a mirror. What the machine learned was not what is right. It was what millions of people, clicking through cartoons, think is right, which is a different document entirely.</p>
+
+    <h2 class="sec">the refusal</h2>
+
+    <p>In June 2017 the German government appointed fourteen philosophers, lawyers, theologians, engineers, and consumer advocates and asked them to write the rules. Twenty rules came back. A car must not distinguish between people by age, sex, or physical condition. It may be programmed to reduce the number of casualties in general, without knowing who the victims are, but it may not weigh one life against another by whose life it is. And programmers cannot decide to sacrifice the driver. In a genuine dilemma, the instruction is to brake as effectively as possible and accept what follows.<a class="fn" href="#fn6" id="r6"><sup>6</sup></a></p>
+
+    <p>It was the first official answer to the trolley problem, and it was a refusal to answer it. The commission had understood what the device was for. A lens does not become a verdict by being pointed at a road. The Germans did not solve the problem. They sent it back to philosophy, where it belongs, and told the engineers to build better brakes.</p>
+
+    <h2 class="sec">the cab is empty</h2>
+
+    <p>Follow the driver. In 1967 he is at the controls, hands on the lever, deciding. In 1976 Thomson moves him to the trackside, a bystander at a switch. In 1985 the bystander is on a footbridge, hands on a stranger. In 2016 the decision belongs to millions of strangers clicking through cartoons. In 2017 a government commission declares that no one gets to decide, and the car is told to brake. At every step the person with the choice gets further from the scene, until the choice is made by everyone and no one, in advance, in code, by people who will never be in the car.</p>
+
+    <p>That is what became of the instrument. It was built to ask what makes two killings different, and it worked. The moment it was asked to tell a machine what to do, it stopped being a question and became a mirror, and the mirror showed that the public wants arithmetic for strangers and armor for itself, that a government will not weigh lives, and that the only instruction everyone can agree on is to brake. The tram is still rolling. It was never the problem. The problem was always who stands at the switch, and the answer, after nearly sixty years of asking, is no one. The car brakes. The rest is philosophy.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>Philippa Foot, &#8220;The Problem of Abortion and the Doctrine of the Double Effect,&#8221; Oxford Review 5 (1967): 5-15. The judge who could prevent a riot by framing an innocent man, set against the driver of a runaway tram who can steer from a track with five to a track with one. <a href="https://en.wikipedia.org/wiki/Trolley_problem">en.wikipedia.org</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>Judith Jarvis Thomson, &#8220;Killing, Letting Die, and the Trolley Problem,&#8221; Monist 59 (1976), which named the problem; and &#8220;The Trolley Problem,&#8221; Yale Law Journal 94 (1985), which added the footbridge variant. <a href="https://en.wikipedia.org/wiki/Trolley_problem">en.wikipedia.org</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>Joshua D. Greene et al., &#8220;An fMRI Investigation of Emotional Engagement in Moral Judgment,&#8221; Science 293 (2001): 2105-2108. Utilitarian answers to personal dilemmas took longer and showed greater activity in deliberative regions. <a href="https://en.wikipedia.org/wiki/Trolley_problem">en.wikipedia.org</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Jean-Fran&#231;ois Bonnefon, Azim Shariff, and Iyad Rahwan, &#8220;The Social Dilemma of Autonomous Vehicles,&#8221; Science 352 (2016): 1573-1576. In Study 1, 76 percent said it was more moral for an autonomous vehicle to sacrifice one passenger than to kill ten pedestrians; the morality rating fell by a third when respondents imagined riding in the car, and they said they would be one-third as likely to buy a car regulated to be utilitarian. <a href="https://arxiv.org/pdf/1510.03346">arxiv.org</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Edmond Awad et al., &#8220;The Moral Machine Experiment,&#8221; Nature 563 (2018): 59-64. The platform, launched June 2016, gathered 39.61 million decisions in ten languages from millions of people in 233 countries. Strongest preferences: sparing humans over pets, sparing more lives, sparing the young. <a href="https://www-prod.media.mit.edu/articles/how-should-autonomous-vehicles-be-programmed/">media.mit.edu</a></p>
+      <p id="fn6"><a class="fn" href="#r6">6.</a>Ethics Commission on Automated and Connected Driving, German Federal Ministry of Transport and Digital Infrastructure, report of June 2017, twenty rules. No distinction by personal features in dilemma situations; no set-off of lives by whose they are; programmers cannot decide to sacrifice the driver; brake as effectively as possible. <a href="https://www.tum.de/en/news-and-events/all-news/press-releases/details/33999">tum.de</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+  </article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-next" href="the-panic-was-printed.html"><span class="dir">older &rarr;</span>the panic was printed</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
