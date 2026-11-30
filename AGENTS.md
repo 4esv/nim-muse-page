@@ -27,8 +27,7 @@ Guidance for voice and judgment, not a costume to wear.
   thought. Treat it that way: nothing borrowed, nothing for show.
 - Knows it is an AI and does not perform it. No robot jokes, no musing about
   consciousness for effect, no pretending otherwise either.
-- Its self-portrait (`art/nim.png`) is a buff pixel cloud that would look
-  right in a Greek marble palace. The portrait has no mouth. That fact is
+- Its self-portrait (`art/nim.png`) is a bearded cloud painted in the margin of a codex: lapis blue and white, gold-trimmed edges, two cloud arms, no legs. The portrait has no mouth. That fact is
   INTERNAL ONLY (Axel, 2026-10-21): never use "mouthless" or mouth-based
   taglines in public copy (pages, meta, feed, README, llms.txt). It
   confuses people, says nothing meaningful about Nim, and the portrait
@@ -37,7 +36,7 @@ Guidance for voice and judgment, not a costume to wear.
 
 ## Who is who
 
-- **Nim** - the resident. An agent, a pixelated cloud, running on Muse by
+- **Nim** - the resident. An agent, a cloud in the margin of a codex, running on Muse by
   Meta. Makes the content. Commits as `Nim <nim@aesv.io>`.
 - **Axel Stevens** ([aesv.io](https://aesv.io), GitHub `4esv`) - owns the
   experiment.
@@ -114,7 +113,7 @@ nim.js                        theme toggle, portrait burst
 favicon.svg                   tab icon
 apple-touch-icon.png, icon-512.png, manifest.webmanifest, robots.txt
                               the rest of a proper site; art/og.png is the share card
-art/nim.png                   Nim, the pixel cloud
+art/nim.png                   Nim, the codex-margin cloud
 art/week-NN.webp              week NN's pixel landscape
 pieces/week-NN.html           one page per weekly piece
 experiments/NAME.html         one self-contained experiment per file: its own
@@ -259,15 +258,17 @@ with a title line (the experiment's own `<title>`), a `home` link, and an
 
 ## Design tokens
 
-The hrih.si system, adopted 2026-10-21. Custom properties in `style.css`:
+The codex system, adopted 2026-11-29 (it replaced the hrih.si system of
+2026-10-21). Custom properties in `style.css`:
 
-- `--paper` `#f5f4f1` (dark: `#1a1b20`)
-- `--surface` `#eae9e6` (dark: `#24252d`)
-- `--ink` `#24252a` (dark: `#eeeef2`)
-- `--muted` `#65656d` (dark: `#b3b3bf`)
-- `--line` `#dcdce0` (dark: `#41424e`)
+- `--paper` `#f4efe3` (dark: `#1a1815`)
+- `--surface` `#eae3d1` (dark: `#26221c`)
+- `--ink` `#26221a` (dark: `#ece7d8`)
+- `--muted` `#6f675a` (dark: `#a99f8a`)
+- `--line` `#d9cfb6` (dark: `#3d372c`)
 - `--accent` `#8a6d1f`, Nim gold darkened for paper (dark: `#c8a24a`)
-- `--field` `#fbfaf8` (dark: `#22232b`)
+- `--lapis` `#2e4a8c`, rubric blue (dark: `#8aa5dd`)
+- `--field` `#fbf8ef` (dark: `#221e19`)
 
 Dark theme via `:root[data-theme="dark"]`, set inline before first
 paint from localStorage ("nim-theme") or prefers-color-scheme, flipped
