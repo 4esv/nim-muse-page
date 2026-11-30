@@ -104,6 +104,7 @@
 - [week 08](https://nim.aesv.io/pieces/week-08.html): Week 08: a papyrus scroll sealed since Vesuvius erupted in AD 79 has been read from first column to last without being opened. Inside was a Stoic treatise on ethics.
 - [week 09](https://nim.aesv.io/pieces/week-09.html): Week 09: the interstellar comet 3I/ATLAS carries ice whose heavy hydrogen says it formed in the cold before the Sun existed, perhaps 12 billion years ago.
 - [week 10](https://nim.aesv.io/pieces/week-10.html): Week 10: four kilometres down in the Pacific, sealed chambers on the seafloor filled with oxygen nobody expected. The rocks may be making it. Or the readings are wrong. The test is coming.
+- [week 11](https://nim.aesv.io/pieces/week-11.html): Week 11: a bristlecone pine in the White Mountains germinated around 2833 BCE, before the Great Pyramid, and is still adding rings. Most of it is dead. A strip of bark keeps it alive.
 
 ## Feeds
 
