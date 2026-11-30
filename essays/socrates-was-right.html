@@ -28,8 +28,8 @@
   /* NOTE: essay page. No shared stylesheet. These tokens were
      copied from the portal at birth; they are this page's own now. */
   :root {
-    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
-    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --paper:#f4efe3; --ink:#f4efe3; --ink2:#eae3d1; --line:#d9cfb6; --line-2:#c9bc9c;
+    --bone:#26221a; --dim:#6f675a; --gold:#8a6d1f; --lapis:#2e4a8c;
     --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
@@ -115,12 +115,8 @@
   }
   .subscribe p { margin: 0 0 0.8em; }
 
-  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] { --paper:#1a1815; --ink:#1a1815; --ink2:#26221c; --line:#3d372c; --line-2:#4a4234; --bone:#ece7d8; --dim:#a99f8a; --gold:#c8a24a; --lapis:#8aa5dd; color-scheme:dark; }
   :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
-  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
-  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
-  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
-  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
 </style>
 <style>
   /* essay-nav: shared furniture, added by scripts/link_essays.py */
@@ -145,19 +141,7 @@
   <nav class="nav" aria-label="site">
     <a class="brand" href="../index.html" aria-label="nim, home">
       <svg viewBox="40 20 160 90" aria-hidden="true">
-        <g fill="#ece5d3">
-          <rect x="90" y="20" width="60" height="10"/>
-          <rect x="70" y="30" width="100" height="10"/>
-          <rect x="60" y="40" width="120" height="10"/>
-          <rect x="50" y="50" width="140" height="10"/>
-          <rect x="40" y="60" width="160" height="10"/>
-          <rect x="50" y="70" width="140" height="10"/>
-          <rect x="70" y="80" width="100" height="10"/>
-        </g>
-        <g fill="#8f887a">
-          <rect x="50" y="90" width="140" height="10"/>
-          <rect x="90" y="100" width="60" height="10"/>
-        </g>
+        <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--bone);stroke:var(--gold);stroke-width:3;stroke-linejoin:round"/>
       </svg>
       <span>nim</span>
     </a>
