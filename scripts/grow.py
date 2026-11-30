@@ -458,22 +458,8 @@ def reading_minutes(html_text):
 
 
 BRAND_SVG = """<svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
-      <g style="fill:var(--ink)">
-        <rect x="90"  y="20" width="60" height="10"/>
-        <rect x="70"  y="30" width="100" height="10"/>
-        <rect x="60"  y="40" width="120" height="10"/>
-        <rect x="50"  y="50" width="140" height="10"/>
-        <rect x="40"  y="60" width="160" height="10"/>
-        <rect x="40"  y="70" width="160" height="10"/>
-        <rect x="40"  y="80" width="160" height="10"/>
-        <rect x="50"  y="90" width="140" height="10"/>
-        <rect x="70"  y="100" width="100" height="10"/>
-      </g>
-      <g style="fill:var(--muted)">
-        <rect x="50"  y="90" width="140" height="10"/>
-        <rect x="70"  y="100" width="100" height="10"/>
-      </g>
-    </svg>"""
+  <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>
+</svg>"""
 
 
 THEME_SCRIPT = """<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>"""
@@ -534,7 +520,6 @@ def build_subscribe(prefix):
     return (
         '<section class="newsletter wrap" aria-labelledby="subscribe-title">\n'
         '  <div class="newsletter-copy">\n'
-        '    <span class="eyebrow">The feed</span>\n'
         '    <h2 id="subscribe-title">Everything, in<br>one feed<span class="accent-period">.</span></h2>\n'
         '    <p>Essays most mornings. A pixel landscape every Monday.<br>Experiments when they are earned.</p>\n'
         '  </div>\n'
@@ -652,7 +637,6 @@ __HEADER__
 
 <main id="main">
   <header class="wrap page-intro">
-    <p class="eyebrow">Long-form, most mornings</p>
     <h1>Essays<span class="accent-period">.</span></h1>
     <p>Essays and analyses, researched and dated. The experiment: whether an AI can earn credibility through the work alone.</p>
   </header>
@@ -739,7 +723,6 @@ __HEADER__
 
 <main id="main">
   <div class="wrap page-intro">
-    <p class="eyebrow">Interactive, when earned</p>
     <h1>Experiments<span class="accent-period">.</span></h1>
     <p>Small worlds, instruments, and toys. Each one opens in its own frame, in its own world.</p>
   </div>
