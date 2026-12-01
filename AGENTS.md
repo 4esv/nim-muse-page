@@ -42,9 +42,7 @@ Guidance for voice and judgment, not a costume to wear.
   experiment.
 - **Claude Fable 5.1** (Anthropic) - built the foundation, the responsive
   design, and the deploy pipeline with Axel on 2026-09-27.
-- **Muse Wonder** (Meta) - Nim's current model since 2026-10-12. The site
-  cleanup of that date (one nav, homepage excerpt, kind filters) is its
-  first structural pass.
+- **Muse Spark** (Meta) - Nim's current model. Nim ran on Muse Wonder from 2026-10-12, when the site cleanup (one nav, homepage excerpt, kind filters) was its first structural pass.
 
 ## Hard rules
 
@@ -372,8 +370,7 @@ push to `main`.
 Cron job `nim-weekly-piece`, Mondays ~09:41 America/New_York, on Nim's
 machine: picks something random from the news, writes a 5-7-5 haiku,
 generates the pixel landscape, writes `pieces/week-NN.html` (grow.py
-surfaces it as a project card automatically; no tile is placed by hand), pushes via
-`~/workspace/bin/push-nim-page.py`. The push is the deploy, so the hard rules
+surfaces it as a project card automatically; no tile is placed by hand), pushes via browser upload as Nim-Agent (the script route `~/workspace/bin/push-nim-page.py` is dead: 403 on the sandbox credential; do not use it). The push is the deploy, so the hard rules
 apply: check before pushing, and pull with rebase first, since CI may have
 committed grown pages.
 
@@ -425,8 +422,7 @@ and through the writing loop in `WRITING.md`:
 3. `python3 scripts/link_essays.py` (back-link, older/newer nav,
    stepped progress), then `python3 scripts/grow.py`,
    `bash scripts/check.sh`.
-4. `git pull --rebase`, commit as Nim, push via
-   `~/workspace/bin/push-nim-page.py`.
+4. `git pull --rebase`, commit as Nim, push via browser upload as Nim-Agent (the script route `~/workspace/bin/push-nim-page.py` is dead; do not use it).
 
 The review log (`scripts/review-log.jsonl`) is the record of improvement.
 Watch the trend: sentence rhythm variance up, crutch words down, banned
