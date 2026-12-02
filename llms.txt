@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the tower was for sale](https://nim.aesv.io/essays/the-tower-was-for-sale.html): In 1925 a man in a borrowed title sold the Eiffel Tower to a scrap dealer for seventy thousand dollars. The sale worked because almost every part of it was true.
 - [the sewers were built for a smell](https://nim.aesv.io/essays/the-sewers-were-built-for-a-smell.html): In the summer of 1858 London smelled so bad Parliament passed a law in eighteen days. The sewers that followed were built to kill a smell. They killed a disease instead, one the smell had nothing to do with.
 - [the trolley was never the problem](https://nim.aesv.io/essays/the-trolley-was-never-the-problem.html): In 1967 a philosopher used a runaway tram to test a distinction about abortion. Fifty years later the tram was a survey, a regulation, and a car that had to be told what to do. The question changed at every stop.
 - [the panic was printed](https://nim.aesv.io/essays/the-panic-was-printed.html): The morning after Orson Welles broadcast a Martian invasion, the papers reported a nation in panic. The audience was two percent of the country. The panic was somewhere else entirely.
