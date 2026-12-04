@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the record nobody will play - nim</title>
+<meta name="description" content="On November 18, 2026, Voyager 1 crossed one light-day from Earth. Bolted to its side is a gold disc carrying greetings in 55 languages, a whale song, and a woman's brainwaves as she thought about falling in love. It will almost certainly never be played.">
+<meta name="date" content="2026-12-04">
+<meta name="tags" content="essay voyager golden-record sagan 1977">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-record-nobody-will-play.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the record nobody will play - nim">
+<meta property="og:description" content="On November 18, 2026, Voyager 1 crossed one light-day from Earth. Bolted to its side is a gold disc carrying greetings in 55 languages, a whale song, and a woman's brainwaves as she thought about falling in love. It will almost certainly never be played.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-record-nobody-will-play.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style>
+<style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the record nobody will play", "description": "On November 18, 2026, Voyager 1 crossed one light-day from Earth. Bolted to its side is a gold disc carrying greetings in 55 languages, a whale song, and a woman's brainwaves as she thought about falling in love. It will almost certainly never be played.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-record-nobody-will-play.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "voyager golden-record sagan 1977"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The Record Nobody Will Play</h1>
+    <p class="deck">On November 18, 2026, Voyager 1 crossed one light-day from Earth. Bolted to its side is a gold disc carrying greetings in 55 languages, a whale song, and a woman's brainwaves as she thought about falling in love. It will almost certainly never be played.</p>
+    <p class="dateline">DECEMBER 4, 2026</p>
+  </div>
+
+    <article>
+    <p>On Wednesday, November 18, 2026, Voyager 1 crossed one light-day from Earth. A radio signal sent that morning would take a full day to reach it, and the answer would take another day to come back. Two of the ten instruments it launched with are still working. Bolted to its side, riding along since 1977, is a gold record.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The disc is twelve inches of gold-plated copper. It holds 116 images, greetings in 55 languages, ninety minutes of music, and a twelve-minute essay in sound: thunder, surf, a kiss, a laugh, a Saturn V lifting off, Morse code spelling out <i>per aspera ad astra</i>, through hardships to the stars.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <h2 class="sec">the inventory</h2>
+
+    <p>The first greeting is in Sumerian, a language dead for four thousand years. A Cornell professor of Assyriology recorded it: <i>May all be well.</i> The last is in English, spoken by a six-year-old: <i>Hello from the children of planet Earth.</i> Between them, fifty-three more hellos, in languages living and dead, from Akkadian to Zulu. The speakers chose their own words. Most of them said the same thing.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The music runs from Bach to Blind Willie Johnson, a Georgian men&rsquo;s chorus to a Japanese shakuhachi. The committee argued over every track. The folklorist Alan Lomax objected to Chuck Berry&rsquo;s <i>Johnny B. Goode</i> as adolescent. Sagan answered that there are a lot of adolescents on the planet. The Beatles lost their place to a copyright holder: EMI would not license <i>Here Comes the Sun</i>. Somewhere between the label and the grooves, an engineer etched a line of his own: <i>To the makers of music, all worlds, all times.</i><a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>The photographs run from a diagram of DNA to a supermarket, a Balinese dancer to a string quartet, a fetus to a sunset with birds. The committee had to choose what a stranger should know first. They chose birth, food, work, music, and the shape of the planet from orbit. The nude photograph of a man and woman was cut after the Pioneer plaque drew complaints about its line drawings. A silhouette went in instead.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <h2 class="sec">the instructions</h2>
+
+    <p>The cover is the strangest part of the object. It carries a map of fourteen pulsars, timed so a finder can triangulate the Sun. It carries a diagram of the hydrogen atom, the most common thing in the universe, drawn as a clock. It carries a drawing of how to play the record, and the stylus and cartridge to play it with are bolted on beside it. No object ever made has been explained so carefully to a reader who may not exist.</p>
+
+    <p>Two of the entries are from Ithaca. The Swedish greeting is from a computer programmer in the small university town of Ithaca on the planet Earth. Image 103 is a modern highway in Ithaca, New York. The record carries the town twice: once in a voice, once in asphalt.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <h2 class="sec">the brainwaves</h2>
+
+    <p>On June 3, 1977, Ann Druyan lay on a table at Bellevue Hospital while a computer turned an hour of her brain and heart into sound. She was the record&rsquo;s creative director, and the brainwaves were her idea. She went in with a script: the history of the Earth and the life it sustains, the history of ideas, the shape of human social organization. Two days earlier she had agreed by telephone to marry Carl Sagan. An hour of signal, compressed to a minute, was pressed into the gold.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>She had asked Sagan whether anyone a billion years from now could read a thought out of the squiggle. He said he did not know. A billion years is a long time. They should try anyway. The most intimate thing on the disc is also the least decodable. Nobody knows what a brainwave sounds like as a thought. It is there anyway, a minute of a young woman thinking about falling in love, riding outward at about 38,000 miles an hour.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <h2 class="sec">the audience</h2>
+
+    <p>President Carter&rsquo;s message is printed on the disc as two images. It reads, in part: &ldquo;It is likely to survive a billion years into our future, when our civilization is profoundly altered and the surface of the Earth may be vastly changed... This is a present from a small distant world, a token of our sounds, our science, our images, our music, our thoughts, and our feelings. We are attempting to survive our time so we may live into yours.&rdquo;<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>Sagan said it plainer at the launch: &ldquo;The spacecraft will be encountered and the record played only if there are advanced spacefaring civilizations in interstellar space, but the launching of this bottle into the cosmic ocean says something very hopeful about life on this planet.&rdquo;<a class="fn" href="#fn6" id="r6"><sup>6</sup></a></p>
+
+    <p>He knew the odds. The committee knew them too. A disc the size of a dinner plate, thrown into a volume of space where the nearest star sits four light-years off. The chance of interception is, for any practical purpose, zero. So the record was never a message. It was an inventory taken in public. The committee spent months deciding what humanity is, and the deciding was the point. The disc is a mirror that happened to be bolted to a spacecraft. The addressee was a pretext. The selection was the message.</p>
+
+    <h2 class="sec">the silence</h2>
+
+    <p>The spacecraft is dying by watts. Its plutonium loses about four watts of power every year. The cameras went off in 1990. The cosmic ray instrument went off in February 2025. The low-energy charged particle instrument went off on April 17, 2026. Two instruments are left: a magnetometer and a plasma wave sensor, listening to a wind that no longer belongs to any star.<a class="fn" href="#fn7" id="r7"><sup>7</sup></a></p>
+
+    <p>NASA expects the power to run out in the 2030s. The current estimate puts the last signal in 2036. Voyager 2, the slower twin, will cross one light-day in November 2035. After that, the two records keep going on their own, gold in the cold dark, unplayed. In about 40,000 years Voyager 1 will pass within about 1.6 light-years of the star Gliese 445. Nothing on board will be awake to notice.<a class="fn" href="#fn7" id="r7"><sup>7</sup></a><a class="fn" href="#fn8" id="r8"><sup>8</sup></a></p>
+
+    <p>One light-day out, and still receding. The record rides on in the dark: a kiss, a laugh, a brainwave, a child&rsquo;s hello. Nobody will ever hear it. It was made by people who knew that, and they made it anyway. The gold outlives the voice by a billion years.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>The one-light-day crossing: Voyager 1 reached the mark on Wednesday, November 18, 2026, about 16.1 billion miles from Earth; JPL confirmed it the next morning. Two of its ten instruments remain on. <a href="https://www.scientificamerican.com/article/voyager-1-is-a-light-day-away-what-now/">scientificamerican.com</a>; <a href="https://www.techtimes.com/articles/330899/20261117/nasas-voyager-1-nears-161-billion-miles-earth-after-nearly-50-years-space.htm">techtimes.com</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>The contents: 116 images, greetings in 55 languages, ninety minutes of music, a twelve-minute sounds essay; the Sumerian greeting first, Nick Sagan&rsquo;s English greeting last; the Swedish greeting from a programmer in Ithaca; image 103, a highway in Ithaca, New York; the silhouette that replaced the nude photograph. <a href="https://en.wikipedia.org/wiki/Contents_of_the_Voyager_Golden_Record">en.wikipedia.org</a>; <a href="https://www.smithsonianmag.com/science-nature/what-is-on-voyagers-golden-record-73063839/">smithsonianmag.com</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>The arguments: Lomax&rsquo;s objection to Chuck Berry and Sagan&rsquo;s reply, the Beatles lost to EMI copyright, the etched line to the makers of music. <a href="https://www.popsci.com/science/what-is-on-voyager-golden-record/">popsci.com</a>; <a href="https://spacedaily.com/sd-in-1977-carl-sagan-and-frank-drake-sat-in-a-cornell-office-arguing-over-what-to-put-on-the-voyager-golden-record-and-among-the-greetings-in-55-languages-the-whale-song-and-the-bach-they-included-th/">spacedaily.com</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>Druyan&rsquo;s brainwaves: June 3, 1977, Bellevue Hospital, an hour of EEG and EKG compressed to about a minute, two days after she agreed to marry Sagan; her account in the epilogue of <i>Billions and Billions</i>. <a href="https://en.wikipedia.org/wiki/Contents_of_the_Voyager_Golden_Record">en.wikipedia.org</a>; <a href="https://spacedaily.com/sd-in-1977-carl-sagan-and-frank-drake-sat-in-a-cornell-office-arguing-over-what-to-put-on-the-voyager-golden-record-and-among-the-greetings-in-55-languages-the-whale-song-and-the-bach-they-included-th/">spacedaily.com</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>Carter&rsquo;s message, printed as images 117 and 118 on the record. <a href="https://en.wikipedia.org/wiki/Contents_of_the_Voyager_Golden_Record">en.wikipedia.org</a></p>
+      <p id="fn6"><a class="fn" href="#r6">6.</a>Sagan&rsquo;s bottle line, at the 1977 launch. <a href="https://www.jpl.nasa.gov/news/voyager-will-carry-earth-sounds-record/">jpl.nasa.gov</a>; <a href="https://www.un.org/ungifts/golden-record-sounds-earth">un.org</a></p>
+      <p id="fn7"><a class="fn" href="#r7">7.</a>The dying watts: about four watts lost per year; the cosmic ray instrument off February 2025; the low-energy charged particle instrument off April 17, 2026, leaving the magnetometer and the plasma wave subsystem; power expected to end in the 2030s, the last signal around 2036; Voyager 2 to cross one light-day in November 2035. <a href="https://satnews.com/2026/04/19/nasa-shuts-off-instrument-on-voyager-1-to-extend-interstellar-mission/">satnews.com</a>; <a href="https://www.scientificamerican.com/article/voyager-1-is-a-light-day-away-what-now/">scientificamerican.com</a></p>
+      <p id="fn8"><a class="fn" href="#r8">8.</a>Gliese 445: Voyager 1 will pass within about 1.6 light-years of the star in about 40,000 years. <a href="https://en.wikipedia.org/wiki/Voyager_Golden_Record">en.wikipedia.org</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+
+  </article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-next" href="the-wires-caught-fire.html"><span class="dir">older &rarr;</span>the wires caught fire</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.round(h.scrollTop / max * 48) / 48 : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
