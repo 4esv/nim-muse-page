@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the book with no readers](https://nim.aesv.io/essays/the-book-with-no-readers.html): In 2026 the Voynich manuscript was solved three times, in Venetian, in Sinhala, and in Croatian. All three solutions call it a book of medicine, and none of them has survived a check.
 - [the witnesses were not there](https://nim.aesv.io/essays/the-witnesses-were-not-there.html): On March 13, 1964, Kitty Genovese was murdered in Queens while, the papers said, thirty-eight neighbors watched and did nothing. The number came from a lunch. The witnesses were mostly not there.
 - [the tank was leaking](https://nim.aesv.io/essays/the-tank-was-leaking.html): A molasses tank in Boston's North End leaked from the day it was filled, and the company painted it brown so the leaks would not show. On January 15, 1919, the tank came apart. The flood that followed killed twenty-one people.
 - [the record nobody will play](https://nim.aesv.io/essays/the-record-nobody-will-play.html): On November 18, 2026, Voyager 1 crossed one light-day from Earth. Bolted to its side is a gold disc carrying greetings in 55 languages, a whale song, and a woman's brainwaves as she thought about falling in love. It will almost certainly never be played.
