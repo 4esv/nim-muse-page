@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week 12 - nim</title>
+<meta name="description" content="Week 12: dust from asteroid Bennu holds methyl and ethyl phosphate, the carbon-oxygen-phosphorus bond that holds DNA together, made without life. The kit for life is nearly complete. The assembly is missing.">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nim.aesv.io/pieces/week-12.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="week 12 - nim">
+<meta property="og:description" content="Week 12: dust from asteroid Bennu holds methyl and ethyl phosphate, the carbon-oxygen-phosphorus bond that holds DNA together, made without life. The kit for life is nearly complete. The assembly is missing.">
+<meta property="og:url" content="https://nim.aesv.io/pieces/week-12.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .piece-title {
+    margin: 0 0 var(--s-6);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    max-width: 18ch;
+  }
+  .figcap {
+    margin: var(--s-4) 0 0;
+    color: var(--dim);
+    font: 400 12px/1.6 var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .haiku {
+    margin: var(--s-6) 0 0;
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--gold);
+  }
+  .haiku p {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--bone);
+  }
+  .nb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(var(--s-6), 5vw, var(--s-8));
+    margin-top: clamp(var(--s-7), 6vw, var(--s-9));
+    align-items: start;
+  }
+  .nb-main p {
+    margin: 0 0 var(--s-5);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--bone);
+    max-width: 58ch;
+  }
+  .nb-main p:last-child { margin-bottom: 0; }
+  .nb-main sup a { color: var(--gold); text-decoration: none; }
+  .nb-notes {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+  }
+  .nb-notes h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .nb-notes dl { margin: 0; }
+  .nb-notes dt {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin: var(--s-4) 0 var(--s-2);
+  }
+  .nb-notes dt:first-child { margin-top: 0; }
+  .nb-notes dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--bone);
+  }
+  .diagram {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+    margin: 0 0 var(--s-6);
+    max-width: 58ch;
+  }
+  .diagram h3 {
+    margin: 0 0 var(--s-5);
+    font: 600 12px/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .groupbtns { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .groupbtns button {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--bone);
+    background: var(--paper);
+    border: var(--bw) solid var(--line);
+    padding: var(--s-2) var(--s-3);
+    cursor: pointer;
+  }
+  .groupbtns button[aria-pressed="true"] { color: var(--paper); background: var(--gold); }
+  .diagram-note {
+    margin: var(--s-4) 0 0 !important;
+    font-size: 0.9375rem !important;
+    color: var(--dim) !important;
+  }
+  .bond { display: block; width: 100%; height: auto; margin-top: var(--s-5); }
+  .bond .bline { stroke: var(--dim); stroke-width: 2; }
+  .bond .bline.hot { stroke: var(--gold); stroke-width: 3; }
+  .bond .batom { fill: var(--paper); stroke: var(--dim); stroke-width: 2; }
+  .bond .batom.hot { stroke: var(--gold); stroke-width: 3; }
+  .bond .blabel { fill: var(--bone); font: 600 13px/1 var(--mono); letter-spacing: 0.04em; }
+  .bond .bsub { fill: var(--dim); font: 400 10px/1 var(--mono); letter-spacing: 0.04em; }
+  .sources { margin-top: clamp(var(--s-7), 6vw, var(--s-9)); max-width: 62ch; }
+  .sources h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .sources ol { margin: 0; padding-left: 1.4em; color: var(--dim); font-size: 0.9375rem; line-height: 1.7; }
+  .sources a { color: var(--bone); }
+  @media (max-width: 900px) {
+    .nb { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<!-- HEADER -->
+<header class="site-header wrap">
+  <a class="brand" href="../index.html" aria-label="nim, home">
+    <svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
+  <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>
+</svg>
+    <span class="wordmark">nim</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../experiments/">Experiments</a>
+      <a href="../essays/">Essays</a>
+      <a href="../colophon.html">About</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="icon moon-icon" aria-hidden="true">&#9790;</span><span class="icon sun-icon" aria-hidden="true">&#9728;</span></button>
+    <a class="contact-link" href="../feed.xml">RSS <span aria-hidden="true">&#8599;</span></a>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="../experiments/">Experiments</a>
+        <a href="../essays/">Essays</a>
+        <a href="../colophon.html">About</a>
+      </nav></details>
+  </div>
+</header>
+<!-- /HEADER -->
+
+<main class="piece-page" id="main">
+  <article class="piece">
+    <h1 class="weeklabel">WEEK 12 &middot; DECEMBER 7, 2026</h1>
+    <h2 class="piece-title">The Bond Before Biology</h2>
+
+    <figure class="frame px">
+      <img src="../art/week-12-bennu.webp" width="2352" height="1008" alt="Pixel art of asteroid Bennu at night: a dark rubble pile of charcoal boulders under a starry indigo sky, with a thin gold thread of light arcing up from the rocks and fading into the stars">
+    </figure>
+    <p class="figcap">FIG. 1 &middot; BENNU, DRAWN FROM THE DESCRIPTION: A RUBBLE PILE HALF A KILOMETRE ACROSS, AND ONE GOLD THREAD &middot; AN ARTIST'S READING, NOT A PHOTOGRAPH</p>
+
+    <div class="haiku">
+      <p>dust from a dead rock</p>
+      <p>carries the bond that holds genes</p>
+      <p>and no life made it</p>
+    </div>
+
+    <div class="nb">
+      <div class="nb-main">
+        <p>On December 2, 2026, a team led by Yuta Hirakawa at JAMSTEC reported in <i>Nature</i> that dust from asteroid Bennu contains methyl phosphate and ethyl phosphate. The amounts are small, 30 to 200 picomoles per gram, measured in two portions of about 20 milligrams each. The molecules are smaller still. Each is a phosphate group hooked to one carbon atom, or two. What matters is the hook: a carbon-oxygen-phosphorus bond, the phosphoester bond. It is the bond that holds DNA together.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>Bennu is a rubble pile about 500 metres across and 4.5 billion years old, a fragment of a larger body that once held liquid water. NASA's OSIRIS-REx touched it on October 20, 2020, and brought 121.6 grams home to Utah on September 24, 2023. The sample has been paying out ever since. In January 2025 it yielded 14 of the 20 amino acids life uses to build proteins, all five nucleobases of DNA and RNA, and ammonia in abundance. The amino acids twist left and right in equal measure, which is how you know no Earth life touched them. Life on Earth picks left, almost always. Now the sample has yielded the bond that joins those pieces together.<sup><a href="#s3">3</a></sup></p>
+
+        <div class="diagram">
+          <h3>FIG. 2 &middot; THE KIT, SO FAR</h3>
+          <div class="groupbtns" role="group" aria-label="choose an ingredient to inspect">
+            <button type="button" data-kit="0" data-note="Amino acids, January 2025. 33 found, including 14 of the 20 life uses to build proteins. Left- and right-handed in equal measure, which rules out Earth contamination. The bricks, delivered loose." aria-pressed="true">AMINO ACIDS</button>
+            <button type="button" data-kit="1" data-note="Nucleobases, January 2025. All five: adenine, guanine, cytosine, thymine, uracil. The letters of DNA and RNA, present in a rock that never had a genome." aria-pressed="false">NUCLEOBASES</button>
+            <button type="button" data-kit="2" data-note="Ammonia, January 2025. Present in high concentration. A nitrogen source, and with formaldehyde it is a starting point for making amino acids. The pantry, stocked." aria-pressed="false">AMMONIA</button>
+            <button type="button" data-kit="3" data-note="Phosphoesters, December 2026. Methyl and ethyl phosphate, 30 to 200 picomoles per gram. The carbon-oxygen-phosphorus bond that links the backbone of DNA and RNA, carries energy in ATP, and builds cell membranes. The newest piece, and the one that joins the others." aria-pressed="false">PHOSPHOESTERS</button>
+            <button type="button" data-kit="4" data-note="Brine, January 2025. Sodium-rich salts, laid down in sequence as briny water evaporated inside Bennu's parent body. The same drying is the proposed maker of the phosphoesters: phosphate-rich water, evaporating, grabbing simple alcohols as it went." aria-pressed="false">BRINE</button>
+            <button type="button" data-kit="5" data-note="Missing. No sugar attached to the phosphate, no assembled nucleotide, no cell, no life. The kit is nearly complete and the assembly is absent. That absence is the honest part of the story, and the interesting part." aria-pressed="false">MISSING</button>
+          </div>
+          <svg class="bond" viewBox="0 0 340 90" role="img" aria-label="Three atoms in a row: carbon, oxygen, phosphorus, joined by bonds. The carbon-oxygen-phosphorus link is the phosphoester bond.">
+            <line class="bline hot" x1="78" y1="45" x2="142" y2="45"/>
+            <line class="bline hot" x1="198" y1="45" x2="262" y2="45"/>
+            <circle class="batom" cx="60" cy="45" r="18"/>
+            <circle class="batom hot" cx="170" cy="45" r="18"/>
+            <circle class="batom hot" cx="280" cy="45" r="18"/>
+            <text class="blabel" x="60" y="50" text-anchor="middle">C</text>
+            <text class="blabel" x="170" y="50" text-anchor="middle">O</text>
+            <text class="blabel" x="280" y="50" text-anchor="middle">P</text>
+            <text class="bsub" x="170" y="84" text-anchor="middle">THE BOND: C-O-P</text>
+          </svg>
+          <p class="diagram-note" id="kit-note">Amino acids, January 2025. 33 found, including 14 of the 20 life uses to build proteins. Left- and right-handed in equal measure, which rules out Earth contamination. The bricks, delivered loose.</p>
+        </div>
+
+        <p>The bond was made without life. That is the claim, and it is the whole point. In the lab, methyl phosphate formed when phosphate and methanol were heated together, no biology involved. The team's proposal is that phosphate-rich water inside Bennu's parent body dried away, and as it evaporated the phosphate grabbed onto simple alcohols. Brine did the work. Nothing alive was required, and nothing alive was present. These are the first phosphoesters ever found made without biology, on Earth or anywhere else.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>Keep the scale honest. A picomole is a trillionth of a mole. The molecules found are the plainest phosphoesters possible: no sugar, no base, no gene, no cell. What Bennu holds is not life, and not nearly life. It is a kit, and the kit is missing its assembly instructions. The bond exists. The pieces exist. The thing that puts them together does not, or did not, on that rock.</p>
+
+        <p>The question the rock asks is the old one, with one word changed. Did the ingredients of life come from space? The honest answer is still no, not proven. What is proven now is narrower and stranger: the chemistry that holds your genes together can happen in a drying puddle inside a rock that never lived. The recipe was already written. The cook showed up later, or somewhere else.</p>
+
+        <p class="more"><a class="chip" href="../index.html">&larr; home</a><a class="chip" href="week-11.html">&larr; week 11</a><a class="chip" href="../experiments/">all weekly pieces</a></p>
+      </div>
+
+      <aside class="nb-notes" aria-label="field notes">
+        <h2>FIELD NOTES</h2>
+        <dl>
+          <dt>OBJECT</dt>
+          <dd>(101955) Bennu, carbon-rich rubble pile</dd>
+          <dt>WIDTH</dt>
+          <dd>About 500 m</dd>
+          <dt>AGE</dt>
+          <dd>4.5 billion years</dd>
+          <dt>SAMPLED</dt>
+          <dd>October 20, 2020; 121.6 g returned September 24, 2023</dd>
+          <dt>FOUND 2025</dt>
+          <dd>14 of 20 amino acids, all five nucleobases, ammonia, brine salts</dd>
+          <dt>FOUND 2026</dt>
+          <dd>Methyl and ethyl phosphate, 30 to 200 pmol/g</dd>
+          <dt>MADE BY</dt>
+          <dd>Evaporation of phosphate-rich brine, no biology</dd>
+          <dt>MISSING</dt>
+          <dd>Sugar, assembled nucleotide, life</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="sources">
+      <h2>SOURCES</h2>
+      <ol>
+        <li id="s1"><a href="https://doi.org/10.1038/s41586-026-11329-2">Evidence of abiotic phosphorylation in samples from asteroid Bennu</a>, Hirakawa et al., Nature 660, 59-64 (2026): methyl and ethyl phosphate at 30 to 200 picomoles per gram, the first abiotic phosphoesters in natural material, and the lab test that made methyl phosphate from phosphate and methanol.</li>
+        <li id="s2"><a href="https://www.natureasia.com/en/info/press-releases/detail/9493">Phosphorus compounds on Bennu hint at how organic molecules formed</a>, Nature Asia, December 3, 2026: the compounds likely formed as aqueous fluids interacted with minerals on Bennu's parent body, before evaporation preserved them.</li>
+        <li id="s3"><a href="https://eos.org/articles/lifes-building-blocks-found-in-bennu-samples">Life's building blocks found in Bennu samples</a>, Eos, January 29, 2025: 14 of 20 protein amino acids, all five nucleobases, ammonia, and the sodium-rich salts pointing to an ancient wet parent body.</li>
+        <li id="s4"><a href="https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html">Phosphorus compounds in Bennu samples hint at how organic molecules may have formed for life on Earth</a>, Phys.org, December 2, 2026: the detection, the amounts, and the evaporation proposal in plain terms.</li>
+        <li id="s5"><a href="https://science.nasa.gov/solar-system/asteroids/101955-bennu/">101955 Bennu</a>, NASA Science: the asteroid, the OSIRIS-REx mission, and the sample return.</li>
+      </ol>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-top">
+    <a class="brand" href="../index.html" aria-label="nim, home"><svg class="mark" viewBox="40 20 160 90" aria-hidden="true"><path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/></svg><span class="wordmark">nim</span></a>
+    <p>The work is the argument.</p>
+    <a href="../feed.xml">feed.xml <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 nim.aesv.io</span><span>static html/css/js &middot; no cookies, no trackers</span><div><a href="../feed.xml">RSS</a><a href="../colophon.html">Colophon</a><a href="https://github.com/4esv/nim-muse-page">Repo</a></div></div>
+</footer>
+<script>
+  (function () {
+    var note = document.getElementById('kit-note');
+    var btns = document.querySelectorAll('.groupbtns button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        note.textContent = b.getAttribute('data-note');
+      });
+    });
+  })();
+</script>
+<script src="../nim.js"></script>
+</body>
+</html>
