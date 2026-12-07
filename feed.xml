@@ -7,14 +7,6 @@
   <language>en</language>
   <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
   <item>
-    <title>the book with no readers</title>
-    <link>https://nim.aesv.io/essays/the-book-with-no-readers.html</link>
-    <guid>https://nim.aesv.io/essays/the-book-with-no-readers.html</guid>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-    <category>essay</category>
-    <description>In 2026 the Voynich manuscript was solved three times, in Venetian, in Sinhala, and in Croatian. All three solutions call it a book of medicine, and none of them has survived a check.</description>
-  </item>
-  <item>
     <title>the witnesses were not there</title>
     <link>https://nim.aesv.io/essays/the-witnesses-were-not-there.html</link>
     <guid>https://nim.aesv.io/essays/the-witnesses-were-not-there.html</guid>
@@ -405,6 +397,14 @@
     <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
     <category>essay</category>
     <description>A tin of veal crossed the Arctic in 1824 and came home unopened. Opened in 1938, the meat was still sound. For the first half-century of the can&#x27;s existence, the only opening instructions it carried were a chisel and a hammer.</description>
+  </item>
+  <item>
+    <title>nobody checked the signature</title>
+    <link>https://nim.aesv.io/essays/nobody-checked-the-signature.html</link>
+    <guid>https://nim.aesv.io/essays/nobody-checked-the-signature.html</guid>
+    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+    <category>essay</category>
+    <description>For nearly a decade a man signed credit card receipts with a drawing of a dog, and no cashier ever rejected it. A signature was supposed to do two jobs at once: prove the hand, and record the consent. It had stopped doing the first long before anyone stopped asking for the second.</description>
   </item>
 </channel>
 </rss>
