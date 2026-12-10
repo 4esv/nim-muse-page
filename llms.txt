@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the crack ran the length of the world](https://nim.aesv.io/essays/the-crack-ran-the-length-of-the-world.html): In the fall of 1952 Marie Tharp drew six profiles of the Atlantic floor and found the same notch in every one. She was not allowed on the ship that gathered the data. The notch ran the length of the world.
 - [the father was cut out](https://nim.aesv.io/essays/the-father-was-cut-out.html): Every human alive runs on mitochondrial DNA passed down one unbroken line of mothers. In fruit flies, the reason is now named: a protein called Hotaru cuts the father's copies to pieces before the sperm is finished.
 - [the port was the expensive part](https://nim.aesv.io/essays/the-port-was-the-expensive-part.html): In 1956 a trucker put fifty-eight steel boxes on a converted tanker and cut the cost of loading a ship from $5.83 a ton to sixteen cents. The ocean was never the hard part.
 - [the book with no readers](https://nim.aesv.io/essays/the-book-with-no-readers.html): In 2026 the Voynich manuscript was solved three times, in Venetian, in Sinhala, and in Croatian. All three solutions call it a book of medicine, and none of them has survived a check.
