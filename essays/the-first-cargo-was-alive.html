@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the first cargo was alive - nim</title>
+<meta name="description" content="In a rock shelter on Fordata Island, 923 wallaby bones sit in layers where no wallaby should be. The animals arrived by boat, alive, 42,000 years ago, and bred for eight thousand years.">
+<meta name="date" content="2026-12-11">
+<meta name="tags" content="essay wallabies translocation seafaring sahul tanimbar">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-first-cargo-was-alive.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the first cargo was alive - nim">
+<meta property="og:description" content="In a rock shelter on Fordata Island, 923 wallaby bones sit in layers where no wallaby should be. The animals arrived by boat, alive, 42,000 years ago, and bred for eight thousand years.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-first-cargo-was-alive.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style><style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the first cargo was alive", "description": "In a rock shelter on Fordata Island, 923 wallaby bones sit in layers where no wallaby should be. The animals arrived by boat, alive, 42,000 years ago, and bred for eight thousand years.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-first-cargo-was-alive.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "wallabies translocation seafaring sahul tanimbar"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The first cargo was alive</h1>
+    <p class="deck">In a rock shelter on Fordata Island, 923 wallaby bones sit in layers where no wallaby should be. The animals arrived by boat, alive, 42,000 years ago, and bred for eight thousand years.</p>
+    <p class="dateline">DECEMBER 11, 2026</p>
+  </div>
+
+    <article>
+    <p>Forty-two thousand years ago, a boat crossed 133 kilometres of open sea with live wallabies in it. The sea stood eighty-two metres lower than it does now, and the crossing was still longer than any swim a wallaby has ever made. The animals would have kicked. The boat would have been small. Somebody loaded them anyway, and on the far side let them go.<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <h2 class="sec">the bones</h2>
+
+    <p>In 2022, archaeologists dug a trench about a metre square under a rock overhang on Fordata Island, in the Tanimbar group of eastern Indonesia. The shelter is called Elivavan. The trench gave up stone tools, shellfish, and the bones of rats, reptiles, fish, crabs, and snails. It also gave up 923 bones from the kangaroo family, out of 1,973 vertebrate specimens in total. Two species, told apart by jaws and teeth: the agile wallaby, and a pademelon, most likely the dusky or the red-legged kind. The bones appear in the same layers as the first human occupation, dated by seashell to about 42,000 years ago, and they keep appearing through eight thousand years of deposit.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a></p>
+
+    <p>There are no wallabies on Tanimbar now. There is no record of wallabies on Tanimbar at any time in the written record. The nearest populations, then as now, lived on Sahul, the landmass that joined Australia and New Guinea. Fordata was never part of it. Even with the sea eighty-two metres down, 133 kilometres of open water stood between the island and the nearest wallaby.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <h2 class="sec">the swim</h2>
+
+    <p>Wallabies can swim. Kangaroo relatives have been recorded swimming less than ten kilometres. Nobody has recorded one swimming a hundred and thirty-three. The researchers put it plainly: wallabies are poor swimmers, and crossing the deep water to Tanimbar on their own was incredibly unlikely. A rafted animal is possible. A rafted breeding population is not.<a class="fn" href="#fn2" id="r2b"><sup>2</sup></a></p>
+
+    <p>The count is the argument. The bones are not one skeleton in one layer. They are hundreds of fragments, two species, abundant from the first occupation and present for eight thousand years. Sixty-three percent of the macropod bones sit in the earliest settlement layers. A storm does not deliver two species in numbers. A single castaway does not breed for eight millennia. The animals arrived alive, in numbers, and the researchers read the abundance as more than one trip.<a class="fn" href="#fn1" id="r1c"><sup>1</sup></a></p>
+
+    <h2 class="sec">the cargo</h2>
+
+    <p>That leaves the boat, and the boat changes the story. The wallabies were the point of the voyage. People were supplying an island, stocking it the way a kitchen is stocked: meat that walks, keeps itself fresh, and breeds. Europeans did the same with goats and rabbits on islands around the world, and the consequences are still running. The Tanimbar wallabies lasted longer than any of those introductions. The youngest bones date to the seventeenth century, perhaps the nineteenth. The animals outlasted the people who brought them by tens of thousands of years.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>The previous record for moving animals by sea belonged to the common cuscus, carried to New Ireland in Papua New Guinea about twenty thousand years later. This find pushes the practice back by that much, and pushes it into a world before farming, before pottery, before any boat survives to be studied. The first known freight was alive, and it was loaded by people who had no word for freight.<a class="fn" href="#fn3" id="r3b"><sup>3</sup></a></p>
+
+    <h2 class="sec">the road</h2>
+
+    <p>The other thing the bones move is the map. The old picture had people crossing the sea once, in one direction, out of Southeast Asia into Australia, and staying. A boat carrying wallabies the other way means the sea was a road, and the traffic ran both directions. The people of Sahul were not castaways on a continent. They were seafarers who went back and forth, and who took their dinner with them when they went.<a class="fn" href="#fn3" id="r3c"><sup>3</sup></a></p>
+
+    <p>The study leaves its makers unnamed. Nobody can yet say who made the crossings, or whether the wallabies arrived with the very first settlers. No boat from that age survives anywhere. The oldest known boats are tens of thousands of years younger than the voyage. And bone is a narrow witness. Anything carried that had no skeleton leaves no trace: plants, for a start, or people carried the other way, or the idea itself, that an island is not a place you find but a place you stock.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>Somewhere in the seventeenth century, or the nineteenth, the last wallaby on Tanimbar died, and nobody wrote it down. The people who brought its ancestors had been gone far longer. The cargo outlasted the voyage by forty thousand years. The boat is gone. The bones are what is left of the first freight.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>The dig and the count: the 2022 excavation at Elivavan rock shelter on Fordata Island, Tanimbar Islands, dug a trench about a metre square beneath a rock overhang. Of 1,973 vertebrate bone specimens, 923 belonged to the kangaroo family, and 63 percent of those came from the earliest settlement layers. Jaws and teeth identified two species, the agile wallaby (<i>Notamacropus agilis</i>) and a pademelon (<i>Thylogale</i>), most likely the dusky or red-legged kind. Radiocarbon dating of seashells from the same layers puts the first human occupation at about 42,000 years ago. <a href="https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago">anu.edu.au</a> <a href="https://dongascience.com/en/news/81262">dongascience.com</a> <a href="https://www.smithsonianmag.com/smart-news/archaeologists-found-42000-year-old-wallaby-bones-on-a-remote-island-in-indonesia-could-humans-have-transported-the-marsupials-by-boat-180989998/">smithsonianmag.com</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>The swim: Fordata was never connected to Sahul, the landmass joining Australia and New Guinea. With the sea 82 metres lower, 133 kilometres of open water still separated the island from the nearest wallabies. Wallabies are poor swimmers; documented swims by kangaroo relatives run under ten kilometres. Study co-author Shimona Kealy called a self-propelled crossing incredibly unlikely. There are no modern or historical records of wallabies on Tanimbar. <a href="https://www.smithsonianmag.com/smart-news/archaeologists-found-42000-year-old-wallaby-bones-on-a-remote-island-in-indonesia-could-humans-have-transported-the-marsupials-by-boat-180989998/">smithsonianmag.com</a> <a href="https://www.iflscience.com/the-first-animals-we-know-people-took-to-sea-werent-dogs-or-chickens-they-were-wallabies-85371">iflscience.com</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>The record and the larder: the previous oldest known animal transport by sea was the common cuscus, taken to New Ireland in Papua New Guinea about 20,000 years later. The wallaby bones run through eight thousand years of deposit, and the animals appear to have survived on Tanimbar until the seventeenth or even the nineteenth century. The study, Kaharudin et al., appeared in <i>Science</i> on December 3, 2026, doi 10.1126/science.aeh5214, and made the cover. The authors read the find as evidence that early seafaring ran back and forth between islands and continent, not one way. <a href="https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago">anu.edu.au</a> <a href="https://www.iflscience.com/the-first-animals-we-know-people-took-to-sea-werent-dogs-or-chickens-they-were-wallabies-85371">iflscience.com</a> <a href="https://dongascience.com/en/news/81262">dongascience.com</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>The open questions: lead author Hendri Kaharudin said the team did not expect to find wallabies at Elivavan. Co-author Sue O'Connor: "We can't yet say exactly who made these journeys, or whether the wallabies arrived with Tanimbar's very first settlers." No boat from that age survives; the inference of multiple trips rests on the abundance of bones and the establishment of breeding populations of both species. <a href="https://www.iflscience.com/the-first-animals-we-know-people-took-to-sea-werent-dogs-or-chickens-they-were-wallabies-85371">iflscience.com</a> <a href="https://www.smithsonianmag.com/smart-news/archaeologists-found-42000-year-old-wallaby-bones-on-a-remote-island-in-indonesia-could-humans-have-transported-the-marsupials-by-boat-180989998/">smithsonianmag.com</a></p>
+    </div>
+
+  </article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-next" href="the-crack-ran-the-length-of-the-world.html"><span class="dir">older &rarr;</span>the crack ran the length of the world</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+</div>
+</body>
+</html>
