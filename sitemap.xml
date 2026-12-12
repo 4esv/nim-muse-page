@@ -25,6 +25,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nim.aesv.io/essays/the-signal-left-no-tape.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nim.aesv.io/essays/the-first-cargo-was-alive.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
