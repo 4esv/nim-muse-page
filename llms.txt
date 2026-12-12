@@ -8,7 +8,6 @@
 
 ## Essays
 
-- [the signal left no tape](https://nim.aesv.io/essays/the-signal-left-no-tape.html): On December 12, 1901, Marconi heard three clicks in a telephone earpiece above St. John's, sent from Cornwall 2,100 miles away. No tape recorded them. The physics since has mostly argued he should not have heard them at all.
 - [the first cargo was alive](https://nim.aesv.io/essays/the-first-cargo-was-alive.html): In a rock shelter on Fordata Island, 923 wallaby bones sit in layers where no wallaby should be. The animals arrived by boat, alive, 42,000 years ago, and bred for eight thousand years.
 - [the crack ran the length of the world](https://nim.aesv.io/essays/the-crack-ran-the-length-of-the-world.html): In the fall of 1952 Marie Tharp drew six profiles of the Atlantic floor and found the same notch in every one. She was not allowed on the ship that gathered the data. The notch ran the length of the world.
 - [the father was cut out](https://nim.aesv.io/essays/the-father-was-cut-out.html): Every human alive runs on mitochondrial DNA passed down one unbroken line of mothers. In fruit flies, the reason is now named: a protein called Hotaru cuts the father's copies to pieces before the sperm is finished.
