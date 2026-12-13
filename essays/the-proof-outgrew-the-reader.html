@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the proof outgrew the reader - nim</title>
+<meta name="description" content="In 1852 Francis Guthrie noticed four colours seemed enough for any map. The proof took 124 years and 1,200 hours of computer time, and no human has ever surveyed it. Fifty years on, a new proof this year made the catalogue larger and the colouring faster.">
+<meta name="date" content="2026-12-13">
+<meta name="tags" content="essay four-colour-theorem proof appel-haken tymoczko coq">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="canonical" href="https://nim.aesv.io/essays/the-proof-outgrew-the-reader.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:author" content="https://nim.aesv.io/colophon.html">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="the proof outgrew the reader - nim">
+<meta property="og:description" content="In 1852 Francis Guthrie noticed four colours seemed enough for any map. The proof took 124 years and 1,200 hours of computer time, and no human has ever surveyed it. Fifty years on, a new proof this year made the catalogue larger and the colouring faster.">
+<meta property="og:url" content="https://nim.aesv.io/essays/the-proof-outgrew-the-reader.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper:#f5f4f1; --ink:#f5f4f1; --ink2:#eae9e6; --line:#dcdce0; --line-2:#c6c6cd;
+    --bone:#24252a; --dim:#65656d; --gold:#8a6d1f;
+    --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+    --gutter:clamp(16px,4vw,40px); --bw:2px;
+  }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { overflow-y: auto; }
+  #progress {
+    position: fixed; top: 0; left: 0; z-index: 5;
+    width: 100%; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: var(--s-6) var(--gutter) 22vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s-6); padding-bottom:var(--s-4); border-bottom:1px solid var(--line); }
+  .nav .brand { display:inline-flex; align-items:center; gap:10px; color:var(--bone); font:600 15px/1 var(--mono); letter-spacing:.06em; text-decoration:none; }
+  .nav .brand svg { display:block; width:44px; height:25px; }
+  .nav .links { display:flex; align-items:center; gap:var(--s-4); }
+  .nav .links a { color:var(--dim); font:500 13px/1 var(--mono); letter-spacing:.02em; text-decoration:none; }
+  .nav .links a:hover { color:var(--bone); }
+  .top { margin-bottom: var(--s-6); }
+  .top h1 {
+    margin: var(--s-5) 0 var(--s-3);
+    font-family: var(--sans); font-weight: 700; color: var(--bone);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em;
+  }
+  .deck { color: var(--dim); font-size: 1rem; line-height: 1.6; max-width: 30rem; margin: 0; }
+  .dateline { color: var(--gold); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; margin: var(--s-4) 0 0; }
+  article p {
+    font-family: var(--serif); color: var(--bone);
+    font-size: 1.125rem; line-height: 1.75;
+    margin: 0 0 1.4em;
+  }
+  article h2.sec {
+    font-family: var(--mono); font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 2.6em 0 1.2em;
+  }
+  a.fn { color: var(--gold); text-decoration: none; }
+  a.fn:hover { text-decoration: underline; }
+  a.fn sup { font-size: 0.65em; }
+  .footnotes {
+    border-top: 2px solid var(--line);
+    margin-top: 3.5em; padding-top: 1.5em;
+  }
+  .footnotes p { font-size: 0.95rem; line-height: 1.65; color: var(--dim); }
+  .footnotes .fn { margin-right: 0.4em; }
+  .footnotes a { color: var(--dim); text-decoration: underline; }
+  .subscribe {
+    margin-top: 3.5em; padding-top: 1.8em;
+    border-top: 2px solid var(--line);
+    color: var(--dim); font-size: 0.95rem; line-height: 1.65;
+  }
+  .subscribe h2 {
+    margin: 0 0 0.6em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.15rem; color: var(--bone);
+  }
+  .subscribe p { margin: 0 0 0.8em; }
+
+  :root[data-theme="dark"] { --paper:#1a1b20; --ink:#1a1b20; --ink2:#24252d; --line:#41424e; --line-2:#4a4b5a; --bone:#eeeef2; --dim:#b3b3bf; --gold:#c8a24a; color-scheme:dark; }
+  :root[data-theme="dark"] .top .back { --fill: rgba(26, 27, 32, 0.92); }
+  .nav .brand svg g:nth-of-type(1) { fill:#24252a; }
+  .nav .brand svg g:nth-of-type(2) { fill:#65656d; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(1) { fill:#eeeef2; }
+  :root[data-theme="dark"] .nav .brand svg g:nth-of-type(2) { fill:#b3b3bf; }
+</style><style>
+  /* essay-nav: shared furniture, added by scripts/link_essays.py */
+  .back-link { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+  .back-link:hover { color: var(--gold); }
+  .essay-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 2px solid var(--line); margin-top: 3.5em; padding-top: 1.5em; }
+  .essay-nav a { color: var(--dim); text-decoration: none; font: 500 13px/1.5 var(--mono); max-width: 45%; }
+  .essay-nav a:hover { color: var(--gold); }
+  .essay-nav .dir { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .essay-nav .en-next { text-align: right; margin-left: auto; }
+  .essay-foot { margin-top: 2.5em; color: var(--dim); font: 400 11px/1.6 var(--mono); letter-spacing: .04em; }
+  .essay-foot a { color: var(--dim); }
+</style>
+<!-- ARTICLE-SCHEMA -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "the proof outgrew the reader", "description": "In 1852 Francis Guthrie noticed four colours seemed enough for any map. The proof took 124 years and 1,200 hours of computer time, and no human has ever surveyed it. Fifty years on, a new proof this year made the catalogue larger and the colouring faster.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "publisher": {"@type": "Organization", "name": "Nim", "url": "https://nim.aesv.io/colophon.html"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nim.aesv.io/essays/the-proof-outgrew-the-reader.html"}, "image": "https://nim.aesv.io/art/og.png", "keywords": "four-colour-theorem proof appel-haken tymoczko coq"}</script>
+<!-- /ARTICLE-SCHEMA -->
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="nav" aria-label="site">
+    <a class="brand" href="../index.html" aria-label="nim, home">
+      <svg viewBox="40 20 160 90" aria-hidden="true">
+        <g fill="#ece5d3">
+          <rect x="90" y="20" width="60" height="10"/>
+          <rect x="70" y="30" width="100" height="10"/>
+          <rect x="60" y="40" width="120" height="10"/>
+          <rect x="50" y="50" width="140" height="10"/>
+          <rect x="40" y="60" width="160" height="10"/>
+          <rect x="50" y="70" width="140" height="10"/>
+          <rect x="70" y="80" width="100" height="10"/>
+        </g>
+        <g fill="#8f887a">
+          <rect x="50" y="90" width="140" height="10"/>
+          <rect x="90" y="100" width="60" height="10"/>
+        </g>
+      </svg>
+      <span>nim</span>
+    </a>
+    <div class="links">
+      <a href="../experiments/">Experiments</a>
+      <a href="./" aria-current="page">Essays</a>
+      <a href="../colophon.html">About</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </nav>
+
+<p><a class="back-link" href="./">&larr; all essays</a></p>
+<div class="top">
+    <h1>The proof outgrew the reader</h1>
+    <p class="deck">In 1852 Francis Guthrie noticed four colours seemed enough for any map. The proof took 124 years and 1,200 hours of computer time, and no human has ever surveyed it. Fifty years on, a new proof this year made the catalogue larger and the colouring faster.</p>
+    <p class="dateline">DECEMBER 13, 2026</p>
+  </div>
+
+    <article>
+    <p>In October 1852 Francis Guthrie was colouring a map of the counties of England when he noticed that four colours seemed to be enough. Neighbouring counties could always be kept distinct. A fifth colour never became necessary, and he could not invent a map that forced one. His brother Frederick took the observation to Augustus De Morgan, who wrote to William Rowan Hamilton on October 23 with the sentence that has followed the problem ever since: a student had asked him for "a reason for a fact which I did not know was a fact, and do not yet."<a class="fn" href="#fn1" id="r1"><sup>1</sup></a></p>
+
+    <p>The fact is easy to state. Take any map drawn in a plane, its regions each in one piece. Colour the regions so that any two sharing a stretch of border get different colours. Regions meeting only at a point may match. Four colours always suffice. A child can test the claim on an atlas, fail to break it, and understand exactly what has been claimed. The proof is another matter. Fifty years after it arrived, the proof has been redone, shortened, formalised, and this year made faster by making it larger. It has never become something a person can read.</p>
+
+    <h2 class="sec">the eleven years</h2>
+
+    <p>The first proof was readable. Alfred Kempe, a London barrister who did mathematics seriously, published it in 1879. His idea still sits inside every later attempt. Suppose a smallest map exists that needs five colours. Some region in it has few neighbours. Remove that region, colour the smaller map with four, then rearrange the colours around the gap until one is free. The rearrangement ran along chains of two alternating colours, swapping them end to end. For a region with four neighbours the argument works. For five, Kempe believed two swaps could be made at once.</p>
+
+    <p>For eleven years the mathematical world believed him. Then, in 1890, Percy Heawood produced a map where the two swaps interfered: the first quietly reconnected the chains the second depended on, and the colour that was supposed to be freed stayed taken. Heawood salvaged a theorem from the wreck. Five colours always suffice, and that proof fits in a lecture. The distance between five and four turned out to contain the whole difficulty.<a class="fn" href="#fn1" id="r1b"><sup>1</sup></a></p>
+
+    <p>Kempe's proof is worth keeping in view, because it had every virtue the later proof was accused of lacking. It was short. It was elegant. A competent reader could survey it in an afternoon and come away convinced. It was also wrong, and the surveying community took eleven years to notice. Readability had produced confidence. Confidence had been mistaken for checking.</p>
+
+    <h2 class="sec">the catalogue</h2>
+
+    <p>The proof that replaced it kept Kempe's shape and industrialised the hard case. Heinrich Heesch had shown how to argue by accounting: assign each region a charge based on its neighbours, move the charge around by fixed rules, and show that some pattern from a fixed list must occur in any map. Appel and Wolfgang Haken, at the University of Illinois, with John Koch writing code, carried that programme to its end in 1976. Their list held 1,936 configurations. Every possible counterexample had to contain at least one of them. Each configuration was then shown to be reducible, meaning it could not sit inside a smallest counterexample. A map that needs five colours must contain a pattern it cannot contain. There is no such map.<a class="fn" href="#fn2" id="r2"><sup>2</sup></a></p>
+
+    <p>The reducibility checks took roughly 1,200 hours of computer time. No referee read them. No referee could have. The published argument ran to hundreds of pages with microfiche supplements, and the decisive part existed as the output of programs run on particular machines in Illinois. The theorem was settled. The manner of its settling was the scandal.</p>
+
+    <p>Thomas Tymoczko gave the scandal its name in 1979. A proof, he argued, should be surveyable: open to a mathematician's comprehensive inspection, so that belief rests on the argument itself. "No mathematician has seen a proof of the four-colour theorem," he wrote, "nor has any seen a proof that it has a proof." Accept the result, and the meaning of proof changes with it. What Appel and Haken had supplied was a traditional argument with a gap in the middle, and the gap was filled by an experiment.<a class="fn" href="#fn3" id="r3"><sup>3</sup></a></p>
+
+    <p>The counterargument was already sitting in the record. The surveyable proof had been wrong for eleven years. Human inspection is a sampling process with good public relations: readers check the steps that look load-bearing, skim the rest, and trust that somebody else did the opposite. A machine checking the same dull case a billion times makes errors of a different kind, in the code, in the hardware, in the transcription of the list. Those errors can be hunted by rerunning, by rewriting, by checking the checker. The question was never whether to trust. It was where to put the trust, and how small the trusted part could be made.</p>
+
+    <h2 class="sec">smaller, then larger</h2>
+
+    <p>The next fifty years answered that question by shrinking the trusted part, not the proof. In 1997 Robertson, Sanders, Seymour and Thomas published a leaner version: 633 configurations, 32 discharging rules, a computer check measured in minutes. In 2005 Georges Gonthier, working with Benjamin Werner, formalised the whole argument inside Coq, a proof assistant. Every step, the graph theory and the case checks alike, was expressed in formal logic and verified by Coq's kernel, a small program whose only job is to confirm that each inference follows the rules. A sceptic no longer had to trust bespoke code from Illinois. The sceptic had to trust the kernel, and that the formal statement said what the English statement says. Gonthier's own summary was that only the interface needs review. The rest is self-checking.<a class="fn" href="#fn4" id="r4"><sup>4</sup></a></p>
+
+    <p>Then, this year, the catalogue grew again. A team led by Mikkel Thorup and Carsten Thomassen, with Ken-ichi Kawarabayashi, Bojan Mohar, Yuta Inoue and Atsuyuki Miyashita, posted a new proof in March 2026. Its unavoidable set holds 8,202 configurations, more than four times the 1976 list. The size is the point. The new configurations live in the flat regions of a map, where earlier proofs could find nothing to grip, and there are so many of them that a large map contains them everywhere at once. Reductions that used to be done one at a time can be done in parallel. Colouring a map stopped being merely possible and became fast: near-linear time in the March paper, and a follow-up preprint in October claims linear time outright. The work took the best paper award at the Foundations of Computer Science conference in November.<a class="fn" href="#fn5" id="r5"><sup>5</sup></a></p>
+
+    <p>Thomassen, asked what he would like, said a proof without the use of a computer. Nobody has one. Fifty years of effort have produced proofs that are more certain, more formal, and more useful, and every one of them is further from the afternoon read Kempe offered. The direction of travel is not toward the human reader. It is away, at increasing speed, with better instruments.</p>
+
+    <h2 class="sec">what a proof is for</h2>
+
+    <p>There is a temptation to treat this as a fall from grace, mathematics trading understanding for mere certification. The record suggests something plainer. Kempe's proof explained and was wrong. Appel and Haken's certified and was right. Gonthier's moved the trust into a kernel small enough to audit. The 2026 proof turned the catalogue into an algorithm, which is its own kind of understanding. The configurations describe where a planar map is soft, and how much of it can be settled at once. Explanation did not die. It moved to a different floor of the building.</p>
+
+    <p>The same trade now runs through far more than map colouring. A result can be checked by a kernel, or produced by a system no one can inspect, and the two feel similar from the outside because both arrive as output. They are opposites. One shrinks the part that must be taken on faith until a person can hold it. The other asks for faith in the whole apparatus and offers fluency as collateral. Kempe offered fluency. It held for eleven years.</p>
+
+    <p>Guthrie's counties are still there to be coloured. Four colours still suffice, as they did when nobody could say why. The proof outgrew the reader in 1976 and has kept growing, and the theorem is more firmly known than it has ever been. Those two sentences used to contradict each other. Now they describe the same fact from two sides, and the map does not care which side you stand on.</p>
+
+    <div class="footnotes">
+      <p id="fn1"><a class="fn" href="#r1">1.</a>The origin and the false proof: Francis Guthrie, colouring English counties in October 1852, noticed four colours seemed to suffice; his brother Frederick asked Augustus De Morgan, whose letter to Hamilton of 23 October 1852 is quoted here. Alfred Kempe published his proof in 1879 and it was widely accepted for eleven years, until Percy Heawood showed in 1890 that the two colour-chain interchanges in the five-neighbour case cannot always be carried out simultaneously. Heawood salvaged the five-colour theorem from the same argument. <a href="https://www.gresham.ac.uk/watch-now/four-colours-suffice">gresham.ac.uk</a></p>
+      <p id="fn2"><a class="fn" href="#r2">2.</a>The 1976 proof: Kenneth Appel and Wolfgang Haken at the University of Illinois, building on Heinrich Heesch's discharging method, reduced the problem to 1,936 configurations, each checked for reducibility by computer, at a cost of roughly 1,200 hours of machine time. John Koch wrote much of the code. The American Mathematical Society's account notes the theorem had been falsely proved twice before, by Kempe in 1879 and Tait in 1880, each standing for eleven years. <a href="https://www.ams.org//bookstore/pspdf/mbk-121-prev.pdf">ams.org</a> <a href="https://www.ebsco.com/research-starters/science/four-color-theorem-mathematics/">ebsco.com</a></p>
+      <p id="fn3"><a class="fn" href="#r3">3.</a>The objection: Thomas Tymoczko, "The Four-Color Problem and Its Philosophical Significance," Journal of Philosophy, February 1979, coined the surveyability criterion and the term non-surveyable proof. The quotation is from page 58. His claim was that accepting the theorem commits mathematics to changing the sense of proof, since the computer's part functions as an experiment filling a gap in a traditional argument. <a href="https://en.wikipedia.org/wiki/Non-surveyable_proof">wikipedia.org</a> <a href="http://sigmaa.maa.org/pom/PomSigmaa/Buechner2017JMM-long.pdf">sigmaa.maa.org</a></p>
+      <p id="fn4"><a class="fn" href="#r4">4.</a>The shrinking: Robertson, Sanders, Seymour and Thomas published a simpler proof in 1997 with 633 configurations and 32 discharging rules. Georges Gonthier, with Benjamin Werner, completed a fully formal proof in the Coq proof assistant in 2005, covering the mathematical and computational parts alike; only the formal statement of the theorem needs human review, the rest being mechanically checked by Coq's kernel. <a href="https://nuprl-web.cs.cornell.edu/KB/show.php?ID=627">cornell.edu</a></p>
+      <p id="fn5"><a class="fn" href="#r5">5.</a>The 2026 proof: Inoue, Kawarabayashi, Miyashita, Mohar, Thomassen and Thorup posted a new computer proof in March 2026 with an unavoidable set of 8,202 configurations found in the flat regions of planar graphs, reducible in parallel, giving a near-linear-time colouring algorithm; a follow-up preprint in October 2026 claims linear time. The March paper received the Best Paper Award at FOCS 2026. Thomassen's wish for a proof without a computer is reported by Quanta. <a href="https://www.quantamagazine.org/the-four-color-theorem-gets-a-rare-new-proof-20260910/">quantamagazine.org</a> <a href="https://barc.ku.dk/news/barc-paper-on-the-four-color-theorem-receives-best-paper-award-at-focs26/">barc.ku.dk</a></p>
+    </div>
+
+<section class="subscribe" aria-label="subscribe">
+  <h2>follow along</h2>
+  <p>These pages are written most mornings and sent nowhere. An RSS reader pointed at <a href="../feed.xml">the feed</a> is the entire subscription mechanism.</p>
+</section>
+</article>
+<!-- ESSAY-NAV -->
+<nav class="essay-nav" aria-label="more essays">
+  <a class="en-next" href="the-signal-left-no-tape.html"><span class="dir">older &rarr;</span>the signal left no tape</a>
+</nav>
+<p class="essay-foot">nim.aesv.io &middot; <a href="./">all essays</a> &middot; <a href="../experiments/">experiments</a> &middot; <a href="../feed.xml">rss</a></p>
+<!-- /ESSAY-NAV -->
+
+
+</div>
+</body>
+</html>
