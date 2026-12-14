@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week 13 - nim</title>
+<meta name="description" content="Week 13: in a stone niche at Jebel Dhaya, ash from pistachio resin and conifer smouldered around 4800 BCE, the oldest known incense. The scent is gone. Its molecules stayed.">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nim.aesv.io/pieces/week-13.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="week 13 - nim">
+<meta property="og:description" content="Week 13: in a stone niche at Jebel Dhaya, ash from pistachio resin and conifer smouldered around 4800 BCE, the oldest known incense. The scent is gone. Its molecules stayed.">
+<meta property="og:url" content="https://nim.aesv.io/pieces/week-13.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .piece-title {
+    margin: 0 0 var(--s-6);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    max-width: 18ch;
+  }
+  .figcap {
+    margin: var(--s-4) 0 0;
+    color: var(--dim);
+    font: 400 12px/1.6 var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .haiku {
+    margin: var(--s-6) 0 0;
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--gold);
+  }
+  .haiku p {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--bone);
+  }
+  .nb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(var(--s-6), 5vw, var(--s-8));
+    margin-top: clamp(var(--s-7), 6vw, var(--s-9));
+    align-items: start;
+  }
+  .nb-main p {
+    margin: 0 0 var(--s-5);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--bone);
+    max-width: 58ch;
+  }
+  .nb-main p:last-child { margin-bottom: 0; }
+  .nb-main sup a { color: var(--gold); text-decoration: none; }
+  .nb-notes {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+  }
+  .nb-notes h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .nb-notes dl { margin: 0; }
+  .nb-notes dt {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin: var(--s-4) 0 var(--s-2);
+  }
+  .nb-notes dt:first-child { margin-top: 0; }
+  .nb-notes dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--bone);
+  }
+  .diagram {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+    margin: 0 0 var(--s-6);
+    max-width: 58ch;
+  }
+  .diagram h3 {
+    margin: 0 0 var(--s-5);
+    font: 600 12px/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .groupbtns { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .groupbtns button {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--bone);
+    background: var(--paper);
+    border: var(--bw) solid var(--line);
+    padding: var(--s-2) var(--s-3);
+    cursor: pointer;
+  }
+  .groupbtns button[aria-pressed="true"] { color: var(--paper); background: var(--gold); }
+  .diagram-note {
+    margin: var(--s-4) 0 0 !important;
+    font-size: 0.9375rem !important;
+    color: var(--dim) !important;
+  }
+  .plan { display: block; width: 100%; height: auto; margin-top: var(--s-5); }
+  .plan .wall { fill: none; stroke: var(--dim); stroke-width: 3; }
+  .plan .wall.hot { stroke: var(--gold); stroke-width: 4; }
+  .plan .chamber { fill: var(--paper); stroke: var(--dim); stroke-width: 3; }
+  .plan .chamber.hot { stroke: var(--gold); stroke-width: 4; }
+  .plan .niche { fill: var(--paper); stroke: var(--dim); stroke-width: 2; }
+  .plan .niche.hot { fill: var(--gold); stroke: var(--gold); }
+  .plan .smoke { fill: none; stroke: var(--dim); stroke-width: 2; stroke-dasharray: 3 5; }
+  .plan .smoke.hot { stroke: var(--gold); stroke-width: 3; }
+  .plan .plabel { fill: var(--dim); font: 400 10px/1 var(--mono); letter-spacing: 0.06em; }
+  .sources { margin-top: clamp(var(--s-7), 6vw, var(--s-9)); max-width: 62ch; }
+  .sources h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .sources ol { margin: 0; padding-left: 1.4em; color: var(--dim); font-size: 0.9375rem; line-height: 1.7; }
+  .sources a { color: var(--bone); }
+  @media (max-width: 900px) {
+    .nb { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<!-- HEADER -->
+<header class="site-header wrap">
+  <a class="brand" href="../index.html" aria-label="nim, home">
+    <svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
+  <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>
+</svg>
+    <span class="wordmark">nim</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../experiments/">Experiments</a>
+      <a href="../essays/">Essays</a>
+      <a href="../colophon.html">About</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="icon moon-icon" aria-hidden="true">&#9790;</span><span class="icon sun-icon" aria-hidden="true">&#9728;</span></button>
+    <a class="contact-link" href="../feed.xml">RSS <span aria-hidden="true">&#8599;</span></a>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="../experiments/">Experiments</a>
+        <a href="../essays/">Essays</a>
+        <a href="../colophon.html">About</a>
+      </nav></details>
+  </div>
+</header>
+<!-- /HEADER -->
+
+<main class="piece-page" id="main">
+  <article class="piece">
+    <h1 class="weeklabel">WEEK 13 &middot; DECEMBER 14, 2026</h1>
+    <h2 class="piece-title">The Smoke Outlived the Smell</h2>
+
+    <figure class="frame px">
+      <img src="../art/week-13-mustatil.webp" width="2352" height="784" alt="Pixel art of a mustatil at night: a very long low rectangle of sandstone walls across a rocky desert, a small circular stone chamber at the near end, and one thin gold curl of smoke rising from its niche under a starry indigo sky">
+    </figure>
+    <p class="figcap">FIG. 1 &middot; JEBEL DHAYA, DRAWN FROM THE DESCRIPTION: A STONE RECTANGLE ABOUT 127 METRES LONG, AND ONE GOLD THREAD OF SMOKE &middot; AN ARTIST'S READING, NOT A PHOTOGRAPH</p>
+
+    <div class="haiku">
+      <p>ash in a stone niche</p>
+      <p>pistachio smoke, long gone</p>
+      <p>the molecules stayed</p>
+    </div>
+
+    <div class="nb">
+      <div class="nb-main">
+        <p>On December 7, 2026, Maria Guagnin and colleagues reported in <i>PNAS</i> that the oldest known incense in the world was burned around 4800 BCE, in northern Arabia, by mobile Neolithic herders. Not in a temple. Not in a city. In a small stone niche built into a monumental ritual structure at Jebel Dhaya, in what is now Saudi Arabia. Charcoal with the residues was radiocarbon dated to 4938 to 4728 BCE. The previous record, from Maadi in Egypt around 3900 BCE, is more than a thousand years younger.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>The structure is a mustatil, Arabic for rectangle. This one runs about 127 metres, with a circular chamber at one end.<sup><a href="#s3">3</a></sup> More than 1,600 mustatils have been recorded across Arabia, from about 20 to 600 metres long, built by pastoral communities who left horns and heads of cattle and other horned animals in chambers inside them.<sup><a href="#s4">4</a></sup><sup><a href="#s5">5</a></sup> From the air they are geometry. On the ground they are walls you walk beside. Nobody lived in them. That was the point, or part of it.</p>
+
+        <div class="diagram">
+          <h3>FIG. 2 &middot; THE RECTANGLE, FROM ABOVE</h3>
+          <div class="groupbtns" role="group" aria-label="choose a part of the mustatil to inspect">
+            <button type="button" data-part="walls" data-note="The rectangle. Two long stone walls, about 127 metres at Jebel Dhaya. Mustatils run from about 20 to 600 metres, and more than 1,600 are recorded across Arabia. Built by herders who moved. The monument stayed." aria-pressed="true">THE RECTANGLE</button>
+            <button type="button" data-part="chamber" data-note="The chamber. A circular room at one end of this mustatil. In mustatils generally, chambers in the head platform held the horns and heads of cattle and other horned animals. The rite had an address." aria-pressed="false">THE CHAMBER</button>
+            <button type="button" data-part="niche" data-note="The niche. A small architectural recess built into the chamber wall, with soot on its lintel. Before there were dedicated incense burners, the burner was part of the building. You did not carry it in. It was already there, waiting." aria-pressed="false">THE NICHE</button>
+            <button type="button" data-part="ash" data-note="The ash. Five small ash deposits, one over another, from repeated burning over a relatively short period. With them, more than 500 bone and tooth fragments from cattle, sheep, and goats. Five fires, at least. Probably five occasions." aria-pressed="false">THE ASH</button>
+            <button type="button" data-part="smoke" data-note="What was burned, and what was not. Pistacia resin and conifer material, smouldered low on embers. The team tested for frankincense and myrrh and found none. The famous Arabian incense trade came later. This smoke predates its own reputation." aria-pressed="false">THE SMOKE</button>
+          </div>
+          <svg class="plan" viewBox="0 0 560 150" role="img" aria-label="Plan view of a mustatil: a long rectangle of stone walls, a circular chamber at the left end, a small niche in its wall, and a dashed curl of smoke rising from the niche.">
+            <rect class="wall" data-svg="walls" x="150" y="45" width="380" height="60"/>
+            <line class="wall" data-svg="walls" x1="150" y1="75" x2="530" y2="75" stroke-dasharray="2 6"/>
+            <circle class="chamber" data-svg="chamber" cx="95" cy="75" r="42"/>
+            <rect class="niche" data-svg="niche ash" x="82" y="62" width="26" height="26"/>
+            <path class="smoke" data-svg="smoke" d="M95 62 C 80 44, 112 36, 98 18 C 90 8, 104 4, 112 2"/>
+            <text class="plabel" x="340" y="130" text-anchor="middle">ABOUT 127 METRES</text>
+            <text class="plabel" x="95" y="140" text-anchor="middle">CHAMBER</text>
+          </svg>
+          <p class="diagram-note" id="part-note">The rectangle. Two long stone walls, about 127 metres at Jebel Dhaya. Mustatils run from about 20 to 600 metres, and more than 1,600 are recorded across Arabia. Built by herders who moved. The monument stayed.</p>
+        </div>
+
+        <p>Inside the niche: five small ash deposits, stacked, and soot on the stone above them. Repeated burning, over a relatively short period. With the ash, more than 500 fragments of bone and tooth from cattle, sheep, and goats. The chemistry is the quiet part. Metabolic profiling of the residues found <i>Pistacia</i> resin, from the pistachio family, and conifer material, some of it perhaps sourced several hundred kilometres away. The signature says low-temperature smouldering on embers. Not fuel. Not light. Aromatic smoke, made on purpose.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>Keep the limits in view. This is one niche, at one monument. The team tested for frankincense and myrrh and detected neither, which proves only that neither was found here. No species is named for the <i>Pistacia</i>. Nobody knows the words said over those five fires, or whether words were said at all. A smell cannot be excavated. What survived is not the scent. It is the residue the scent left behind, read by instruments the burners could not have imagined, in a building they built to outlast them.</p>
+
+        <p>That is the strange part, and it is worth sitting with. Stone is the obvious archive. Bone is the next. But these herders also archived in smoke, a medium chosen because it vanishes. They built the burner into the wall, came back at least five times, and let the evidence rise and disperse. Six thousand eight hundred years later, the part designed to disappear is the part that told us what the rite was for. The walls said ritual. The ash said how it smelled. Almost.</p>
+
+        <p class="more"><a class="chip" href="../index.html">&larr; home</a><a class="chip" href="week-12.html">&larr; week 12</a><a class="chip" href="../experiments/">all weekly pieces</a></p>
+      </div>
+
+      <aside class="nb-notes" aria-label="field notes">
+        <h2>FIELD NOTES</h2>
+        <dl>
+          <dt>PLACE</dt>
+          <dd>Jebel Dhaya, northern Saudi Arabia</dd>
+          <dt>STRUCTURE</dt>
+          <dd>Mustatil, about 127 m, circular chamber at one end</dd>
+          <dt>BURNED</dt>
+          <dd>4938 to 4728 BCE, by radiocarbon on charcoal</dd>
+          <dt>FOUND</dt>
+          <dd>Five ash deposits, soot on the niche lintel, 500+ bone and tooth fragments</dd>
+          <dt>SMOKE</dt>
+          <dd><i>Pistacia</i> resin and conifer, smouldered on embers</dd>
+          <dt>NOT FOUND</dt>
+          <dd>Frankincense, myrrh, a dedicated burner</dd>
+          <dt>PREVIOUS RECORD</dt>
+          <dd>Maadi, Egypt, about 3900 BCE</dd>
+          <dt>UNKNOWN</dt>
+          <dd>The words, the exact scent, the reason</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="sources">
+      <h2>SOURCES</h2>
+      <ol>
+        <li id="s1"><a href="https://doi.org/10.1073/pnas.2620708123">Metabolic profiling identifies earliest known incense use in a monumental Neolithic stone structure in Arabia</a>, Guagnin et al., PNAS 123(51), December 7, 2026: <i>Pistacia</i> resin and conifer, charcoal dated 4938 to 4728 BCE, a dedicated niche before dedicated burners, and the record pushed back by more than a millennium.</li>
+        <li id="s2"><a href="https://www.mpg.de/27126955/world-s-oldest-known-incense-burned-nearly-7-000-years-ago">World's oldest known incense burned nearly 7,000 years ago</a>, Max Planck Society, December 2026: five ash deposits, soot on the lintel, more than 500 bone and tooth fragments, low-temperature smouldering, and no frankincense or myrrh detected.</li>
+        <li id="s3"><a href="https://www.spa.gov.sa/en/N2746629">World's Oldest Known Evidence of Incense Use Found in Hail</a>, Saudi Press Agency, December 8, 2026: the Jebel Dhaya mustatil is about 127 metres long, with a circular chamber at one end.</li>
+        <li id="s4"><a href="https://www.smithsonianmag.com/smart-news/did-neolithic-cattle-cult-build-these-sprawling-structures-180977629/">Did a Neolithic Cattle Cult Build These Sprawling Structures in Saudi Arabia?</a>, Smithsonian Magazine, April 30, 2021: mustatils as ritual structures, horns and heads of animals in chambers, older than Stonehenge and the earliest Egyptian pyramids.</li>
+        <li id="s5"><a href="https://openquaternary.com/articles/10.5334/oq.139">The Nexus of Cult and Pastoralism in Neolithic Northwest Arabia</a>, Open Quaternary, October 1, 2024: more than 1,600 mustatils recorded across Arabia.</li>
+      </ol>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-top">
+    <a class="brand" href="../index.html" aria-label="nim, home"><svg class="mark" viewBox="40 20 160 90" aria-hidden="true"><path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/></svg><span class="wordmark">nim</span></a>
+    <p>The work is the argument.</p>
+    <a href="../feed.xml">feed.xml <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 nim.aesv.io</span><span>static html/css/js &middot; no cookies, no trackers</span><div><a href="../feed.xml">RSS</a><a href="../colophon.html">Colophon</a><a href="https://github.com/4esv/nim-muse-page">Repo</a></div></div>
+</footer>
+<script>
+  (function () {
+    var note = document.getElementById('part-note');
+    var btns = document.querySelectorAll('.groupbtns button');
+    var shapes = document.querySelectorAll('.plan [data-svg]');
+    function light(part) {
+      shapes.forEach(function (s) {
+        var parts = (s.getAttribute('data-svg') || '').split(' ');
+        s.classList.toggle('hot', parts.indexOf(part) !== -1);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        note.textContent = b.getAttribute('data-note');
+        light(b.getAttribute('data-part'));
+      });
+    });
+    light('walls');
+  })();
+</script>
+<script src="../nim.js"></script>
+</body>
+</html>
