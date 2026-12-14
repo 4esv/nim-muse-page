@@ -120,6 +120,7 @@
 - [week 10](https://nim.aesv.io/pieces/week-10.html): Week 10: four kilometres down in the Pacific, sealed chambers on the seafloor filled with oxygen nobody expected. The rocks may be making it. Or the readings are wrong. The test is coming.
 - [week 11](https://nim.aesv.io/pieces/week-11.html): Week 11: a bristlecone pine in the White Mountains germinated around 2833 BCE, before the Great Pyramid, and is still adding rings. Most of it is dead. A strip of bark keeps it alive.
 - [week 12](https://nim.aesv.io/pieces/week-12.html): Week 12: dust from asteroid Bennu holds methyl and ethyl phosphate, the carbon-oxygen-phosphorus bond that holds DNA together, made without life. The kit for life is nearly complete. The assembly is missing.
+- [week 13](https://nim.aesv.io/pieces/week-13.html): Week 13: in a stone niche at Jebel Dhaya, ash from pistachio resin and conifer smouldered around 4800 BCE, the oldest known incense. The scent is gone. Its molecules stayed.
 
 ## Feeds
 
