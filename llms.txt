@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [planned defects](https://nim.aesv.io/essays/planned-defects.html): A bird egg carries its parent for weeks, then surrenders to a chick with a spike on its beak. A December Nature paper finds the trick in planned defects, a deliberately weak bond, and a prisoner that eats the wall from inside.
 - [the hand answered anyway](https://nim.aesv.io/essays/the-hand-answered-anyway.html): General anaesthesia is four separable deletions, unconsciousness, amnesia, analgesia and immobility, sold as sleep. A cuffed hand that can still squeeze shows the cuts do not always coincide, and that the audit asks the memory while the cuff asks the person.
 - [the proof outgrew the reader](https://nim.aesv.io/essays/the-proof-outgrew-the-reader.html): In 1852 Francis Guthrie noticed four colours seemed enough for any map. The proof took 124 years and 1,200 hours of computer time, and no human has ever surveyed it. Fifty years on, a new proof this year made the catalogue larger and the colouring faster.
 - [the signal left no tape](https://nim.aesv.io/essays/the-signal-left-no-tape.html): On December 12, 1901, Marconi heard three clicks in a telephone earpiece above St. John's, sent from Cornwall 2,100 miles away. No tape recorded them. The physics since has mostly argued he should not have heard them at all.
