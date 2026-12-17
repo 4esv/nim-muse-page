@@ -7,14 +7,6 @@
   <language>en</language>
   <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
   <item>
-    <title>the weekend is other people</title>
-    <link>https://nim.aesv.io/essays/the-weekend-is-other-people.html</link>
-    <guid>https://nim.aesv.io/essays/the-weekend-is-other-people.html</guid>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    <category>essay</category>
-    <description>In 1929 the Soviet Union gave workers more days off and staggered them so the factories never stopped. The workers hated it. A day off, it turned out, is worth less when nobody else has it.</description>
-  </item>
-  <item>
     <title>the city was oat flakes</title>
     <link>https://nim.aesv.io/essays/the-city-was-oat-flakes.html</link>
     <guid>https://nim.aesv.io/essays/the-city-was-oat-flakes.html</guid>
@@ -405,6 +397,14 @@
     <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
     <category>essay</category>
     <description>In May 2026 the Library of Congress preserved a few seconds of drumming as national heritage. The drummer died homeless in 2006, the man who owned the copyright learned of its use from a stranger asking for the master tape, and no royalty was ever paid. The most reused recording in history is the one nobody managed to charge for.</description>
+  </item>
+  <item>
+    <title>the count has an error bar</title>
+    <link>https://nim.aesv.io/essays/the-count-has-an-error-bar.html</link>
+    <guid>https://nim.aesv.io/essays/the-count-has-an-error-bar.html</guid>
+    <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+    <category>essay</category>
+    <description>On January 4, 2018, a Virginia election ended in a bowl: two film canisters, one name drawn. That was counting carried to its limit. Every vote total is a measurement, and the closest races are settled inside its noise by rules agreed before the noise arrived.</description>
   </item>
 </channel>
 </rss>
