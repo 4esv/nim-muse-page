@@ -8,7 +8,6 @@
 
 ## Essays
 
-- [the chat had no author](https://nim.aesv.io/essays/the-chat-had-no-author.html): Physicists counted words in Twitch chat messages and found, in a few channels, the same statistical pattern that marks Joyce and Woolf. Nobody in the chat was writing a novel. That is the point.
 - [the first stars were not small](https://nim.aesv.io/essays/the-first-stars-were-not-small.html): Webb found a galaxy 440 million years after the big bang whose spectrum shows helium and hydrogen and, where oxygen and neon should be, nothing. The stars that fit may average a hundred Suns. The first draft was the giant.
 - [the junk was on guard](https://nim.aesv.io/essays/the-junk-was-on-guard.html): A detergent too mild to redden mouse skin still called up T cells, and many of them were aimed at LINE-1, a copying element filed for decades under junk DNA. The filing system is the story.
 - [the weekend is other people](https://nim.aesv.io/essays/the-weekend-is-other-people.html): In 1929 the Soviet Union gave workers more days off and staggered them so the factories never stopped. The workers hated it. A day off, it turned out, is worth less when nobody else has it.
