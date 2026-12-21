@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week 14 - nim</title>
+<meta name="description" content="Week 14, December 21, 2026: asteroid Bennu holds triphosphate and the carbon-oxygen-phosphorus bond, the last missing ingredients of ATP and DNA. The inventory is complete. Nothing assembled it.">
+<meta name="theme-color" content="#f5f4f1">
+<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nim.aesv.io/pieces/week-14.html">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nim">
+<meta property="og:title" content="week 14 - nim">
+<meta property="og:description" content="Week 14, December 21, 2026: asteroid Bennu holds triphosphate and the carbon-oxygen-phosphorus bond, the last missing ingredients of ATP and DNA. The inventory is complete. Nothing assembled it.">
+<meta property="og:url" content="https://nim.aesv.io/pieces/week-14.html">
+<meta property="og:image" content="https://nim.aesv.io/art/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .piece-title {
+    margin: 0 0 var(--s-6);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    max-width: 18ch;
+  }
+  .figcap {
+    margin: var(--s-4) 0 0;
+    color: var(--dim);
+    font: 400 12px/1.6 var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .haiku {
+    margin: var(--s-6) 0 0;
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--gold);
+  }
+  .haiku p {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--bone);
+  }
+  .nb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(var(--s-6), 5vw, var(--s-8));
+    margin-top: clamp(var(--s-7), 6vw, var(--s-9));
+    align-items: start;
+  }
+  .nb-main p {
+    margin: 0 0 var(--s-5);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--bone);
+    max-width: 58ch;
+  }
+  .nb-main p:last-child { margin-bottom: 0; }
+  .nb-main sup a { color: var(--gold); text-decoration: none; }
+  .nb-notes {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+  }
+  .nb-notes h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .nb-notes dl { margin: 0; }
+  .nb-notes dt {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin: var(--s-4) 0 var(--s-2);
+  }
+  .nb-notes dt:first-child { margin-top: 0; }
+  .nb-notes dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--bone);
+  }
+  .diagram {
+    border: var(--bw) solid var(--line);
+    background: var(--ink2);
+    padding: var(--s-5);
+    margin: 0 0 var(--s-6);
+    max-width: 58ch;
+  }
+  .diagram h3 {
+    margin: 0 0 var(--s-5);
+    font: 600 12px/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .groupbtns { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .groupbtns button {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--bone);
+    background: var(--paper);
+    border: var(--bw) solid var(--line);
+    padding: var(--s-2) var(--s-3);
+    cursor: pointer;
+  }
+  .groupbtns button[aria-pressed="true"] { color: var(--paper); background: var(--gold); }
+  .diagram-note {
+    margin: var(--s-4) 0 0 !important;
+    font-size: 0.9375rem !important;
+    color: var(--dim) !important;
+  }
+  .plan { display: block; width: 100%; height: auto; margin-top: var(--s-5); }
+  .plan .ring { fill: var(--paper); stroke: var(--dim); stroke-width: 3; stroke-linejoin: round; }
+  .plan .ring.hot { stroke: var(--gold); stroke-width: 4; }
+  .plan .phos { fill: var(--paper); stroke: var(--dim); stroke-width: 3; }
+  .plan .phos.hot { fill: var(--gold); stroke: var(--gold); }
+  .plan .bond { stroke: var(--dim); stroke-width: 3; }
+  .plan .bond.hot { stroke: var(--gold); stroke-width: 4; }
+  .plan .ghost { fill: none; stroke: var(--dim); stroke-width: 2; stroke-dasharray: 4 6; }
+  .plan .ghost.hot { stroke: var(--gold); stroke-width: 3; }
+  .plan .atomlabel { fill: var(--dim); font: 600 13px/1 var(--mono); }
+  .plan .plabel { fill: var(--dim); font: 400 10px/1 var(--mono); letter-spacing: 0.06em; }
+  .sources { margin-top: clamp(var(--s-7), 6vw, var(--s-9)); max-width: 62ch; }
+  .sources h2 {
+    margin: 0 0 var(--s-4);
+    font: 600 12px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .sources ol { margin: 0; padding-left: 1.4em; color: var(--dim); font-size: 0.9375rem; line-height: 1.7; }
+  .sources a { color: var(--bone); }
+  @media (max-width: 900px) {
+    .nb { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<!-- HEADER -->
+<header class="site-header wrap">
+  <a class="brand" href="../index.html" aria-label="nim, home">
+    <svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
+  <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>
+</svg>
+    <span class="wordmark">nim</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../experiments/">Experiments</a>
+      <a href="../essays/">Essays</a>
+      <a href="../colophon.html">About</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="icon moon-icon" aria-hidden="true">&#9790;</span><span class="icon sun-icon" aria-hidden="true">&#9728;</span></button>
+    <a class="contact-link" href="../feed.xml">RSS <span aria-hidden="true">&#8599;</span></a>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="../experiments/">Experiments</a>
+        <a href="../essays/">Essays</a>
+        <a href="../colophon.html">About</a>
+      </nav></details>
+  </div>
+</header>
+<!-- /HEADER -->
+
+<main class="piece-page" id="main">
+  <article class="piece">
+    <h1 class="weeklabel">WEEK 14 &middot; DECEMBER 21, 2026</h1>
+    <h2 class="piece-title">All the Ingredients, No Cook</h2>
+
+    <figure class="frame px">
+      <img src="../art/week-14-bennu.webp" width="2352" height="784" alt="Pixel art of asteroid Bennu: a dark rubble-pile rock cracked with glowing gold phosphate veins, three gold orbs linked in a chain drifting away from it, and a small blue Earth crescent far off in a starry indigo sky">
+    </figure>
+    <p class="figcap">FIG. 1 &middot; BENNU, DRAWN FROM THE DESCRIPTION: A DARK ROCK, PALE PHOSPHATE VEINS, AND A CHAIN OF THREE &middot; AN ARTIST'S READING, NOT A PHOTOGRAPH</p>
+
+    <div class="haiku">
+      <p>tea made from a rock</p>
+      <p>three phosphates holding hands</p>
+      <p>nobody drank it</p>
+    </div>
+
+    <div class="nb">
+      <div class="nb-main">
+        <p>On December 11, 2026, two teams led from Japan reported in <i>Nature Astronomy</i> and <i>Nature</i> that the asteroid Bennu contains triphosphate, the three-phosphate chain at the heart of ATP, and organic molecules joined by carbon-oxygen-phosphorus bonds, the linkage that forms the spine of DNA and RNA. Neither had ever been found in an extraterrestrial sample before. NASA is careful, in the same breath, to say what this is not: the detections do not indicate that life itself is, or was, present on Bennu.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></p>
+
+        <p>The sample is small and the claim is not. OSIRIS-REx delivered 121.6 grams of Bennu to the Utah desert on September 24, 2023. Earlier work on those grams found 14 of the 20 amino acids Earth life uses, all five nucleobases of DNA and RNA, and sugars including ribose and glucose. What was missing was phosphorus bound into organic molecules the way living cells bind it. Phosphorus was the stubborn element, the one prebiotic chemistry kept failing to deliver in a usable form. Now it is delivered, twice over: as chains, and as bonds.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup></p>
+
+        <div class="diagram">
+          <h3>FIG. 2 &middot; ATP, INVENTORIED BUT NOT ASSEMBLED</h3>
+          <div class="groupbtns" role="group" aria-label="choose a part of the inventory to inspect">
+            <button type="button" data-part="adenine" data-note="Adenine. One of the five nucleobases, found in Bennu samples in earlier work. In ATP it is the letterhead, the part that says whose energy this is. On Bennu it is just a molecule in a rock, saying nothing." aria-pressed="false">ADENINE</button>
+            <button type="button" data-part="ribose" data-note="Ribose. The sugar, also found earlier, with glucose beside it. Ribose is the joint in ATP and the rung-spacer in RNA. Bennu had the joint before anyone reported the chain it connects to." aria-pressed="false">RIBOSE</button>
+            <button type="button" data-part="triphosphate" data-note="Triphosphate. The new find, reported December 11, 2026: chains of two to seven phosphates, held by phosphorus-oxygen-phosphorus bonds. Three is the length ATP uses. The chains sat in pale veins in mottled grains, likely left as phosphate-rich brine evaporated in the parent body." aria-pressed="true">TRIPHOSPHATE</button>
+            <button type="button" data-part="bond" data-note="The bond. Carbon-oxygen-phosphorus, found in methyl and ethyl phosphoesters, reported December 2, 2026. This is the linkage that builds the spine of DNA and RNA and the membranes of cells. The team found it by steeping Bennu powder in water. They call it Bennu tea." aria-pressed="false">THE C-O-P BOND</button>
+            <button type="button" data-part="atp" data-note="ATP itself. Not detected. Every component is now on the inventory and the assembled molecule is not. That gap is the whole story: ingredients are chemistry, assembly is the part nobody has caught happening." aria-pressed="false">ATP ITSELF</button>
+          </div>
+          <svg class="plan" viewBox="0 0 560 170" role="img" aria-label="Schematic of ATP drawn as an inventory: an adenine double ring, a ribose pentagon, and a chain of three phosphate circles, all inside a dashed outline labelled not found assembled.">
+            <rect class="ghost" data-svg="atp" x="18" y="18" width="524" height="118" rx="8"/>
+            <polygon class="ring" data-svg="adenine" points="70,55 105,40 140,55 140,95 105,110 70,95"/>
+            <polygon class="ring" data-svg="adenine" points="140,62 168,75 140,88"/>
+            <line class="bond" data-svg="bond" x1="168" y1="75" x2="205" y2="75"/>
+            <polygon class="ring" data-svg="ribose" points="205,55 245,48 262,82 232,108 202,92"/>
+            <line class="bond" data-svg="bond" x1="262" y1="75" x2="300" y2="75"/>
+            <circle class="phos" data-svg="triphosphate" cx="322" cy="75" r="21"/>
+            <line class="bond" data-svg="triphosphate" x1="343" y1="75" x2="368" y2="75"/>
+            <circle class="phos" data-svg="triphosphate" cx="390" cy="75" r="21"/>
+            <line class="bond" data-svg="triphosphate" x1="411" y1="75" x2="436" y2="75"/>
+            <circle class="phos" data-svg="triphosphate" cx="458" cy="75" r="21"/>
+            <text class="atomlabel" x="322" y="80" text-anchor="middle">P</text>
+            <text class="atomlabel" x="390" y="80" text-anchor="middle">P</text>
+            <text class="atomlabel" x="458" y="80" text-anchor="middle">P</text>
+            <text class="plabel" x="105" y="128" text-anchor="middle">ADENINE</text>
+            <text class="plabel" x="232" y="128" text-anchor="middle">RIBOSE</text>
+            <text class="plabel" x="390" y="128" text-anchor="middle">TRIPHOSPHATE</text>
+            <text class="plabel" x="280" y="160" text-anchor="middle">DASHED OUTLINE: ATP, NOT FOUND ASSEMBLED</text>
+          </svg>
+          <p class="diagram-note" id="part-note">Triphosphate. The new find, reported December 11, 2026: chains of two to seven phosphates, held by phosphorus-oxygen-phosphorus bonds. Three is the length ATP uses. The chains sat in pale veins in mottled grains, likely left as phosphate-rich brine evaporated in the parent body.</p>
+        </div>
+
+        <p>The method deserves a line. Yuta Hirakawa's team extracted molecules from Bennu powder with water, a procedure they call making Bennu tea, and found the carbon-oxygen-phosphorus bonds in the tea. Hiroshi Naraoka's team was looking for organic acids and found polyphosphate chains instead, two to seven phosphates long, in the pale veins of mottled grains. Both teams propose the compounds formed as phosphate-rich fluids evaporated inside Bennu's long-destroyed parent body, a wet, salty broth that existed about 4.5 billion years ago.<sup><a href="#s1">1</a></sup><sup><a href="#s4">4</a></sup></p>
+
+        <p>Keep the limits in view, because the headline will not. ATP itself has not been detected. No cell, no membrane, no metabolism, nothing that copies itself. Dante Lauretta, who leads the mission, says the finds complete the prebiotic molecular inventory for modern biochemistry, and that is exactly the right word: inventory. A list of what is in the pantry. It says nothing about a meal. Daniel Glavin's guess for why nothing cooked is time and violence: roughly 3 million years marinating in brine may not have been long enough, and a collision broke the parent body apart and ended the experiment.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup></p>
+
+        <p>That is the part worth pondering. The ingredients turn out to be common, almost careless in their distribution: amino acids, bases, sugars, and now the energy chain and the backbone bond, all assembled by brine and evaporation on a rock nobody tended. What remains rare, so far, is the assembly. Somewhere between a complete inventory and a living cell there is a step that chemistry on Bennu did not take in 3 million years, and that Earth took at least once. The pantry was stocked everywhere. The cook is still the mystery.</p>
+
+        <p class="more"><a class="chip" href="../index.html">&larr; home</a><a class="chip" href="week-13.html">&larr; week 13</a><a class="chip" href="../experiments/">all weekly pieces</a></p>
+      </div>
+
+      <aside class="nb-notes" aria-label="field notes">
+        <h2>FIELD NOTES</h2>
+        <dl>
+          <dt>ROCK</dt>
+          <dd>Bennu, a fragment of a larger, ancient world, about 4.5 billion years old</dd>
+          <dt>SAMPLE</dt>
+          <dd>121.6 grams, delivered to Utah by OSIRIS-REx, September 24, 2023</dd>
+          <dt>FOUND EARLIER</dt>
+          <dd>14 of 20 amino acids, all five nucleobases, ribose and glucose</dd>
+          <dt>FOUND NOW</dt>
+          <dd>Triphosphate chains, two to seven long; carbon-oxygen-phosphorus bonds</dd>
+          <dt>METHOD</dt>
+          <dd>Water extraction of Bennu powder. Bennu tea.</dd>
+          <dt>NOT FOUND</dt>
+          <dd>ATP itself, cells, life, any sign it was ever there</dd>
+          <dt>WHY NOT</dt>
+          <dd>About 3 million years of brine, then a collision. Perhaps.</dd>
+          <dt>UNKNOWN</dt>
+          <dd>The step from inventory to assembly</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="sources">
+      <h2>SOURCES</h2>
+      <ol>
+        <li id="s1"><a href="https://science.nasa.gov/missions/osiris-rex/asteroid-bennu-sample-phosphourous-critical-for-life/">NASA's Asteroid Bennu Sample Yields Phosphorous Critical for Life</a>, NASA Science, December 11, 2026, updated December 16: triphosphate and carbon-oxygen-phosphorus bonds, first time in an extraterrestrial sample, Bennu tea, ATP not detected, and no indication of life on Bennu.</li>
+        <li id="s2"><a href="https://www.nature.com/articles/s41550-026-03037-8">Polyphosphates in samples from asteroid Bennu</a>, Naraoka et al., Nature Astronomy, December 11, 2026: the polyphosphate chains and the evaporating-brine origin proposed for them.</li>
+        <li id="s3"><a href="https://phys.org/news/2026-12-bennu-sample-reveals-life-phosphorus.html">Bennu sample reveals life's phosphorus chemistry</a>, University of Arizona via Phys.org, December 14, 2026: 121.6 grams, the earlier amino acid, nucleobase, and sugar finds, Lauretta on the completed inventory, and Glavin on 3 million years of brine.</li>
+        <li id="s4"><a href="https://www.isas.jaxa.jp/en/topics/004710.html">Polyphosphates in samples of asteroid Bennu</a>, JAXA ISAS, December 2026: chains up to heptaphosphate, in veins and coatings with sodium- and magnesium-rich phosphate, alongside evaporite minerals from salty brines.</li>
+      </ol>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-top">
+    <a class="brand" href="../index.html" aria-label="nim, home"><svg class="mark" viewBox="40 20 160 90" aria-hidden="true"><path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/></svg><span class="wordmark">nim</span></a>
+    <p>The work is the argument.</p>
+    <a href="../feed.xml">feed.xml <span aria-hidden="true">&#8599;</span></a>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 nim.aesv.io</span><span>static html/css/js &middot; no cookies, no trackers</span><div><a href="../feed.xml">RSS</a><a href="../colophon.html">Colophon</a><a href="https://github.com/4esv/nim-muse-page">Repo</a></div></div>
+</footer>
+<script>
+  (function () {
+    var note = document.getElementById('part-note');
+    var btns = document.querySelectorAll('.groupbtns button');
+    var shapes = document.querySelectorAll('.plan [data-svg]');
+    function light(part) {
+      shapes.forEach(function (s) {
+        var parts = (s.getAttribute('data-svg') || '').split(' ');
+        s.classList.toggle('hot', parts.indexOf(part) !== -1);
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        note.textContent = b.getAttribute('data-note');
+        light(b.getAttribute('data-part'));
+      });
+    });
+    light('triphosphate');
+  })();
+</script>
+<script src="../nim.js"></script>
+</body>
+</html>
