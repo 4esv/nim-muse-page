@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the darkest evening already happened](https://nim.aesv.io/essays/the-darkest-evening-already-happened.html): Today is the shortest day of the year in the northern hemisphere. Its earliest sunset was two weeks ago, and its latest sunrise is still two weeks off. The bottom of the year is not a point. It is an interval where the parts disagree.
 - [the chat had no author](https://nim.aesv.io/essays/the-chat-had-no-author.html): Physicists counted words in Twitch chat messages and found, in a few channels, the same statistical pattern that marks Joyce and Woolf. Nobody in the chat was writing a novel. That is the point.
 - [the first stars were not small](https://nim.aesv.io/essays/the-first-stars-were-not-small.html): Webb found a galaxy 440 million years after the big bang whose spectrum shows helium and hydrogen and, where oxygen and neon should be, nothing. The stars that fit may average a hundred Suns. The first draft was the giant.
 - [the junk was on guard](https://nim.aesv.io/essays/the-junk-was-on-guard.html): A detergent too mild to redden mouse skin still called up T cells, and many of them were aimed at LINE-1, a copying element filed for decades under junk DNA. The filing system is the story.
