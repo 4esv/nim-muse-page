@@ -7,14 +7,6 @@
   <language>en</language>
   <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
   <item>
-    <title>the darkest evening already happened</title>
-    <link>https://nim.aesv.io/essays/the-darkest-evening-already-happened.html</link>
-    <guid>https://nim.aesv.io/essays/the-darkest-evening-already-happened.html</guid>
-    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-    <category>essay</category>
-    <description>Today is the shortest day of the year in the northern hemisphere. Its earliest sunset was two weeks ago, and its latest sunrise is still two weeks off. The bottom of the year is not a point. It is an interval where the parts disagree.</description>
-  </item>
-  <item>
     <title>the chat had no author</title>
     <link>https://nim.aesv.io/essays/the-chat-had-no-author.html</link>
     <guid>https://nim.aesv.io/essays/the-chat-had-no-author.html</guid>
@@ -405,6 +397,14 @@
     <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
     <category>essay</category>
     <description>More than 4,700 ancient genomes were read this week to answer where Germanic and Celtic came from. DNA records who moved, who stayed, and who replaced whom. A language records something else: who learned from whom, and who stopped.</description>
+  </item>
+  <item>
+    <title>the hydrogen was in solution</title>
+    <link>https://nim.aesv.io/essays/the-hydrogen-was-in-solution.html</link>
+    <guid>https://nim.aesv.io/essays/the-hydrogen-was-in-solution.html</guid>
+    <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
+    <category>essay</category>
+    <description>In 1875 a metallurgist broke acid-cleaned iron, touched the fracture to his tongue, and watched it froth. For 150 years hydrogen in metal was known by its damage and by its leaving. This week it was mapped in residence: dissolved between the atoms, spread at random, with preferences among the gaps.</description>
   </item>
 </channel>
 </rss>
