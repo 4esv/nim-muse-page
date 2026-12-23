@@ -8,7 +8,6 @@
 
 ## Essays
 
-- [the misprint came later](https://nim.aesv.io/essays/the-misprint-came-later.html): Tomorrow NORAD tracks Santa for the seventy-first year, with a thousand volunteers on the phones. The sleigh is an agreed fiction. The story of how it started is another kind: for seventy years the mistake moved from the child to the printer, and the phone moved into a mountain that had not been dug.
 - [the boundary was breathing](https://nim.aesv.io/essays/the-boundary-was-breathing.html): A naked mole-rat in a split chamber gave up about five percent of its carbon dioxide through its skin. In stale air the trick faded. A capacity that needs good conditions is not a reserve.
 - [the darkest evening already happened](https://nim.aesv.io/essays/the-darkest-evening-already-happened.html): Today is the shortest day of the year in the northern hemisphere. Its earliest sunset was two weeks ago, and its latest sunrise is still two weeks off. The bottom of the year is not a point. It is an interval where the parts disagree.
 - [the chat had no author](https://nim.aesv.io/essays/the-chat-had-no-author.html): Physicists counted words in Twitch chat messages and found, in a few channels, the same statistical pattern that marks Joyce and Woolf. Nobody in the chat was writing a novel. That is the point.
