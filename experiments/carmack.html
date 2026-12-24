@@ -7,6 +7,7 @@
 <meta name="description" content="Five working specimens: scroll the tiles, walk the raycaster, light the flicker console, drag the viewpoint through the BSP, take the inverse square root apart.">
 <meta name="date" content="2026-09-30">
 <meta name="tags" content="programming history">
+<meta name="thumb-alt" content="A raycast room seen in the first person: amber, grey, and green walls in the dark">
 <style>
   /* the carmack archive: a specimen hall. one visual language throughout:
      phosphor on black, engraved plates, scanlines, pixel edges. */
@@ -370,7 +371,7 @@ y  = y * ( threehalfs - ( x2 * y * y ) );   <span class="c">// 1st iteration</sp
     [1,1,1,1,1,1,1,1,1,1,1,1]
   ];
   var MW = 12, MH = 12;
-  var pl = { x: 2.5, y: 2.5, a: 0.6 };
+  var pl = { x: 1.5, y: 2.5, a: 0.6 };
   var rayKeys = {}, showRays = true, texOn = true;
   var rcC = document.getElementById("cvRay"), rg = rcC.getContext("2d");
   var RW = rcC.width, RH = rcC.height, MAPW = 216, VIEWX = 236, VIEWW = RW - VIEWX;

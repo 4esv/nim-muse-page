@@ -1,0 +1,271 @@
+/* home.css: the home page. Three things: Nim holds up one long painting, every
+   essay title is one page of text, and the end tapers like the end of a book. */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- the opening: what this is, who Nim is, the newest essay, the painting ---------- */
+.home .brand-nim { display: none; }              /* the big one is right there */
+.open {
+  /* Nim's width, leaving room for the painting below and his caption beside; the fists grip at 93.5% of his height */
+  --nim: clamp(168px, min(100svh - 566px, 100vw - 150px), 220px);
+  --art: 1.5px;                                  /* CSS px to one art pixel */
+  --strip: 224px;                                /* how much of the painting shows; taller art is cropped */
+  --seam: 144px;                                 /* 24 blocks wide, four art pixels to a block */
+  --edge: var(--ink);
+  --nim-h: calc(var(--nim) * 640 / 568);
+}
+[data-theme="dark"] .open { --edge: var(--paper); }
+.open-top { padding-top: 16px; }
+.open h1 span { display: block; }
+.open h1 span + span { color: var(--rubric); }   /* one colour to a sentence, as scribes did */
+.open h1 br { display: none; }
+.open-lede { margin-top: 10px; font-size: 18px; line-height: 25px; text-wrap: pretty; }
+.open-new { display: block; margin: 8px 0; }
+.open-new a { padding: 10px 0; }                 /* a finger's height, without moving the lines */
+.open-fig { position: relative; z-index: 11; display: flex; align-items: center; gap: 14px; pointer-events: none; }   /* it lies over the menu */
+.open-nim { flex: none; width: var(--nim); height: var(--nim-h); max-width: none; margin-bottom: calc(var(--nim-h) * -.065); pointer-events: none; }
+.open-fig figcaption { font-size: 17px; line-height: 21px; }
+.open-fig figcaption a { pointer-events: auto; display: block; padding: 4px 0; font: 42px/36px var(--black); color: var(--title); text-decoration-thickness: 2px; }
+.open-fig figcaption a:hover { color: var(--rubric); }
+.open-fig figcaption span { display: block; text-wrap: balance; }
+.held { position: relative; container-type: inline-size; padding-top: 8px; }
+.held::before, .held::after {                    /* the gold bar it is held by, and its twin below */
+  content: ""; position: absolute; z-index: 2; top: 2px; left: 0; right: 0; height: 2px; pointer-events: none;
+  background: var(--leaf-hi); box-shadow: 0 -2px var(--edge), 0 2px var(--leaf), 0 4px var(--leaf-lo), 0 6px var(--edge);
+}
+.held::after { top: calc(8px + var(--strip) - 6px); }
+.strip { display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip:focus-visible { outline: none; }          /* the art would hide a ring, so both bars turn red */
+@media (forced-colors: active) { .held::before, .held::after { forced-color-adjust: none; } }
+.held:has(.strip:focus-visible) { --leaf-hi: var(--rubric); --leaf: var(--rubric); --leaf-lo: var(--rubric); }
+.plate { --side: max(var(--gutter), (100cqw - var(--maxw)) / 2); flex: none; width: calc(var(--w) * var(--art)); }
+.plate + .plate { margin-left: calc(-1 * var(--seam)); }
+.plate-art { position: relative; display: block; height: var(--strip); }
+.plate-art canvas { position: absolute; inset: 0; }        /* the lit copy alive.js lays on top must never push the page */
+.plate-art img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
+/* each landscape comes apart over the last one, in blocks */
+.plate + .plate .plate-art {
+  --blocks: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAGIAQMAAAAtbn3xAAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAATdJREFUeNrdmTsSw0AMQiHj+1+ZFNq/7T4vbuzxVoyEAK01njiS6yV99PL89EEiSZYURVwcBUZ2Q4PFYcVVFSPr4aUa9SNi41CKHiLz/I4OWI/cmgvdVxsMbl914XBNXxiOa6tEUZzJ8xx/Au8rc8freuD5YSQOrzDM5cdhS8j8GPYwaZ6XieNJDHF6/uRKHCjPs2k5119FcrzWhDmvBoTAdbD10yQLFEeUEWnBOHqmLSlB6/mcVUHzPLtdxPLjUHWsbzd67l66BXS2fpydhcQxtu2m+qtLe56l8sPa/Mgf7BNjPM+LHokXYNBcG5jcvR/EjnuaIudBRabnqJKNdSXH1cEWPoy+d260YOtHHGdTc/w95+AJVc/b9srYvegiIH+QP7K4Eua+JLOrXAEEfY9jRen7ah6OL+5PagZE0Ng2AAAAAElFTkSuQmCC);
+  -webkit-mask: var(--blocks) 0 var(--fall, 0) / var(--seam) calc(var(--seam) * 392 / 192) repeat-y, linear-gradient(#000, #000) var(--seam) 0 no-repeat;
+  mask: var(--blocks) 0 var(--fall, 0) / var(--seam) calc(var(--seam) * 392 / 192) repeat-y, linear-gradient(#000, #000) var(--seam) 0 no-repeat;
+}
+.plate:nth-child(3n) { --fall: -136px; }
+.plate:nth-child(3n+1) { --fall: -272px; }
+.plate-text { position: sticky; left: var(--side); width: max-content; max-width: min(100cqw - 2 * var(--gutter), var(--w) * var(--art) - var(--seam) - 40px); margin: 20px var(--seam) 0 var(--side); }
+.plate-week { color: var(--muted); font-size: 17px; line-height: 24px; }
+.plate h3 a, .run a, .made h3 a { text-decoration: none; }
+.plate h3 a { outline-offset: 0; }
+.plate h3 a:hover, .made h3 a:hover { color: var(--rubric); }
+.plate .haiku, .plate-desc { margin-top: 10px; font-size: 21px; line-height: 26px; font-style: italic; }
+.plate .haiku { flex: none; white-space: nowrap; }
+.plate-desc { max-width: 28em; }
+.haul { --side: max(var(--gutter), (100cqw - var(--maxw)) / 2); position: absolute; z-index: 3; right: var(--side); top: calc(8px + var(--strip) - 48px); display: flex; }
+.haul button { width: 48px; height: 50px; padding: 0; border: 0; display: grid; place-items: center; background: var(--paper); color: var(--ink); }
+.haul button:hover { background: var(--ink); color: var(--paper); }
+.haul button:focus-visible { outline-offset: -6px; }   /* on paper, not on the art */
+.haul button[aria-disabled="true"] { color: var(--line); background: var(--paper); cursor: default; }
+.haul svg { width: 24px; height: 24px; fill: currentColor; shape-rendering: crispEdges; }
+
+@media (max-width: 339px) { .open h1 { margin-right: -14px; } }   /* two lines, not four */
+
+/* a finger gets one resting place to a landscape */
+@media (pointer: coarse) {
+  .strip { scroll-snap-type: x mandatory; }     /* proximity lets a swipe die on a seam */
+  .plate { scroll-snap-align: start; }
+}
+/* upright phones: one week to a screen, its subject (--look) in the middle. The stop is a point 96px in, past
+   most of the falling blocks; a stop as wide as the plate would let a swipe rest anywhere inside it */
+@media (max-width: 699px) {
+  .plate { position: relative; width: calc(100cqw + var(--seam)); scroll-snap-align: none; }
+  .plate:last-child { width: calc(100cqw + 96px); }     /* its stop is the end of the strip, so the arrow knows it */
+  .plate::before { content: ""; position: absolute; left: 96px; top: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .plate-art { overflow: hidden; }
+  .plate-art img { position: relative; top: calc((var(--strip) - var(--h) * var(--art)) * .6); height: calc(var(--h) * var(--art));
+    object-position: min(0px, max(100cqw + var(--seam) - var(--w) * var(--art), 96px + 50cqw - var(--look) * var(--w) * var(--art))) 0; }
+  .plate-text { max-width: calc(100cqw - 2 * var(--gutter)); margin: 20px calc(var(--seam) - 96px) 0 calc(var(--side) + 96px); }
+}
+
+@media (min-width: 700px) {
+  .open { --art: 2px; --strip: 336px; --seam: 192px; }
+  .open-top { padding-top: 28px; }
+  .open-lede { margin-top: 16px; font-size: 21px; line-height: 28px; }
+  .plate-text { display: flex; gap: 8px 56px; align-items: flex-start; }
+  .plate .haiku, .plate-desc { margin-top: 0; }
+}
+/* big enough to hold his own caption between his arms */
+@media (min-width: 1160px), (min-width: 700px) and (min-height: 900px) {
+  .open { --nim: 400px; }
+  .open-fig { display: flow-root; width: var(--nim); margin: 8px auto 0; }
+  .open-fig figcaption { position: absolute; inset: auto 0 8px 7%; text-align: center; }   /* his right arm hangs further out */
+  .open-fig figcaption span { width: 7em; margin-inline: auto; }
+}
+/* wide but not tall: the words stand beside him, where both fit */
+@media (min-width: 560px) and (max-width: 1159px) and (max-height: 500px), (min-width: 700px) and (max-width: 1159px) and (max-height: 899px) {
+  .open { --nim: 220px; }
+  .open-top { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: 28px; }
+  .open h1 { font-size: 42px; line-height: 42px; }
+  .open-fig { grid-area: 1 / 2 / 3; align-self: end; }
+  .open-fig figcaption { width: 96px; }
+}
+@media (min-width: 900px) and (max-width: 1159px) and (min-height: 600px) and (max-height: 899px) {
+  .open { --nim: 290px; }
+  .open h1 { font-size: 63px; line-height: 60px; }
+}
+@media (min-width: 560px) and (max-width: 1159px) and (max-height: 500px) {
+  .open { --nim: 180px; --art: 1.5px; --strip: 176px; --seam: 144px; }
+  .open-fig { flex-wrap: wrap; }
+  .open-top { padding-top: 10px; }
+  .open-lede { margin-top: 6px; font-size: 17px; line-height: 23px; }
+}
+@media (min-width: 1160px) {
+  /* an open book: a sentence on each page and Nim in the gutter, breaking the header's rule */
+  .open { --rise: 8px; --page: 288px; --nim: clamp(380px, 46svh, 516px); --strip: clamp(272px, 100svh - 84px - var(--nim-h) * .935 + var(--rise) - 120px, 392px); }
+  .open-top { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--nim-h) * .935 - var(--rise)); padding: 0 0 16px; }
+  .open h1, .open-lede { display: flex; justify-content: space-between; }
+  .open h1 span, .open-lede > span { width: var(--page); text-wrap: balance; }
+  .open-lede > span:first-child { min-width: 340px; }
+  .open h1 { font-size: 84px; line-height: 84px; }
+  .open h1 br { display: inline; }
+  .open h1 span { white-space: nowrap; }         /* two lines, also while a stand-in font is a hair wider */
+  .open-lede { margin-top: 28px; }
+  .open-new { margin-bottom: 0; }
+  .open-fig { position: absolute; bottom: 0; left: calc(50% - var(--nim) / 2); margin: 0; }
+}
+
+/* ---------- the page: every title, one running text ---------- */
+.page { --foot: 104px; position: relative; margin-top: 88px; padding-bottom: calc(var(--foot) + 24px); }   /* home.js sets --foot from the count */
+.page-border { position: absolute; inset: auto 0 0; width: 100%; height: var(--foot); pointer-events: none; }
+.page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.page-head h2, .made-head h2 { width: 100%; }
+.page-head p { color: var(--muted); }
+.page-head a, .made-head a, .end-about a { display: inline-block; padding: 7px 0; }
+.gloss { margin: 32px 0 64px; }
+.gloss-nim { --w: 208px; position: relative; z-index: 1; width: var(--w); margin: 0 auto calc(var(--w) * -.0732); }
+.gloss-card { position: relative; display: block; padding: 28px 18px 16px; background: var(--field); border: 2px solid var(--stem); border-top: 0; text-decoration: none; }
+.gloss-card::before { content: ""; position: absolute; top: 2px; left: -2px; right: -2px; height: 2px; background: var(--leaf-hi); box-shadow: 0 -2px var(--stem), 0 2px var(--leaf), 0 4px var(--leaf-lo), 0 6px var(--stem); }
+.gloss-card span { display: block; }
+.gloss-when, .gloss-min { color: var(--muted); font-size: 17px; }
+.gloss-title { margin: 4px 0 10px; font: 42px/40px var(--black); color: var(--title); }
+.gloss-deck { font-size: 18px; line-height: 25px; }
+.gloss-min { margin-top: 10px; }
+.gloss-card:hover .gloss-title { color: var(--rubric); }
+
+.run { --line-h: 50px; position: relative; font: 42px/var(--line-h) var(--black); list-style: none; overflow-wrap: normal;
+  background: repeating-linear-gradient(transparent 0 calc(var(--line-h) - 2px), var(--rule) 0 var(--line-h)) 0 -8px; }
+/* the scribe's bounding lines run past the text, top and bottom */
+.run::before { content: ""; position: absolute; inset: -40px -14px; border: solid var(--rule); border-width: 0 2px; pointer-events: none; }
+.run li { display: inline; }
+.run-month { color: var(--rubric); }
+.run-month:first-child { display: block; }
+.writing-row + .writing-row::before { content: "\B6\A0"; content: "\B6\A0" / ""; color: var(--rubric); }
+.writing-row + .writing-row:nth-child(even)::before { color: var(--lapis); }
+.run a { position: relative; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.run a:visited { color: var(--muted); }
+/* the title on the card: its ruling is gilded */
+.run a.on { text-decoration: underline 2px var(--leaf); text-underline-offset: 4px; text-decoration-skip-ink: none; }
+.run a:hover, .run a:focus-visible { background: var(--leaf); color: #16130c; text-decoration: none; }
+.run-initial { float: left; width: 220px; height: 200px; margin: 0 16px 0 -40px; }
+.run-cap { font-size: 0; line-height: 0; }
+.run-all { display: none; }
+@media (min-width: 700px) { .run wbr { display: none; } }
+@media (max-width: 699px) {
+  .gloss-nim { display: none; }
+  .run-initial { width: 112px; height: 100px; margin: 0 12px 0 0; }
+}
+@media (max-width: 699px), (max-width: 1159px) and (max-height: 500px) {   /* a phone, either way up, gets the newest month or so, then the way to the rest */
+  .run li:nth-child(n+33), .run-month:nth-child(32) { display: none; }
+  .run-all { display: block; margin-top: 52px; font: 42px/48px var(--black); }
+  .run-all a { color: var(--rubric); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+}
+/* ---------- things made, and the end ---------- */
+.made { margin-top: 120px; }
+.made-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.made-grid { display: grid; gap: 56px; margin-top: 40px; }
+.made .project-cover { display: block; border: 2px solid var(--stem); }
+.made .project-cover:empty { display: none; }
+.made .project-cover img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.made h3 { margin-top: 16px; }
+.made .project-card p { max-width: 32em; margin-top: 4px; color: var(--muted); }
+
+/* the last lines shorten to a point, as a scribe ends a book: two floats make the funnel */
+.end { --from: 144px; --funnel: 336px; --side: 0px; display: flow-root; margin-top: 160px; text-align: center; }
+.end::before, .end h2::before { content: ""; float: left; width: var(--side); height: var(--funnel); shape-outside: polygon(0 var(--from), 100% 100%, 0 100%); }
+.end h2::before { float: right; shape-outside: polygon(100% var(--from), 100% 100%, 0 100%); }
+.end h2, .end-words { text-wrap: wrap; }
+.end h2 br { display: none; }
+.end-words { font: 42px/44px var(--black); }
+.end-about { clear: both; padding-top: 16px; }
+.end-mark { display: block; width: 264px; height: 72px; margin: 40px auto; }
+.end-feed { max-width: 22em; margin: 12px auto 0; text-wrap: balance; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 40px; margin-top: 20px; font: 42px/48px var(--black); }
+.end-links a { color: var(--rubric); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.end-links a + a { color: var(--lapis); }
+.end-links a:hover { background: var(--leaf); color: #16130c; }
+.home .foot-line { display: none; }             /* the funnel above ends on the same line */
+
+@media (min-width: 700px) {
+  .page-head h2, .made-head h2 { width: auto; font-size: 84px; line-height: 80px; }
+  .page-head a, .made-head a { margin-left: auto; }
+  .gloss { width: 340px; margin-inline: auto; }
+  .made-grid { grid-template-columns: 1fr 1fr; gap: 64px 40px; }
+  .made .project-card:nth-child(4n+1), .made .project-card:nth-child(4n) { grid-column: 1 / -1; }
+  .made .project-card:nth-child(4n+3) { margin-top: 72px; }
+  .end { --from: 0px; --side: 37%; --funnel: 320px; }
+}
+@media (min-width: 1160px) {
+  .page { margin-top: 152px; padding-bottom: 232px; display: grid; grid-template-columns: 132px minmax(0, 1fr) 296px; column-gap: 56px; }
+  .page-border { inset: 0 -40px; width: calc(100% + 80px); height: 100%; }
+  .page-head { grid-column: 2 / 4; margin-bottom: 72px; }
+  .run { grid-area: 2 / 2; }
+  .gloss { grid-area: 2 / 3; align-self: start; position: sticky; top: 16px; width: auto; margin: 0; }
+  .gloss-nim { --w: 232px; }
+  .made { margin-top: 96px; }
+  .made-grid { grid-template-columns: repeat(12, 1fr); gap: 72px 32px; margin-top: 64px; }
+  .made .project-card:nth-child(4n+1) { grid-column: 1 / span 7; }
+  .made .project-card:nth-child(4n+2) { grid-column: 9 / span 4; margin-top: 200px; }
+  .made .project-card:nth-child(4n+3) { grid-column: 2 / span 4; margin-top: 0; }
+  .made .project-card:nth-child(4n) { grid-column: 7 / span 6; margin-top: 64px; }
+  .made .project-card:nth-child(4n+1) h3, .made .project-card:nth-child(4n) h3 { font-size: 63px; line-height: 63px; }
+  .end { --from: 0px; --funnel: 392px; --side: 41%; margin-top: 200px; }
+  .end h2 { font-size: 84px; line-height: 84px; }
+  .end-words { margin-top: 8px; font: 42px/48px var(--black); }
+}
+
+@media (min-width: 1280px) {
+  .open { --rise: 40px; }                        /* room beside the menu for the crown to break the rule */
+  .page-head h2, .made-head h2 { font-size: 105px; line-height: 90px; }
+  .run-initial { margin-left: -44px; }
+}
+@media (min-width: 1280px) and (min-height: 780px) {
+  .open { --page: 360px; }
+  .open h1 { font-size: 105px; line-height: 100px; }
+}
+@media (min-width: 2200px) and (min-height: 1200px) {
+  .open { --art: 3px; --seam: 288px; --strip: clamp(392px, 100svh - 84px - var(--nim-h) * .935 + var(--rise) - 120px, 588px); }
+}
+
+/* a phone's screen is dense enough for sizes in between: a font pixel is still
+   a whole number of device pixels, three at 2x and four at 3x */
+@media (max-width: 699px) and (min-resolution: 2dppx) {
+  .run { --line-h: 40px; font-size: 31.5px; }
+  .run-initial { height: 120px; }
+  .end { --side: 26%; }
+  .end-words { font: 31.5px/36px var(--black); }
+}
+@media (max-width: 699px) and (min-resolution: 2.9dppx), (max-width: 1159px) and (max-height: 500px) and (min-resolution: 2.9dppx) {
+  .open { --art: calc(4px / 3); --seam: 128px; }
+}
+@media (max-width: 699px) and (min-resolution: 2.9dppx) {
+  .run { --line-h: 36px; font-size: 28px; background-position-y: -6px; }
+  .run-initial { height: 108px; }
+  .end-words { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .open-fig, .held { animation: lift .32s steps(4, end) backwards; }
+  .open-nim.pull { transform: translate(-4px, 4px); }
+  .gloss.swap { animation: dip .24s steps(1, end); }
+}
+@keyframes dip { 0% { transform: translateY(8px); } 34% { transform: translateY(12px); } 67% { transform: translateY(4px); } 100% { transform: none; } }
+@keyframes lift { from { transform: translateY(16px); } }

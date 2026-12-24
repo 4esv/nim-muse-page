@@ -1,0 +1,127 @@
+/* leaf.css: one leaf of the codex, over each essay's inline CSS, with or without leaf.js. */
+.page{
+--lh:29px;--base:21px;--l:0px;--pad:var(--gutter);--measure:100%;--nn:280px;
+position:relative;isolation:isolate;width:min(var(--maxw),100% - 2*var(--gutter));max-width:none;margin:0 auto;padding:0;}
+.page>.site-header{width:100%}
+.page>p,.top,article{margin-left:var(--l);max-width:var(--measure)}
+.page *{letter-spacing:0 !important}
+/* the first words wait for nothing: what stands far below them is laid out once leaf.js runs, or as you come to it.
+   The end of the leaf, with its portrait, always waits until you come */
+@media screen{.page:not(.laid) article>:nth-child(n+9),article~*{content-visibility:auto;contain-intrinsic-size:auto 150px}}
+/* Nim's fists close over the edge he holds, 93.5% down the portrait */
+.back-link{display:none;margin-top:12px;padding:10px 0;font:17px/24px var(--text);text-transform:none;color:var(--muted)}
+.top{display:flex;flex-direction:column;margin-bottom:28px}
+.top h1{margin:20px 0 0;font:42px/42px var(--black);color:var(--title)}
+.dateline{order:1;margin:12px 0 0;font:19px/28px var(--text);color:var(--rubric);text-transform:lowercase}
+.dateline::first-letter{text-transform:uppercase}
+.deck{order:2;position:relative;max-width:none;margin:10px 0 0;color:var(--muted);font:18px/25px var(--text)}
+.deck::before,.essay-nav a:last-child::before{position:absolute;right:24px;bottom:100%;transform:translateY(6.5%);width:var(--nw);aspect-ratio:71/80;background:url(art/nim-cut.webp) 0 0/100% 100%}
+/* ruled lines, and the letters */
+article p{margin:0;font:19px/var(--lh) var(--text);color:var(--ink)}
+article>p{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);background:linear-gradient(color-mix(in srgb,var(--rule) 55%,transparent) 1px,transparent 1px) 0 var(--base)/100% var(--lh)}
+article>p + p::before{content:"";display:inline-block;width:18px;height:22px;margin-right:9px;vertical-align:-4px;background:var(--lapis-fill);clip-path:path("M4 0h14v2H4zM2 2h6v12H2zM0 4h2v8H0zM10 2h2v20h-2zM14 2h2v20h-2zM4 14h6v2H4zM8 20h2v2H8z")}
+article>p + p:nth-of-type(odd)::before{background:var(--rubric-fill)}
+/* a section's letter drops into two lines without a float, which would cut it from its word: it is lowered in its own line,
+   and a clear space the width of a capital keeps the second line off it */
+article>h2 + p:not(:first-of-type,.plain)::before{content:"";float:left;width:62px;height:calc(2*var(--lh))}
+article>h2 + p:not(:first-of-type,.plain)::first-letter{float:none;margin:0 6px 0 -62px;padding:0;font:84px/0 var(--black);vertical-align:calc(2px - var(--lh));color:var(--lapis)}
+article>p:first-of-type{position:relative}
+article>p:first-of-type::first-line{color:var(--lapis)}
+/* the initial. Its box stands from the start, and the plain letter lies over it taking no room, so painting moves nothing.
+   Once painted, the letter stays in its line at no size: the first word is whole to copy, find and hear */
+article>p:first-of-type::before{content:"";float:left;width:104px;height:104px;margin:0 14px 12px 0;background:var(--lapis-fill);border:2px solid var(--leaf)}
+article>p:first-of-type::first-letter{float:left;margin:0 -400px 0 -112px;padding:0;font:126px/110px var(--black);letter-spacing:-.19em;text-transform:uppercase;color:var(--leaf-hi)}
+article>p:is(.painted,.plain):first-of-type::first-letter{float:none;margin:0;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+article>p.painted:first-of-type::first-letter{font-size:0;line-height:0}
+article>p.painted:first-of-type::before{background:none;border-color:transparent}
+article>p.plain:first-of-type::before{content:none}
+.versal{position:absolute;left:calc(var(--pad) - 22px);top:-12px;width:128px;height:128px;pointer-events:none}
+article h2.sec,article h2.k{clear:both;margin:58px 0 10px;font:42px/42px var(--black);text-transform:none;text-align:left;color:var(--rubric)}
+article h2.sec .n{margin-right:14px;font:inherit;color:var(--lapis)}
+.sec-break{clear:both;margin:32px 0 -30px;font:84px/42px var(--black);word-spacing:-8px;text-indent:0;text-align:left;color:var(--gold)}
+.fin,article>p:last-of-type>span[style*=gold]{color:var(--gold);font:42px/0 var(--black)}
+/* only in older essays */
+.aside,.pred,pre.code{clear:both;margin:28px 0;padding:16px 20px 18px;background:var(--surface);border:solid var(--ink);border-width:2px 0 0}
+.aside p,.pred p{margin:0;font-size:19px;line-height:28px}
+.pred .when{margin:0;font:italic 17px/26px var(--text);text-transform:lowercase;color:var(--rubric)}
+article>p.cap,figure.meme figcaption{margin:8px 0;padding:0;background:none;font:16px/24px var(--text);color:var(--muted)}
+article>p.cap{margin-top:28px}
+article>p.cap::before{content:none}
+pre.code{margin-top:0;overflow-x:auto;color:var(--ink);font:15px/24px Menlo,Consolas,monospace}
+pre.code .c{color:var(--muted)}
+article span[style*=mono]{font:.86em Menlo,Consolas,monospace !important}
+.meme img{aspect-ratio:auto 4/5}
+/* the glosses */
+a.fn[href^="#fn"]{position:relative;color:var(--rubric);text-decoration:none}
+a.fn sup{padding:0 2px;font:600 15px/0 var(--text);font-variant-numeric:lining-nums}
+a.fn[href^="#fn"]::after{content:"";position:absolute;inset:-14px -16px}
+.fn,.footnotes p{scroll-margin-block:40vh}
+.footnotes{clear:both;margin:72px 0 0;padding:24px 0 0;border-top:2px solid var(--line)}
+.footnotes p,.note{font:17px/25px var(--text);color:var(--muted);overflow-wrap:anywhere}
+.footnotes p{margin:0 0 16px}
+.footnotes a,.note a,.aside a{color:inherit;text-decoration:underline}
+.footnotes .fn,.note .fn{margin-right:6px;color:var(--rubric)}
+.note{float:left;clear:both;width:calc(100% + 2*var(--pad));margin:10px calc(-1*var(--pad)) 14px;padding:14px var(--pad) 16px;background:var(--surface);border-top:2px solid var(--rubric)}
+a.fn[aria-expanded=true] sup,a.lit sup{background:var(--rubric);color:var(--paper)}
+.footnotes p.lit{color:var(--ink)}
+/* end matter, and the next leaf */
+.subscribe{margin:72px 0 0;padding:0;border:0}
+.subscribe h2,.essay-nav .dir{margin:0;font:italic 19px/28px var(--text);color:var(--ink)}
+.subscribe p{margin:0;font:17px/26px var(--text);color:var(--muted)}
+.essay-nav{--nw:var(--nn);display:block;margin:64px calc(-1*var(--gutter)) 0;padding:0;border:0}
+.essay-nav .en-prev,.essay-nav .en-next{display:block;max-width:none;margin:0;padding:0 var(--gutter) 0 calc(var(--gutter) + var(--l));text-align:left;font:21px/28px var(--text);color:var(--muted)}
+.essay-nav .dir{text-transform:none;color:var(--rubric)}
+.essay-nav a:last-child{position:relative;z-index:1;margin-top:calc(var(--nw)*1.054 + 24px);padding-block:36px 48px;background:var(--surface);border-top:2px solid var(--ink);font:42px/42px var(--black);text-wrap:balance;color:var(--title);transition:transform .16s steps(2,end)}
+.essay-nav a:last-child:hover{transform:translateY(-8px)}
+.essay-nav a:last-child .dir{margin-bottom:8px}
+.essay-nav a:last-child::before{content:"";right:auto;left:calc(50% - var(--nw)*.56)}
+.essay-nav + .essay-foot{max-width:none;margin:-8px calc(-1*var(--gutter)) 0;padding:8px var(--gutter) 48px calc(var(--gutter) + var(--l));background:var(--surface);font:16px/28px var(--text);color:var(--muted)}
+/* reading grows the ivy, or 48 stitches on a phone */
+.ivy{position:absolute;left:0;width:96px;pointer-events:none}
+#progress{height:4px;background:linear-gradient(90deg,var(--rubric-fill) 4px,transparent 4px) 2px 0/calc(100%/48) 4px;clip-path:inset(0 calc(100% - 100%*var(--read,0)) 0 0);transform:none !important}
+.ivied #progress{display:none}
+@media (min-width:700px){
+.page{--lh:32px;--base:24px;--l:132px;--pad:16px;--measure:min(608px,100% - var(--l) - var(--pad));--nw:144px;--nn:360px}
+.page::before{content:"";position:absolute;z-index:-1;inset:84px auto 0 calc(var(--l) - var(--pad));width:calc(var(--measure) + 2*var(--pad));border:solid var(--rule);border-width:0 1px}
+article p{font-size:21px}
+article>p:first-of-type::before{width:144px;height:144px;margin:0 16px 16px 0}
+article>p:first-of-type::first-letter{margin-left:-150px;font-size:168px;line-height:152px}
+.versal{left:-30px;top:-16px;width:192px;height:176px}
+.essay-nav a:last-child::before{left:auto;right:var(--gutter)}}
+/* the large opening needs a tall screen: a phone, even sideways, starts the essay on its first */
+@media (min-width:700px) and (min-height:501px){
+.back-link{display:inline-block}
+.top{margin-bottom:48px}
+.top h1,.essay-nav a:last-child{font-size:84px;line-height:80px}
+.top h1{margin-top:8px}
+.deck{--top:396px;margin-top:calc(var(--nw)*.75);padding:22px 24px 26px;background:var(--surface);border:2px solid var(--ink);color:var(--ink);font:italic 20px/28px var(--text)}
+.deck::before{content:""}}
+/* the outer margin opens for the deck and the notes */
+@media (min-width:1080px){
+.page{--measure:580px;--m:760px;--mw:min(320px,100% - var(--m));--nw:208px;--nn:min(400px,100% - var(--m) + 24px);--tw:26px}
+.deck{position:absolute;left:var(--m);top:var(--top,104px);width:var(--mw);margin:0}
+.glossed .footnotes{margin:0;padding:0;border:0}
+.glossed .footnotes p{position:absolute;left:var(--m);width:var(--mw);font-size:16px;line-height:23px}
+.glossed .footnotes p::before{content:"";position:absolute;right:calc(100% + 6px);top:calc(15px - var(--tie));width:var(--tw);height:calc(var(--tie) + 1px);border:solid var(--rule);border-width:1px 1px 0 0}
+.glossed .footnotes p.lit::before{border-color:var(--rubric)}
+.setting .footnotes{visibility:hidden}
+.essay-nav{margin:-228px 0 0;padding-top:calc(var(--nw)*1.054 + 8px);pointer-events:none}   /* 8px for the hover: he may not leave this box */
+.essay-nav a{pointer-events:auto}
+.essay-nav .en-prev:not(:last-child){width:calc(var(--l) + 460px);margin-top:-96px;padding:0 0 40px var(--l);font:42px/42px var(--black)}
+.essay-nav a:last-child{margin:0;padding:48px 40px 56px calc(var(--l) - 2px);border:2px solid var(--ink);border-bottom:0}
+.essay-nav a:last-child::before{right:0}
+.essay-nav + .essay-foot{margin:-8px 0 0;padding:8px 40px 48px calc(var(--l) - 2px);border:solid var(--ink);border-width:0 2px}}
+@media (min-width:1240px){
+.page{--l:216px;--measure:592px;--m:864px;--tw:34px}
+.ivy{width:168px}}
+@media (min-width:1340px){
+.page{--l:232px;--measure:608px;--m:904px;--nw:256px;--tw:42px}}
+@media print{
+:root:root{--paper:#fff;--surface:#fff;--ink:#000;--title:#000;--muted:#333;--rubric:#a8321f;--lapis:#2e4a8c}
+.page{--l:0px;--pad:0px;--measure:100%;width:auto}
+.skip,.site-header,.page>p,.page::before,.deck::before,#progress,.ivy,.subscribe,.essay-nav,.glossed .footnotes p::before{display:none}
+.deck,.glossed .footnotes p{position:static;width:auto;margin:8pt 0;padding:0;border:0}
+article>p{background:none;font-size:11.5pt;line-height:16pt}
+article h2{break-after:avoid}
+article>p.painted{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article>p.painted:first-of-type::first-letter{margin-left:-.6em;font:inherit;color:#fff}}

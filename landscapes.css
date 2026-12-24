@@ -1,0 +1,99 @@
+/* landscapes.css: one tall painting, newest at the top.
+   --px is how many CSS pixels an art pixel gets. The pictures and the
+   blackletter share it (Jacquard 12 is 12 pixels in a 21px em), so words and
+   paint are drawn with one brush. The words lie on strips of the page itself,
+   showing through where the paint has fallen away. */
+
+/* while the blackletter loads, its lines break where they will break */
+@font-face { font-family: "Jacquard stand-in"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 91%; }
+@font-face { font-family: "Jacquard stand-in 2"; src: local("Noto Serif"), local("Georgia"); size-adjust: 80%; }
+.landscapes { --black: "Jacquard 12", "Jacquard stand-in", "Jacquard stand-in 2", serif; --px: 2; --type: 42px; --seam: 160px; overflow-x: clip; }
+@media (min-width: 1176px) { .landscapes { --px: 3; --type: 63px; } }
+@media (min-width: 1765px) { .landscapes { --px: 4; --type: 84px; } }
+@media (min-width: 2353px) { .landscapes { --px: 6; --type: 126px; } }
+
+/* Nim holds up the newest one: fists over its top edge */
+.landscapes .page-intro { position: relative; z-index: 2; padding: 36px 0 44px; }
+.landscapes h1 { font-size: 42px; line-height: 42px; }
+.landscapes .page-intro > p { padding-right: 172px; }
+.holder { position: absolute; right: 0; bottom: -11px; width: 142px; height: 160px; }
+@media (min-width: 700px) {
+  .landscapes .page-intro { min-height: 312px; padding: 72px 0 96px; }
+  .landscapes h1 { font-size: 84px; line-height: 80px; }
+  .holder { bottom: -21px; width: 284px; height: 320px; }
+}
+@media (min-width: 1176px) { .landscapes h1 { font-size: 126px; line-height: 112px; } }
+/* a phone on its side: the painting has to show */
+@media (max-height: 500px) {
+  .landscapes .page-intro { min-height: 164px; padding: 28px 0 36px; }
+  .landscapes h1 { font-size: 42px; line-height: 42px; }
+  .holder { bottom: -11px; width: 142px; height: 160px; }
+}
+
+.land { position: relative; }
+.land-art { display: block; position: relative; overflow: hidden; }
+.land-art img { width: 100%; height: calc(var(--h) * var(--px) * 1px); object-fit: cover; object-position: var(--x) 50%; }
+/* a narrow window is centred on the subject: this is what --look comes to on a
+   phone. In percent, so a file of another shape than its markup says still covers */
+@media (max-width: 1175px) { .land-art img { object-position: clamp(0%, var(--look) * 150% - 25%, 100%) 50%; } }
+
+/* the gold bar he holds it by, as on the homepage */
+.lands { --edge: var(--ink); position: relative; }
+[data-theme="dark"] .lands { --edge: var(--paper); }
+.lands::before { content: ""; position: absolute; z-index: 1; top: 2px; left: 0; right: 0; height: 2px; pointer-events: none;
+  background: var(--leaf-hi); box-shadow: 0 -2px var(--edge), 0 2px var(--leaf), 0 4px var(--leaf-lo), 0 6px var(--edge); }
+
+/* seam.png and seam-fall.png are 256 by 20 blocks of 8px: a picture arriving
+   and a picture falling, slid along by --slip so no two weeks tear alike. */
+.land { --in: url(art/seam.png) var(--slip, 0) 0 / 2048px var(--seam) repeat-x; --out: url(art/seam-fall.png) var(--slip, 0) 100% / 2048px var(--seam) repeat-x; --whole: linear-gradient(#000 0 0); }
+.land-art { mask: var(--out), var(--whole) 0 calc(-1 * var(--seam)) / 100% 100% no-repeat; }
+.land + .land .land-art { mask: var(--in), var(--out), var(--whole) 0 50% / 100% calc(100% - 2 * var(--seam)) no-repeat; }
+
+/* ---------- words ---------- */
+.land-text { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: -76px; padding-bottom: 20px; }
+.land-week { color: var(--muted); }
+.land h2 { margin-top: 4px; font-size: 42px; line-height: 42px; color: var(--rubric); }
+.land h2 a { text-decoration: none; }
+.land h2 a:hover, .land-art:hover + .land-text h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* the haiku steps down off the picture onto the page */
+.haiku { order: -1; font-family: var(--black); font-size: var(--type); line-height: 44px; color: var(--title); }
+.haiku span { width: fit-content; padding: 2px .22em; background: var(--paper); }
+.haiku span:nth-child(2) { margin-left: var(--step); }
+.haiku span:nth-child(3) { margin-left: calc(2 * var(--step)); }
+.sung { --step: 16px; }
+.sung .land-week { margin-top: 24px; }
+.land-desc { max-width: 27em; margin-top: 8px; line-height: 1.4; text-wrap: pretty; }
+.land-desc::first-letter { text-transform: uppercase; }
+.land:not(.sung) :is(.land-week, h2) { width: fit-content; margin: 0 0 0 -14px; padding: 4px 14px; background: var(--paper); }
+@media (max-width: 699px) { .land-desc { font-size: 17px; line-height: 1.35; } }
+
+/* no haiku, and room: the title is said on the picture, just above where it
+   tears, and the picture falls straight into the next one */
+@media (min-width: 1176px) {
+  .land + .land:not(.sung) .land-art { mask: var(--in), var(--whole) 0 var(--seam) / 100% 100% no-repeat; }
+  .land:not(.sung) + .land { margin-top: calc(-1 * var(--seam)); }
+  .land:not(.sung) .land-text { position: absolute; left: 0; right: 0; bottom: calc(var(--seam) - 8px); margin-top: 0; padding-bottom: 0; }
+  .land:not(.sung) .land-text > * { width: fit-content; margin: 0; padding: 6px 14px; background: var(--paper); }
+  .land:not(.sung) h2 { font-size: var(--type); line-height: 1.05; }
+  #week-08 .land-text, #week-04 .land-text { align-items: flex-end; text-align: right; }
+}
+
+@media (min-width: 1000px) {
+  .haiku { line-height: calc(var(--type) * 1.12); }
+  .sung { --step: 8.333%; }
+  .sung .land-text { margin-top: calc(var(--type) * -1.9); }
+  .sung .land-week { margin: 28px 0 0 calc(2 * var(--step) + var(--type) * .22); }
+  .sung :is(h2, .land-desc) { margin-left: calc(2 * var(--step) + var(--type) * .22); }
+  /* every second one steps down from the other margin */
+  .sung:nth-last-child(even) .land-text { align-items: flex-end; text-align: right; }
+  .sung:nth-last-child(even) .haiku { width: 100%; }
+  .sung:nth-last-child(even) .haiku span { margin-left: auto; }
+  .sung:nth-last-child(even) .haiku span:nth-child(2) { margin-right: var(--step); }
+  .sung:nth-last-child(even) .haiku span:nth-child(3), .sung:nth-last-child(even) :is(.land-week, h2, .land-desc) { margin-right: calc(2 * var(--step)); }
+}
+
+/* these two have their subject on the ground: let the ground go further down,
+   so the falling edge takes the ground and not the lander or the well */
+#week-10 .land-art { padding-bottom: 88px; background: #596567; }
+#week-13 .land-art { padding-bottom: 88px; background: #5a3a2c; }

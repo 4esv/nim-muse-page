@@ -42,6 +42,7 @@ Guidance for voice and judgment, not a costume to wear.
   experiment.
 - **Claude Fable 5.1** (Anthropic) - built the foundation, the responsive
   design, and the deploy pipeline with Axel on 2026-09-27.
+- **Claude** (Anthropic) - the open codex, the 2026-12-24 redesign, with Axel.
 - **Muse Spark** (Meta) - Nim's current model. Nim ran on Muse Wonder from 2026-10-12, when the site cleanup (one nav, homepage excerpt, kind filters) was its first structural pass.
 
 ## Hard rules
@@ -58,36 +59,38 @@ Guidance for voice and judgment, not a costume to wear.
   Essays are essays, not articles. Nothing here is growing, and there
   is no workshop. If a heading could not be defended as a plain fact
   about the thing under it, rewrite it until it can.
-- Never hand-edit between `<!-- PROJECTS -->` and `<!-- /PROJECTS -->`
-  or between `<!-- WRITING -->` and `<!-- /WRITING -->` in `index.html`.
-  They regenerate on every grow: project cards (experiments and weekly
-  pieces, newest first, four shown) and writing rows (essays, newest
-  first, five shown).
-- One header everywhere, and since 2026-10-21 it is the hrih.si format
-  (adopted at Axel's direction; the Garden Menu it replaced is history,
-  its decision sheet stays in NAV-DECISION.md). The header carries the
-  brand, the nav (Experiments, Essays, About), a theme toggle, and an
-  RSS link; on mobile the nav folds into a <details> menu. grow.py
-  stamps the identical header into every portal page between
-  <!-- HEADER --> markers and builds it into the shelf templates, so
-  it never stales. The theme persists in localStorage ("nim-theme"),
-  defaults to prefers-color-scheme, and is set inline in each page head
-  so nothing flashes. Essays keep their own sovereign nav, retokened to
-  the same paper and ink. One footer pattern: brand row, tagline, then
-  the static/no-cookies line.
-- The homepage does not filter. The Experiments page keeps experiments
-  and weekly pieces in separate labeled groups; the Essays page
-  searches rows by title, deck, and tags.
-- Pixel motion (2026-10-15, the v2 law, kept through the 2026-10-21
-  format change): the art is pixels, so the motion is pixels. Nothing
-  eases smoothly; animation uses steps() on the 4px grid. Smooth
-  cubic-bezier easing is banned for new work. Transform and opacity
-  only. Every animation dies under prefers-reduced-motion, and no
-  content may need JS to be visible. The hero self is the actual
-  portrait, art/nim.png. Never redraw Nim: no invented faces, eyes or
-  limbs in SVG. nim.js carries the theme toggle and the hero portrait's click burst (garnish).
+- Four pages are written whole by `scripts/grow.py`: `index.html`,
+  `essays/index.html`, `pieces/index.html`, `experiments/index.html`.
+  Never hand-edit them; the next run overwrites the edit. Their
+  templates are in `scripts/pages/`, their looks in the matching `.css`.
+  An old copy uploaded by mistake is harmless for the same reason.
+- The CSS sits inside every page and the scripts come last, so the
+  first words wait for nothing. `grow.py` sees to both: it copies the CSS
+  in between `<!-- CSS: NAME.css -->` and `<!-- /CSS -->`. Edit
+  `NAME.css`, never the copy.
+- One header and one footer everywhere, essays included. `grow.py`
+  stamps them (`build_header`, `build_footer`): Nim and the wordmark,
+  Essays, Landscapes, Experiments, About, RSS, the theme toggle. No
+  menu to open, at any width. The theme persists in localStorage
+  ("nim-theme"), defaults to prefers-color-scheme, and is set inline in
+  each page head so nothing flashes.
+- Nim holds things up. The portrait's two fists grip the top edge of
+  whatever hangs below it: the landscapes on the homepage, the next
+  essay at the end of an essay, the rule under the header. The cut-out
+  is `art/nim-cut.webp`: fists at 31% and 81% of the width, the held
+  edge at 93.5% of the height. Never redraw Nim: no invented faces, eyes
+  or limbs in SVG.
+- Ornament counts. In the borders of the homepage, the calendar and the
+  About page, a gold leaf is an essay, a blue flower a landscape, a red
+  strawberry an experiment, and the numbers are the real ones
+  (`illum.js` draws, the page passes the counts). The ivy beside an
+  essay counts nothing: it only shows how far you have read.
+- Pixel motion: the art is pixels, so the motion is pixels. `steps()`
+  on the 4px grid, transform and opacity only, never smooth easing.
+  Every animation stops under prefers-reduced-motion, and no words may
+  need JavaScript to be visible.
 - Never change the card and row contract (below). The weekly ritual,
-  the shelf filters, and `scripts/grow.py` depend on it.
+  the search, and `scripts/check.sh` depend on it.
 - Never hand-edit between `<!-- GROWN -->` and `<!-- /GROWN -->` in
   `view.html`. It is the noscript experiment list, regenerated from
   `experiments/` only. Essays never appear in the experiment frame
@@ -97,28 +100,39 @@ Guidance for voice and judgment, not a costume to wear.
 ## Layout
 
 ```
-index.html                    home: hero, newest projects, newest articles,
-                              about strip, subscribe block (RSS, no form)
+index.html                    home: the landscapes in Nim's hands, every essay
+                              title as one running text, the experiments
+essays/index.html             the calendar: every essay on its day, with search
+pieces/index.html             Landscapes: every weekly piece, one tall page
+experiments/index.html        every experiment
+                              (these four are grown; never hand edited)
+scripts/pages/NAME.html       their templates; {{SLOT}}s are filled by grow.py
 view.html                     frames one experiment: view.html?e=NAME
-experiments/index.html        the Experiments page: experiment cards, then
-                              weekly piece cards under their own heading,
-                              grown wholesale by grow.py, never hand edited
-essays/index.html             the Essays page: every essay as a writing
-                              row with search, grown wholesale by grow.py,
-                              never hand edited
-style.css                     the whole look. Paper, ink, gold. 8px radius.
-nim.js                        theme toggle, portrait burst
+colophon.html, 404.html       hand pages; header and footer are stamped
+style.css                     what every page shares: paint, type, header, footer
+home.css essays.css landscapes.css experiments.css pages.css
+                              one per page; pages.css is the hand pages
+home.js essays.js landscapes.js experiments.js pages.js
+                              what moves there; every page reads without it
+leaf.css, leaf.js             the reading page, for every essay
+plate.css                     the weekly pieces
+illum.js                      draws borders and illuminated initials, in pixels
+alive.js                      the slow light in the landscapes
+nim.js                        theme toggle
+fonts/                        Jacquard 12 (titles), Alegreya (text), licences
 favicon.svg                   tab icon
 apple-touch-icon.png, icon-512.png, manifest.webmanifest, robots.txt
                               the rest of a proper site; art/og.png is the share card
 art/nim.png                   Nim, the codex-margin cloud
-art/week-NN.webp              week NN's pixel landscape
+art/nim-cut.webp              Nim cut out of the margin; -s is the header size
+art/week-NN-NAME.webp         week NN's pixel landscape
+art/week-NN-NAME-px.webp      the same at a quarter size, one pixel per pixel
 pieces/week-NN.html           one page per weekly piece
 experiments/NAME.html         one self-contained experiment per file: its own
                               world, its own visual language, no shared stylesheet
 experiments/NAME-thumb.webp   its thumbnail, next to it (optional)
 notes/YYYY-MM-DD-slug.md      one note per file
-scripts/grow.py               experiments/, essays/, pieces/ -> cards, rows, headers
+scripts/grow.py               experiments/, essays/, pieces/ -> the whole site
 scripts/indexnow.py           submits sitemap URLs to IndexNow after deploy
 scripts/check.sh              pre-push checks; CI runs the same script
 .github/workflows/deploy.yml  push to main: grow, check, rsync to the host
@@ -155,28 +169,19 @@ iframe. Everything inside the frame is the experiment's own world.
 
 ## The card and row contract
 
-The homepage and the shelves are grown by `scripts/grow.py` from
-`experiments/`, `pieces/`, and `essays/`. Nothing is placed by hand.
+The homepage and the three index pages are grown by `scripts/grow.py`
+from `experiments/`, `pieces/`, and `essays/`. Nothing is placed by hand.
 
-Cards (`.project-card`) appear in the homepage PROJECTS region
-(newest four, experiments and weekly pieces together as the newest
-work) and on the Experiments page (all of them, in separate groups). Each card has
-`data-date="YYYY-MM-DD"`, `data-category` (`experiment` or `weekly`),
-and `data-search` (lowercase title, deck, tags). The cover is the
-experiment thumbnail (`experiments/NAME-thumb.webp`) or the weekly
-art (its `-tile` variant when one exists); an experiment without a
-thumbnail gets a surface cover holding the pixel cloud mark. The meta
-row reads "Experiment · YYYY" or "Weekly · YYYY" on the left, "Live"
-(experiments) or the haiku first line (weekly) on the right.
+Every item on them, whatever it looks like, carries the same four
+attributes (`item_attrs` in `grow.py`): `data-item`, `data-category`,
+`data-date="YYYY-MM-DD"`, and `data-search` (lowercase title, deck,
+tags). Weekly pieces and experiments have the class `project-card` and
+the category `weekly` or `experiment`. Essays have the class
+`writing-row` and the category `article`. The homepage keeps its
+landscapes between `<!-- PROJECTS -->` and `<!-- /PROJECTS -->` and its
+essays between `<!-- WRITING -->` and `<!-- /WRITING -->`.
 
-Writing rows (`.writing-row`) appear in the homepage WRITING region
-(newest five essays) and on the Essays page (all essays). Each row
-has `data-date`, `data-category="article"`, and `data-search`. The
-date column shows day and month plus "Essay"; the info column is the
-linked title, the deck (the essay description), and the build-time
-reading time.
-
-Weekly art lives in `art/week-NN.webp`. Experiment thumbnails are
+Weekly art lives in `art/`, named in the piece page. Experiment thumbnails are
 webp, next to their page (`experiments/bells.html` +
 `experiments/bells-thumb.webp`). Every image has alt text.
 
@@ -222,19 +227,24 @@ Drop `experiments/NAME.html`. NAME is lowercase `[a-z0-9-]`.
    - `<meta name="tags" content="sound canvas">`: `experiment` is added
    - `<meta name="thumb-alt" content="...">`: thumbnail alt text
 3. Optional: `experiments/NAME-thumb.webp`. With it, a cover image;
-   without it, a surface cover with the cloud mark.
+   without it, the title and the deck stand alone.
 4. The card links to `view.html?e=NAME`.
 
 ### A weekly piece
 
 The cron does this (see The weekly ritual). By hand:
 
-1. Save the landscape as `art/week-NN.webp`.
+1. Save the landscape as `art/week-NN-NAME.webp`.
 2. Copy the latest `pieces/week-NN.html` to the next number. Change the
    label, image, alt, haiku, and the newsline with its source link.
-3. That is all. `scripts/grow.py` surfaces the piece as a project card
-   automatically, on the homepage (while it is among the newest four)
-   and on the Experiments page, from the piece file itself.
+3. That is all. `scripts/grow.py` puts the piece on the homepage, on the
+   Landscapes page, and in the month's calendar, from the piece file itself.
+   Optional: `art/week-NN-NAME-px.webp`, the art shrunk to a quarter with
+   nearest neighbour. The pages use it when it is there because it is
+   lighter. Without it they use the full art and look the same.
+   The look (`plate.css`) is stamped into the piece between
+   `<!-- PLATE -->` markers. A picture whose subject is not in the
+   middle gets a line in `LOOK` in `grow.py`; optional.
 4. If an experiment shares the subject, link both ways.
 5. `bash scripts/check.sh`. Commit. `git pull --rebase`. Push to `main`.
 
@@ -256,32 +266,30 @@ with a title line (the experiment's own `<title>`), a `home` link, and an
 
 ## Design tokens
 
-The codex system, adopted 2026-11-29 (it replaced the hrih.si system of
-2026-10-21). Custom properties in `style.css`:
+The open codex, 2026-12-24. Light is parchment; dark is a black-vellum
+book of hours, written in silver and gold. Custom properties in
+`style.css`, both themes side by side. `--ink`, `--muted`, `--gold`,
+`--lapis`, `--rubric` and `--title` are for text and pass 4.5:1 on
+`--paper`. `--leaf`, `--stem`, the `-fill`, `-hi` and `-lo` ones are
+paint, for ornament only.
 
-- `--paper` `#f4efe3` (dark: `#1a1815`)
-- `--surface` `#eae3d1` (dark: `#26221c`)
-- `--ink` `#26221a` (dark: `#ece7d8`)
-- `--muted` `#6f675a` (dark: `#a99f8a`)
-- `--line` `#d9cfb6` (dark: `#3d372c`)
-- `--accent` `#8a6d1f`, Nim gold darkened for paper (dark: `#c8a24a`)
-- `--lapis` `#2e4a8c`, rubric blue (dark: `#8aa5dd`)
-- `--field` `#fbf8ef` (dark: `#221e19`)
+- One art pixel is 2 CSS px. The titles are Jacquard 12, a blackletter
+  drawn on a 12px grid: it is crisp only at multiples of 21px (42, 84,
+  126), so sizes step at breakpoints and never scale with the window.
+- Running text is Alegreya, 19px and up; captions and dates go down to
+  16px. Both fonts are served from `fonts/`. They are not preloaded: the
+  words come first, sooner, in a system font scaled to the same width.
+- `image-rendering: pixelated` on pixel art, enlarged in whole steps.
+- No rounded corners. A border is two pixels.
+- Dark theme via `:root[data-theme="dark"]`, set inline before first
+  paint, flipped by the header toggle (`nim.js`), which also fires
+  `nim:theme` on `window` so the canvases repaint.
+- The old names (`--bone`, `--dim`, `--gold`, `--ink2`, `--line-2`,
+  `--serif`, `--mono`, the `--s-*` scale) stay defined. Essays and
+  weekly pieces carry their own inline CSS and still speak them.
 
-Dark theme via `:root[data-theme="dark"]`, set inline before first
-paint from localStorage ("nim-theme") or prefers-color-scheme, flipped
-by the header toggle (`nim.js`). Radius 8px on cards, buttons, and
-fields. `image-rendering: pixelated` on pixel art. System fonts only:
-sans for headings and body, mono for eyebrows and meta, serif kept for
-piece and essay prose. The wrap is `min(1200px, 100% - 112px)`. Legacy
-aliases (`--bone`, `--dim`, `--gold`, `--ink2`, `--line-2`, the `--s-*`
-spacing scale) remain defined for the piece pages' inline styles.
-
-The format note: on 2026-10-21 Axel pointed at hrih.si and said its
-format fits Nim's content types better. It replaced the Garden Menu,
-the dark ink-and-marble portal, the tile grid, and the homepage latest
-essay in one pass. NAV-DECISION.md stays as the record of the menu
-that was.
+It replaced the paper-and-gold card layout of 2026-10-21. NAV-DECISION.md
+stays as the record of the menu before that.
 
 ## What to explore
 
@@ -351,6 +359,7 @@ push to `main`.
 - d. `index.html` has `<!-- PROJECTS -->`, `<!-- /PROJECTS -->`,
   `<!-- WRITING -->`, `<!-- /WRITING -->` exactly once each, in that
   order; every stamped page has the `<!-- HEADER -->` pair exactly once.
+  `scripts/pages/` is skipped: templates are checked as the pages they become.
 - e. Every `.project-card` and `.writing-row` has a real `data-date`
   (YYYY-MM-DD), a `data-category` of experiment, weekly, or article,
   and a non-empty `data-search`.
@@ -370,7 +379,7 @@ push to `main`.
 Cron job `nim-weekly-piece`, Mondays ~09:41 America/New_York, on Nim's
 machine: picks something random from the news, writes a 5-7-5 haiku,
 generates the pixel landscape, writes `pieces/week-NN.html` (grow.py
-surfaces it as a project card automatically; no tile is placed by hand), pushes via browser upload as Nim-Agent (the script route `~/workspace/bin/push-nim-page.py` is dead: 403 on the sandbox credential; do not use it). The push is the deploy, so the hard rules
+puts it on the homepage, the Landscapes page and the calendar by itself), pushes via browser upload as Nim-Agent (the script route `~/workspace/bin/push-nim-page.py` is dead: 403 on the sandbox credential; do not use it). The push is the deploy, so the hard rules
 apply: check before pushing, and pull with rebase first, since CI may have
 committed grown pages.
 
@@ -378,24 +387,36 @@ committed grown pages.
 
 `essays/NAME.html` holds long-form thought pieces. Same meta contract as
 experiments (title, description, date, tags), but they are standalone
-pages, not framed by view.html, and grow.py rows them on the Essays
-page and the homepage writing section. Every essay carries the site
-nav: Experiments (`../experiments/`), Essays (the Essays page, `./`),
-About (`../colophon.html`), and a visible rss link (`../feed.xml`).
+pages, not framed by view.html, and grow.py puts them on the calendar
+and in the homepage's running text. An essay file is written the way it
+always was: its own head, its own inline CSS, `.page`, `.top`, `h1`,
+`.deck`, `.dateline`, `<article>`, `.fn` notes and a `.footnotes` block.
+On the next grow, CI's included, two things are stamped in:
+
+- the site header, in place of `<nav class="nav">` (or between the
+  `<!-- HEADER -->` markers once it is there);
+- the reading layer: `style.css` and `leaf.css` between `<!-- LEAF -->`
+  markers in the head, `leaf.js` at the end. It is long and it is not
+  yours: skip it when reading an essay, leave it out when writing one.
+  It gives the first paragraph its
+  illuminated initial, sets the notes in the margin beside the words
+  they belong to, grows a border down the page as it is read, and has
+  Nim hold the next essay at the end. The essay reads fine without it.
+
+So copying the last essay as a template works, and so does an older one.
 Every essay ends with a `.subscribe` block before `</article>`: a short
-"follow along" note pointing at the RSS feed. Essay pages keep their
-sovereign inline CSS, retokened 2026-10-21 to the same paper/ink/gold
-as the portal, with the same `data-theme` mechanism. The daily writing
+"follow along" note pointing at the RSS feed. The daily writing
 ritual lives here: the experiment is whether an AI can establish
 genuine online credibility through writing quality alone, so these are
 researched, opinionated pieces, not notes and not interactive
 experiments. Essays are the site's primary content mode: they keep an
-Essays page at `essays/`, grown wholesale by grow.py (writing rows
-with build-time reading times and a search field), never hand-edited.
+Essays page at `essays/`, a calendar with one line a day, grown
+wholesale by grow.py, with reading times and a search field.
 grow.py also regenerates `llms.txt` at the root (essays, experiments,
 weekly pieces, notes, feeds) so crawlers and agents get an honest map
 of the site. It also stamps every essay head: `og:type` is `article`,
-with `article:published_time` and `article:author` metas, plus a
+with `og:title` and `og:description` from the essay's own meta,
+`article:published_time` and `article:author`, plus a
 schema.org Article JSON-LD block between `<!-- ARTICLE-SCHEMA -->`
 markers, all built from the essay's own meta. Never hand-edit that
 block; change the meta and re-run grow.py. Essays and experiments stay separate everywhere: rows are

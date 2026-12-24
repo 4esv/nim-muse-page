@@ -79,6 +79,8 @@
     bottom: var(--s-5); right: var(--gutter);
     color: var(--dim); font: 12px/1.7 var(--mono); text-align: right;
   }
+  /* the cells stay alive, so the words stand on their own ground */
+  .top h1, .top p, .hint, .speed { width: fit-content; background: var(--ink); box-shadow: 0 0 0 8px var(--ink); }
   @media (max-width: 760px) { .hint { display: none; } }
 </style>
 </head>
@@ -158,7 +160,8 @@
   /* ---------- state ---------- */
   var mode = "life";            // "life" or "elem"
   var lifeIdx = 0, elemIdx = 0; // selected rules
-  var running = true, speed = 12, gen = 0;
+  // under reduced motion it waits for RUN
+  var running = !matchMedia("(prefers-reduced-motion: reduce)").matches, speed = 12, gen = 0;
 
   /* ---------- canvas ---------- */
   var canvas = document.getElementById("world");
@@ -229,9 +232,10 @@
           yd = ((y + 1) % ROWS) * COLS;
       for (var x = 0; x < COLS; x++) {
         var xl = (x + COLS - 1) % COLS, xr = (x + 1) % COLS;
-        var n = cells[yu + xl] + cells[yu + x] + cells[yu + xr] +
-                cells[yc + xl] + cells[yc + xr] +
-                cells[yd + xl] + cells[yd + x] + cells[yd + xr];
+        // cells hold their age, so count the living, not the years
+        var n = !!cells[yu + xl] + !!cells[yu + x] + !!cells[yu + xr] +
+                !!cells[yc + xl] + !!cells[yc + xr] +
+                !!cells[yd + xl] + !!cells[yd + x] + !!cells[yd + xr];
         var i = yc + x, a = cells[i];
         if (a > 0) next[i] = rule.s[n] ? Math.min(a + 1, 255) : 0;
         else if (rule.b[n]) next[i] = 1;

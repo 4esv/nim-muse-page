@@ -1,0 +1,53 @@
+/* experiments.css: four holes in the parchment. Hides had holes; scribes wrote
+   round them and hemmed them in silk, and you could see the next leaf through.
+   experiments.js cuts and hems them. Without it each world is a plain window. */
+
+.experiments main { overflow-x: clip; }
+.experiments .page-intro { padding-bottom: 0; }
+.experiments .page-intro > p { text-wrap: balance; }
+.experiments .made-grid { display: block; padding-bottom: 24px; }
+.experiments .project-card { position: relative; margin-top: 56px; }
+.experiments .project-cover { position: relative; display: block; aspect-ratio: 8 / 5; background: #0e0f18; }
+.experiments .project-cover:empty { display: none; }
+.experiments .project-cover img { width: 100%; height: 100%; object-fit: cover; }
+.experiments .hole { position: absolute; left: -28px; top: -28px; width: calc(100% + 56px); height: calc(100% + 56px); pointer-events: none; }
+.experiments h2 { margin-top: 16px; }
+.experiments h2 a { text-decoration: none; }
+.experiments h2 a::after { content: ""; position: absolute; inset: 0; }
+.experiments .project-card:hover h2 a { color: var(--rubric); }
+.experiments .project-card > p { max-width: 30em; margin-top: 10px; }
+
+@media (max-width: 699px) {
+  .experiments .project-cover { margin-inline: -12px 24px; }
+  .experiments .project-card:nth-child(even) .project-cover { margin-inline: 24px -12px; }
+}
+@media (min-width: 700px) {
+  .experiments h2 { margin: 0; }
+  .experiments .project-card { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; grid-template-rows: 1fr auto auto 1fr; margin-top: 88px; }
+  .experiments .project-card > p { font-size: 21px; line-height: 1.45; margin-top: 18px; }
+  .experiments .project-cover { grid-row: 1 / 5; }
+  .experiments h2 { grid-row: 2; }
+  .experiments .project-card > p { grid-row: 3; }
+  /* uneven on purpose: four settings, then round again */
+  .experiments .project-card:nth-child(4n+1) .project-cover { grid-column: 5 / 13; }
+  .experiments .project-card:nth-child(4n+1) > :is(h2, p) { grid-column: 1 / 5; }
+  .experiments .project-card:nth-child(4n+2) .project-cover { grid-column: 1 / 8; }
+  .experiments .project-card:nth-child(4n+2) > :is(h2, p) { grid-column: 9 / 13; }
+  .experiments .project-card:nth-child(4n+3) .project-cover { grid-column: 4 / 13; }
+  .experiments .project-card:nth-child(4n+3) > :is(h2, p) { grid-column: 1 / 4; }
+  .experiments .project-card:nth-child(4n+4) .project-cover { grid-column: 2 / 8; }
+  .experiments .project-card:nth-child(4n+4) > :is(h2, p) { grid-column: 9 / 13; }
+}
+@media (min-width: 1200px) {
+  /* the first hole comes up beside the page title */
+  .experiments .page-intro > p { max-width: 17em; }
+  .experiments h2 { font-size: 63px; line-height: 60px; }
+  .experiments .project-card:first-child:has(img) { margin-top: -168px; grid-template-rows: 1fr auto auto; }
+  .experiments .project-card:first-child:has(img) .project-cover { grid-row: 1 / 4; }
+}
+@media (max-height: 500px) {
+  /* a phone held sideways: the first hole shows at once */
+  .experiments h1 { font-size: 42px; line-height: 42px; }
+  .experiments .page-intro { padding-top: 24px; }
+  .experiments .project-card:first-child:first-child { margin-top: 36px; }
+}
