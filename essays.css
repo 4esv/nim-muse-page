@@ -41,6 +41,13 @@
 .verse a { display: block; padding: 9px 0; line-height: 26px; font-style: normal; color: var(--ink); }
 .verse span { display: block; }
 .month-art { display: block; width: fit-content; max-width: calc(100% + 2 * var(--gutter)); margin: 24px calc(-1 * var(--gutter)) 12px; overflow: hidden; border-block: 4px solid var(--leaf); }
+/* the newest month opens with its essay, so its landscape brings its title and poem along */
+.newest + .ivy { margin-top: 32px; }
+@media (max-width: 1199px) { .newest + .ivy:last-child { display: none; } }   /* nothing to keep apart yet, and the next month brings its own */
+.newest ~ .verse { margin: 0; }
+.newest ~ .verse a { padding: 2px 0 6px; font: 42px/40px var(--black); color: var(--lapis); text-decoration: none; text-wrap: balance; }
+.newest ~ .verse a:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+.newest ~ .month-art { margin-top: 16px; }
 .month-art img { max-width: none; position: relative; left: var(--x, 50%); transform: translateX(calc(-1 * var(--x, 50%))); }
 
 /* ---------- the days ---------- */
@@ -56,10 +63,12 @@
 .entry h3 a { color: var(--ink); text-decoration: none; }
 .entry h3 a:visited { color: var(--muted); }
 .entry h3 a::after { content: ""; position: absolute; inset: 0; }
+/* the words themselves, above that sheet, so that they can be pointed at apart from the row */
+.entry h3 span { position: relative; z-index: 1; padding-block: 3px; }
 .deck { grid-column: 2; grid-row: 2; margin-top: 6px; font-size: 17px; line-height: 22px; color: var(--muted); }
 .rest { display: none; }
 .finding .rest, .newest .rest { display: inline; }
-.writing-min { position: absolute; left: 0; top: 73px; font-size: 16px; line-height: 20px; color: var(--muted); }
+.writing-min { position: absolute; left: 0; top: 4.56em; font-size: 16px; line-height: 20px; color: var(--muted); }
 /* a painted day fills its line with a strip of that landscape */
 .line-fill { position: relative; z-index: 1; display: block; height: 48px; margin-top: 8px; overflow: hidden; }
 .line-fill img { max-width: none; position: absolute; left: clamp(100% - var(--w) * 2px, 50% - var(--look) * var(--w) * 2px, 0px); top: var(--y); transform: translateY(calc(-1 * var(--y))); image-rendering: pixelated; }   /* its subject in the middle */
@@ -79,8 +88,7 @@
 .finding .again time b, .finding .again time i { visibility: visible; }
 
 .calendar:not(.finding) .newest li { padding: 16px 0 20px; }
-.calendar:not(.finding) .newest h3 { font-size: 63px; line-height: 60px; }
-.calendar:not(.finding) .newest .writing-min { top: 77px; }
+.calendar:not(.finding) .newest .writing-min { top: 4.81em; }
 .calendar:not(.finding) .newest .deck { margin-top: 10px; font-size: 19px; line-height: 26px; }
 
 /* searching: only the lines, right under the field, each month a small label */
@@ -91,7 +99,10 @@
 .finding .month h2 span { position: static; font: inherit; }
 .empty-state { padding-top: 24px; font-size: 21px; }
 
-@media (min-width: 380px) { .month h2 { font-size: 84px; line-height: 76px; } }
+@media (min-width: 380px) {
+  .month h2 { font-size: 84px; line-height: 76px; }
+  .calendar:not(.finding) .newest h3 { font-size: 63px; line-height: 60px; }
+}
 
 @media (min-width: 700px) {
   .month h2 { font-size: 126px; line-height: 112px; }
@@ -112,6 +123,10 @@
   .month h2 span { position: static; }
   .verse { grid-column: 3; grid-row: 1; align-self: end; margin: 0; padding-bottom: 14px; font-size: 20px; line-height: 26px; }
   .month-art { max-width: 100%; margin: 32px 0; border-inline: 4px solid var(--leaf); }
+  .newest + .ivy { margin: 0; }
+  .calendar:not(.finding) .newest ~ .verse { display: grid; grid-template-columns: fit-content(60%) minmax(0, 1fr); column-gap: 32px; align-items: end; grid-column: 2 / -1; grid-row: auto; margin-top: 48px; padding: 0; }
+  .newest ~ .verse a { grid-row: 1 / span 3; }
+  .newest ~ .verse span { grid-column: 2; }
 
   .days::before { left: calc(var(--day) - 12px); width: 60px; top: -8px; border-right: 2px solid var(--rule); }
   .days > li { grid-template: auto / var(--day) 68px minmax(0, 1fr) calc(var(--notes) - 56px) 56px; min-height: 56px; padding: 4px 0; }
@@ -153,8 +168,9 @@
 }
 
 /* a deck unfolds whole on a slip laid over the lines below: nothing moves, its first line
-   least of all. The keyboard opens it, and a pointer where there is one: a touch screen
-   would spend its first tap on it. Two boxes, one behind the lead, one under it */
+   least of all. The keyboard opens it, and a pointer on the title itself, never on the rest
+   of the row, where it would cover what is read next. Not on a touch screen, which would
+   spend its first tap on it. Two boxes, one behind the lead, one under it */
 @media (min-width: 1200px) {
   .days:not(.newest) > li:has(h3 a:focus-visible) { --slip: block; --deck: var(--ink); z-index: 3; }
   .deck { z-index: 2; color: var(--deck, var(--muted)); pointer-events: none; }
@@ -162,9 +178,10 @@
   .calendar:not(.finding) .days:not(.newest) .deck:has(.rest)::before { display: var(--slip, none); position: absolute; left: -16px; right: 4px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px var(--shade); }
   .calendar:not(.finding) .days:not(.newest) .deck:has(.rest)::before { content: ""; z-index: -1; top: -12px; bottom: 0; border-bottom: 0; }
   .calendar:not(.finding) .days:not(.newest) .rest { top: 100%; padding: 0 14px 10px; border-top: 0; }
+  .days h3 a { scroll-margin-bottom: 152px; }   /* room under a focused title for its slip */
   .calendar.shut li { --slip: none !important; }   /* Escape puts the slip away */
 }
 @media (min-width: 1200px) and (hover: hover) {
   .writing-row:hover h3 a { text-decoration: underline 2px; text-underline-offset: 6px; }
-  .days:not(.newest) > li:hover { --slip: block; --deck: var(--ink); z-index: 4; }
+  .days:not(.newest) > li:has(h3 span:hover) { --slip: block; --deck: var(--ink); z-index: 4; }
 }

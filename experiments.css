@@ -23,7 +23,7 @@
 }
 @media (min-width: 700px) {
   .experiments h2 { margin: 0; }
-  .experiments .project-card { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; grid-template-rows: 1fr auto auto 1fr; margin-top: 88px; }
+  .experiments .project-card { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; grid-template-rows: 1fr auto auto 1fr; margin-top: 88px; }
   .experiments .project-card > p { font-size: 21px; line-height: 1.45; margin-top: 18px; }
   .experiments .project-cover { grid-row: 1 / 5; }
   .experiments h2 { grid-row: 2; }
@@ -38,13 +38,15 @@
   .experiments .project-card:nth-child(4n+4) .project-cover { grid-column: 2 / 8; }
   .experiments .project-card:nth-child(4n+4) > :is(h2, p) { grid-column: 9 / 13; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   /* the first hole comes up beside the page title */
   .experiments .page-intro > p { max-width: 17em; }
+  .experiments h1 { font-size: 63px; }            /* the hole starts right beside it */
   .experiments h2 { font-size: 63px; line-height: 60px; }
   .experiments .project-card:first-child:has(img) { margin-top: -168px; grid-template-rows: 1fr auto auto; }
   .experiments .project-card:first-child:has(img) .project-cover { grid-row: 1 / 4; }
 }
+@media (min-width: 1400px) { .experiments h1 { font-size: 84px; } }
 @media (max-height: 500px) {
   /* a phone held sideways: the first hole shows at once */
   .experiments h1 { font-size: 42px; line-height: 42px; }

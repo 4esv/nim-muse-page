@@ -50,22 +50,22 @@
 .land + .land .land-art { mask: var(--in), var(--out), var(--whole) 0 50% / 100% calc(100% - 2 * var(--seam)) no-repeat; }
 
 /* ---------- words ---------- */
-.land-text { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: -76px; padding-bottom: 20px; }
+.land-text { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: -76px; padding-bottom: 96px; }
 .land-week { color: var(--muted); }
 .land h2 { margin-top: 4px; font-size: 42px; line-height: 42px; color: var(--rubric); }
 .land h2 a { text-decoration: none; }
 .land h2 a:hover, .land-art:hover + .land-text h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* the haiku steps down off the picture onto the page */
-.haiku { order: -1; font-family: var(--black); font-size: var(--type); line-height: 44px; color: var(--title); }
+/* the title lies on the picture's lower edge, and then the haiku steps down */
+.land :is(.land-week, h2) { width: fit-content; margin: 0 0 0 -14px; padding: 4px 14px; background: var(--paper); }
+.haiku { margin: 24px 0 0 -.22em; font-family: var(--black); font-size: var(--type); line-height: 44px; color: var(--title); }
 .haiku span { width: fit-content; padding: 2px .22em; background: var(--paper); }
 .haiku span:nth-child(2) { margin-left: var(--step); }
 .haiku span:nth-child(3) { margin-left: calc(2 * var(--step)); }
 .sung { --step: 16px; }
-.sung .land-week { margin-top: 24px; }
+.sung .land-desc { margin-top: 24px; }
 .land-desc { max-width: 27em; margin-top: 8px; line-height: 1.4; text-wrap: pretty; }
 .land-desc::first-letter { text-transform: uppercase; }
-.land:not(.sung) :is(.land-week, h2) { width: fit-content; margin: 0 0 0 -14px; padding: 4px 14px; background: var(--paper); }
 @media (max-width: 699px) { .land-desc { font-size: 17px; line-height: 1.35; } }
 
 /* no haiku, and room: the title is said on the picture, just above where it
@@ -80,11 +80,13 @@
 }
 
 @media (min-width: 1000px) {
-  .haiku { line-height: calc(var(--type) * 1.12); }
+  /* room for the haiku to step off the picture itself */
+  .haiku { order: -1; margin: 0; line-height: calc(var(--type) * 1.12); }
   .sung { --step: 8.333%; }
-  .sung .land-text { margin-top: calc(var(--type) * -1.9); }
-  .sung .land-week { margin: 28px 0 0 calc(2 * var(--step) + var(--type) * .22); }
-  .sung :is(h2, .land-desc) { margin-left: calc(2 * var(--step) + var(--type) * .22); }
+  .sung .land-text { margin-top: calc(var(--type) * -1.9); padding-bottom: 20px; }
+  .sung :is(.land-week, h2, .land-desc) { margin: 4px 0 0 calc(2 * var(--step) + var(--type) * .22); padding: 0; background: none; }
+  .sung .land-week { margin-top: 28px; }
+  .sung .land-desc { margin-top: 8px; }
   /* every second one steps down from the other margin */
   .sung:nth-last-child(even) .land-text { align-items: flex-end; text-align: right; }
   .sung:nth-last-child(even) .haiku { width: 100%; }

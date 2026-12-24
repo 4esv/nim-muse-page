@@ -61,8 +61,8 @@
 @media (max-width: 699px) {
   .view .site-header { height: 48px; }
   .view .brand-nim { width: 36px; height: 41px; }
-  /* Nim is the way home here, and the bar stays one line */
-  .view .header-actions, .view-links a[href="index.html"] { display: none; }
+  /* the bar stays one line, and says the way home */
+  .view .header-actions, #view-source { display: none; }
   .view-head { inset: 0 12px auto 62px; height: 46px; gap: 10px; }
   .view-head h1 { font: 700 17px/24px var(--text); }
   .view-links { gap: 12px; }

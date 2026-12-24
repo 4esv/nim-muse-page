@@ -19,16 +19,17 @@
 .piece > *, .piece-text > *, .nb > * { grid-column: 2; min-width: 0; }
 .piece-body, .piece-text, .nb { display: contents; }
 .nb-main, .newsline { order: 1; }
-.piece-page :is(.figcap, .more) { order: 2; }
-.nb-notes { order: 3; }
-.sources { order: 4; }
+.nb-notes { order: 2; }
+.sources { order: 3; }
+.piece-page .more { order: 4; }
 
 /* the picture, full bleed, its last rows falling onto the page */
-.piece-page .frame { order: -1; grid-column: 1 / -1; position: relative; overflow: hidden; margin: 0 0 -132px;
+.piece-page .frame { order: -1; grid-column: 1 / -1; margin: 0 0 -132px; }
+.piece-page :is(.frame, .held-art) { position: relative; overflow: hidden;
   mask: url(art/seam-fall.png) var(--slip, 0) 100% / 2048px var(--seam) repeat-x, linear-gradient(#000 0 0) 0 calc(-1 * var(--seam)) / 100% 100% no-repeat; }
 /* a tall picture keeps its whole pixels and loses rows, so that its title is on the first screen */
-.piece-page .frame { --tall: calc(var(--h, 196) * var(--px) * 1px); --ground: 0px; --room: calc(max(320px, 100svh - var(--below)) - var(--ground)); --cut: .6; height: calc(min(var(--tall), var(--room)) + var(--ground)); }
-.piece-page .frame img { width: 100%; height: var(--tall); margin: min(0px, calc((var(--room) - var(--tall)) * var(--cut))) 0 0; object-fit: cover; object-position: var(--x, 50%) 50%; }
+.piece-page :is(.frame, .held-art) { --tall: calc(var(--h, 196) * var(--px) * 1px); --ground: 0px; --room: calc(max(320px, 100svh - var(--below)) - var(--ground)); --cut: .6; height: calc(min(var(--tall), var(--room)) + var(--ground)); }
+.piece-page :is(.frame, .held-art) img { width: 100%; height: var(--tall); margin: min(0px, calc((var(--room) - var(--tall)) * var(--cut))) 0 0; object-fit: cover; object-position: var(--x, 50%) 50%; }
 @media (max-width: 1175px) {
   /* a window: the picture slides sideways behind it, and starts at its subject */
   .pan .frame { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
@@ -39,8 +40,8 @@
 
 /* these two have their subject on the ground: let the ground go further down,
    so the falling edge takes the ground and not the lander or the well */
-.piece-page .frame:has([src*="week-10"]) { --ground: 88px; --cut: 1; background: #596567; }
-.piece-page .frame:has([src*="week-13"]) { --ground: 88px; --cut: 1; background: #5a3a2c; }
+.piece-page :is(.frame, .held-art):has([src*="week-10"]) { --ground: 88px; --cut: 1; background: #596567; }
+.piece-page :is(.frame, .held-art):has([src*="week-13"]) { --ground: 88px; --cut: 1; background: #5a3a2c; }
 
 /* strips of the page, laid over that edge */
 .piece-page :is(.weeklabel, .piece-title, .haiku p) { position: relative; z-index: 2; width: fit-content; max-width: 100%; background: var(--paper); }
@@ -78,11 +79,10 @@
 .piece-page .readings b { font-weight: 700; }
 .piece-page blockquote { margin: 8px 0; font-style: italic; }
 
-.piece-page .more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px !important; }
-.newsline + .more { margin-left: var(--indent); }
+.piece-page .more { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 0 var(--indent); }
 
 /* ---------- the gloss ---------- */
-.piece-page .figcap { max-width: 36em; margin: 40px 0 0; font: 400 15px/1.5 var(--text); letter-spacing: .03em; color: var(--muted); }
+.piece-page .figcap { z-index: 2; width: fit-content; max-width: 36em; margin: 0 0 0 -14px; padding: 10px 14px 0; background: var(--paper); font: 400 15px/1.5 var(--text); letter-spacing: .03em; color: var(--muted); }
 .piece-page :is(.nb-notes, .newsline) { position: relative; margin-top: 200px; padding: 24px; border: 0; background: var(--surface); }
 /* Nim holds it up: the fists close over its top edge */
 :is(.nb-notes, .newsline)::before { content: ""; position: absolute; right: 24px; bottom: calc(100% - 11px); width: 142px; height: 160px; background: url(art/nim-cut-s.webp); }
@@ -122,11 +122,35 @@
   .piece { grid-template-columns: var(--edge) minmax(0, 1fr) 264px var(--edge); grid-template-rows: auto auto auto auto 1fr auto; }
   .piece-page :is(.weeklabel, .piece-title, .haiku) { grid-column: 2 / 4; }
   .piece-page .haiku { grid-row: 4; }
-  .piece-page .figcap { grid-area: 4 / 3; margin-top: 48px; }
+  .piece-page .figcap { grid-area: 4 / 3; width: auto; margin: 48px 0 0; padding: 0; background: none; }
+  .piece-page .nb-main { padding-right: 52px; }
   .nb-main { grid-area: 4 / 2 / 6; }
   .haiku ~ .nb .nb-main { grid-area: 5 / 2; }
   .piece-page .nb-notes { grid-area: 5 / 3; align-self: start; margin-top: 176px; }
   .piece-page .newsline { grid-area: 4 / 3 / 6; align-self: start; margin-top: 208px; }
-  .newsline + .more { grid-area: 5 / 2; align-self: start; }
+  .piece-page .more { grid-row: 7; }
   .sources { grid-row: 6; }
+}
+
+/* ---------- the end: Nim holds up the week before ---------- */
+.piece-nav { --bar: var(--ink); margin-top: 96px; }
+[data-theme="dark"] .piece-nav { --bar: var(--paper); }
+.piece-nav a { display: block; text-decoration: none; color: var(--muted); }
+.piece-nav a:hover .held-title { text-decoration: underline; text-decoration-thickness: 2px; }
+.piece-nav :is(.held-words, .held-title, .dir, .held, .held-art) { display: block; }
+.piece-nav .dir { font: italic 19px/28px var(--text); color: var(--rubric); }
+.piece-nav .held-title { font: 21px/28px var(--text); }
+.piece-nav .held-words { padding: 0 var(--edge); }
+.piece-nav a + a { margin-top: 56px; }
+.piece-nav a:last-child .held-title { margin-top: 8px; font: var(--big)/1 var(--black); text-wrap: balance; color: var(--title); }
+.piece-nav .held-words:not(:last-child) { padding-bottom: 164px; }
+.held { position: relative; }
+.held .holder { position: absolute; z-index: 2; right: var(--edge); bottom: calc(100% - 11px); width: 142px; height: 160px; }
+/* the gold bar he holds it by, as on the homepage */
+.held-art::before { content: ""; position: absolute; z-index: 1; top: 2px; left: 0; right: 0; height: 2px;
+  background: var(--leaf-hi); box-shadow: 0 -2px var(--bar), 0 2px var(--leaf), 0 4px var(--leaf-lo), 0 6px var(--bar); }
+@media (max-width: 1175px) { .piece-page .held-art img { object-position: clamp(0%, var(--look) * 150% - 25%, 100%) 50%; } }
+@media (min-width: 700px) {
+  .piece-nav .held-words:not(:last-child) { display: flex; flex-direction: column; justify-content: center; min-height: 324px; padding: 0 calc(var(--edge) + 316px) 48px var(--edge); }
+  .held .holder { bottom: calc(100% - 21px); width: 284px; height: 320px; }
 }

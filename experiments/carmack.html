@@ -13,7 +13,7 @@
      phosphor on black, engraved plates, scanlines, pixel edges. */
   :root {
     --bg:#08080b; --panel:#0e0e12; --plate:#141419; --line:#232329;
-    --ph:#4dff7c; --ph-dim:#2a8f4e; --ph-faint:#163d24;
+    --ph:#4dff7c; --ph-dim:#2a8f4e; --ph-faint:#2a8f4e;
     --amber:#ffb347; --red:#ff5f56; --ink:#d8d4c8; --dim:#8f887a;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
@@ -68,6 +68,7 @@
   .cap b { color:var(--ph); font-weight:400; }
   canvas.demo { width:100%; display:block; background:#000;
     border:1px solid var(--line); image-rendering:pixelated; }
+  #cvRay { touch-action:pan-y; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   .ctl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0 0; }
   .ctl button, .ctl select { font-family:var(--mono); font-size:.7rem; letter-spacing:.06em;
     background:#0a0a0d; color:var(--ph-dim); border:1px solid var(--line);
@@ -694,6 +695,16 @@ y  = y * ( threehalfs - ( x2 * y * y ) );   <span class="c">// 1st iteration</sp
   numIn.addEventListener("keydown", function (ev) { if (ev.key === "Enter") runRsqrt(); });
   document.getElementById("runBtn").addEventListener("click", runRsqrt);
   runRsqrt();
+
+  /* a finger or a mouse held on the view walks: up, down, or to a side */
+  rcC.addEventListener("pointerdown", function (e) {
+    var r = rcC.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    rayKeys = {};
+    rayKeys[Math.abs(x) > Math.abs(y) ? (x < 0 ? "left" : "right") : (y < 0 ? "up" : "down")] = true;
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) {
+    rcC.addEventListener(t, function () { rayKeys = {}; });
+  });
 
   /* ================= keys ================= */
   window.addEventListener("keydown", function (e) {

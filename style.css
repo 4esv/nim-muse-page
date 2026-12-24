@@ -93,6 +93,7 @@ button { cursor: pointer; }
 @media (min-width: 1200px) { :root { --gutter: 64px; } }
 .skip { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--paper); text-decoration: none; transform: translateY(-300%); }
 .skip:focus { transform: none; }
+@media print { .skip { display: none; } }
 
 .chip { border: 2px solid var(--line); display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; text-decoration: none; white-space: nowrap; font-size: 17px; }
 .chip:hover { border-color: var(--ink); }

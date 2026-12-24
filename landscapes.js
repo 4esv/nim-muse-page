@@ -33,7 +33,7 @@
     art.parentNode.append(b);
     b.animate({ transform: ["none", "translateY(" + n * 8 + "px)"] }, { duration: n * 90, easing: "steps(" + n + ")" }).onfinish = function () { b.remove(); };
   }
-  document.querySelectorAll(".land-art, .frame").forEach(function (art) {
+  document.querySelectorAll(".land-art, .frame, .held-art").forEach(function (art) {
     var img = art.querySelector("img");
     if (window.Alive) Alive.watch(img, function (left) { fall(art, img, left); });
   });
