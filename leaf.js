@@ -42,6 +42,10 @@
 
   /* the glosses */
   var deck = page.querySelector(".deck"), end = page.querySelector(".essay-nav") || page.querySelector(".essay-foot");
+  // the portrait at the end is large, so it is fetched only as you come to it
+  if (end) new IntersectionObserver(function (es, io) {
+    if (es.some(function (e) { return e.isIntersecting; })) { end.classList.add("near"); io.disconnect(); }
+  }, { rootMargin: "100% 0px" }).observe(end);
   // how far down the page an element starts, or the page's own height when there is none
   function down(el) {
     var p = page.getBoundingClientRect();

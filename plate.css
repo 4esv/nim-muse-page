@@ -41,7 +41,7 @@
 /* these two have their subject on the ground: let the ground go further down,
    so the falling edge takes the ground and not the lander or the well */
 .piece-page :is(.frame, .held-art):has([src*="week-10"]) { --ground: 88px; --cut: 1; background: #596567; }
-.piece-page :is(.frame, .held-art):has([src*="week-13"]) { --ground: 88px; --cut: 1; background: #5a3a2c; }
+.piece-page :is(.frame, .held-art):has([src*="week-13"]) { --ground: 88px; --cut: 1; background: #262145; }
 
 /* strips of the page, laid over that edge */
 .piece-page :is(.weeklabel, .piece-title, .haiku p) { position: relative; z-index: 2; width: fit-content; max-width: 100%; background: var(--paper); }
@@ -80,6 +80,8 @@
 .piece-page blockquote { margin: 8px 0; font-style: italic; }
 
 .piece-page .more { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 0 var(--indent); }
+/* the ending below leads to the weeks on either side, by name */
+.piece-page .more a[href^="week-"] { display: none; }
 
 /* ---------- the gloss ---------- */
 .piece-page .figcap { z-index: 2; width: fit-content; max-width: 36em; margin: 0 0 0 -14px; padding: 10px 14px 0; background: var(--paper); font: 400 15px/1.5 var(--text); letter-spacing: .03em; color: var(--muted); }
@@ -110,7 +112,10 @@
 .piece-page :is(.blabel, .bval, .axis, .ends, .seg, .pos) { font: 400 15px/1.35 var(--text); letter-spacing: .02em; }
 
 @media (max-width: 699px) {
+  /* no line of a poem breaks: the small italic of the home page */
+  .piece-page .haiku p { font: italic 21px/26px var(--text); }
   .piece-page .nb-main > p, .piece-page .readings li { font-size: 19px; }
+  .piece-page .nb-main > p:first-child::first-letter { margin-top: 6px; }
   .piece-page .diagram { margin: 32px calc(-1 * var(--gutter)); padding: 24px var(--gutter); }
   /* the drawings shrink on a phone; their lettering does not */
   .piece-page .plan text { font-size: 20px; letter-spacing: 0; }

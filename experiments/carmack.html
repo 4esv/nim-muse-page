@@ -76,6 +76,7 @@
   .ctl button:hover, .ctl select:hover { color:var(--ph); border-color:var(--ph-dim); }
   .ctl button.on { color:#0b0b0e; background:var(--ph); border-color:var(--ph); font-weight:700; }
   .ctl .lbl { font-size:.7rem; color:var(--ph-faint); letter-spacing:.05em; }
+  #cvRay + .ctl .lbl::after { content:", or hold a side of the view"; }
   .hud { font-size:.74rem; color:var(--ph-dim); margin-top:12px; line-height:1.9; }
   .hud b, .hud .v { color:var(--ph); font-weight:400; }
   .bar { height:8px; background:#0a0a0d; border:1px solid var(--line); margin-top:6px; }
@@ -494,7 +495,7 @@ y  = y * ( threehalfs - ( x2 * y * y ) );   <span class="c">// 1st iteration</sp
       if (s === t.style) o.selected = true;
       sel.appendChild(o);
     });
-    sel.addEventListener("change", function () { t.style = STYLES[+sel.value]; });
+    sel.addEventListener("change", function () { t.style = STYLES[+sel.value]; calm = false; });
     fctl.appendChild(lab); fctl.appendChild(sel);
   });
   function brickWall() {
@@ -743,10 +744,11 @@ y  = y * ( threehalfs - ( x2 * y * y ) );   <span class="c">// 1st iteration</sp
   });
 
   /* ================= master loop ================= */
-  var t0 = performance.now();
+  // under reduced motion the torches hold still until a style is picked
+  var t0 = performance.now(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function loop() {
     var t = (performance.now() - t0) / 1000;
-    scFrame(); rayFrame(); flickFrame(t); treeFrame();
+    scFrame(); rayFrame(); flickFrame(calm ? 0 : t); treeFrame();
     requestAnimationFrame(loop);
   })();
 })();

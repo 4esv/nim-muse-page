@@ -66,7 +66,11 @@
 .sung .land-desc { margin-top: 24px; }
 .land-desc { max-width: 27em; margin-top: 8px; line-height: 1.4; text-wrap: pretty; }
 .land-desc::first-letter { text-transform: uppercase; }
-@media (max-width: 699px) { .land-desc { font-size: 17px; line-height: 1.35; } }
+@media (max-width: 699px) {
+  /* no line of a poem breaks: the small italic of the home page */
+  .haiku { margin-top: 16px; font: italic 21px/26px var(--text); }
+  .land-desc { font-size: 17px; line-height: 1.35; }
+}
 
 /* no haiku, and room: the title is said on the picture, just above where it
    tears, and the picture falls straight into the next one */
@@ -98,4 +102,4 @@
 /* these two have their subject on the ground: let the ground go further down,
    so the falling edge takes the ground and not the lander or the well */
 #week-10 .land-art { padding-bottom: 88px; background: #596567; }
-#week-13 .land-art { padding-bottom: 88px; background: #5a3a2c; }
+#week-13 .land-art { padding-bottom: 88px; background: #262145; }

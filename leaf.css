@@ -6,8 +6,12 @@ position:relative;isolation:isolate;width:min(var(--maxw),100% - 2*var(--gutter)
 .page>p,.top,article{margin-left:var(--l);max-width:var(--measure)}
 .page *{letter-spacing:0 !important}
 /* the first words wait for nothing: what stands far below them is laid out once leaf.js runs, or as you come to it.
-   The end of the leaf, with its portrait, always waits until you come */
-@media screen{.page:not(.laid) article>:nth-child(n+9),article~*{content-visibility:auto;contain-intrinsic-size:auto 150px}}
+   No longer than that, and never without scripts: until then a screen reader cannot list the links in there,
+   and a note number cannot find its note */
+@media screen{:root[data-theme] .page:not(.laid) :is(article>:nth-child(n+9),article~*){content-visibility:auto;contain-intrinsic-size:auto 150px}
+article~*{contain:content}}
+/* the portrait at the end is fetched as you come to it (leaf.js) */
+.laid .essay-nav:not(.near) a:last-child::before{background-image:none}
 /* Nim's fists close over the edge he holds, 93.5% down the portrait */
 .back-link{display:none;margin-top:12px;padding:10px 0;font:17px/24px var(--text);text-transform:none;color:var(--muted)}
 .top{display:flex;flex-direction:column;margin-bottom:28px}
@@ -23,6 +27,7 @@ article>p + p::before{content:"";display:inline-block;width:18px;height:22px;mar
 article>p + p:nth-of-type(odd)::before{background:var(--rubric-fill)}
 /* a section's letter drops into two lines without a float, which would cut it from its word: it is lowered in its own line,
    and a clear space the width of a capital keeps the second line off it */
+article>h2 + p:not(:first-of-type,.plain){min-height:calc(2*var(--lh))}
 article>h2 + p:not(:first-of-type,.plain)::before{content:"";float:left;width:62px;height:calc(2*var(--lh))}
 article>h2 + p:not(:first-of-type,.plain)::first-letter{float:none;margin:0 6px 0 -62px;padding:0;font:84px/0 var(--black);vertical-align:calc(2px - var(--lh));color:var(--lapis)}
 article>p:first-of-type{position:relative}
