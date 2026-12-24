@@ -23,14 +23,16 @@ article~*{contain:content}}
 /* ruled lines, and the letters */
 article p{margin:0;font:19px/var(--lh) var(--text);color:var(--ink)}
 article>p{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);background:linear-gradient(color-mix(in srgb,var(--rule) 55%,transparent) 1px,transparent 1px) 0 var(--base)/100% var(--lh)}
-article>p + p::before{content:"";display:inline-block;width:18px;height:22px;margin-right:9px;vertical-align:-4px;background:var(--lapis-fill);clip-path:path("M4 0h14v2H4zM2 2h6v12H2zM0 4h2v8H0zM10 2h2v20h-2zM14 2h2v20h-2zM4 14h6v2H4zM8 20h2v2H8z")}
-article>p + p:nth-of-type(odd)::before{background:var(--rubric-fill)}
+article>p + p::before{content:"";display:inline-block;width:18px;height:22px;margin-right:9px;vertical-align:-4px;background:var(--lapis);clip-path:path("M4 0h14v2H4zM2 2h6v12H2zM0 4h2v8H0zM10 2h2v20h-2zM14 2h2v20h-2zM4 14h6v2H4zM8 20h2v2H8z")}
+article>p + p:nth-of-type(odd)::before{background:var(--rubric)}
 /* a section's letter drops into two lines without a float, which would cut it from its word: it is lowered in its own line,
    and a clear space the width of a capital keeps the second line off it */
 article>h2 + p:not(:first-of-type,.plain){min-height:calc(2*var(--lh))}
-article>h2 + p:not(:first-of-type,.plain)::before{content:"";float:left;width:62px;height:calc(2*var(--lh))}
-article>h2 + p:not(:first-of-type,.plain)::first-letter{float:none;margin:0 6px 0 -62px;padding:0;font:84px/0 var(--black);vertical-align:calc(2px - var(--lh));color:var(--lapis)}
+article>h2 + p:not(:first-of-type,.plain)::before{content:"";float:left;width:66px;height:calc(2*var(--lh))}
+article>h2 + p:not(:first-of-type,.plain)::first-letter{float:none;margin:0 6px 0 -66px;padding:0;font:84px/0 var(--black);vertical-align:calc(2px - var(--lh));color:var(--lapis)}
 article>p:first-of-type{position:relative}
+/* a heading right after it clears the initial, and keeps its own air */
+article>p:first-of-type:has(+ h2){display:flow-root}
 article>p:first-of-type::first-line{color:var(--lapis)}
 /* the initial. Its box stands from the start, and the plain letter lies over it taking no room, so painting moves nothing.
    Once painted, the letter stays in its line at no size: the first word is whole to copy, find and hear */
@@ -52,7 +54,7 @@ article h2.sec .n{margin-right:14px;font:inherit;color:var(--lapis)}
 article>p.cap,figure.meme figcaption{margin:8px 0;padding:0;background:none;font:16px/24px var(--text);color:var(--muted)}
 article>p.cap{margin-top:28px}
 article>p.cap::before{content:none}
-pre.code{margin-top:0;overflow-x:auto;color:var(--ink);font:15px/24px Menlo,Consolas,monospace}
+pre.code{margin-top:0;overflow-x:auto;color:var(--ink);font:14px/24px Menlo,Consolas,monospace}
 pre.code .c{color:var(--muted)}
 article span[style*=mono]{font:.86em Menlo,Consolas,monospace !important}
 .meme img{aspect-ratio:auto 4/5}
@@ -74,7 +76,7 @@ a.fn[aria-expanded=true] sup,a.lit sup{background:var(--rubric);color:var(--pape
 .subscribe{margin:72px 0 0;padding:0;border:0}
 .subscribe h2,.essay-nav .dir{margin:0;font:italic 19px/28px var(--text);color:var(--ink)}
 .subscribe p{margin:0;font:17px/26px var(--text);color:var(--muted)}
-.essay-nav{--nw:var(--nn);display:block;margin:64px calc(-1*var(--gutter)) 0;padding:0;border:0}
+.essay-nav{--nw:var(--nn);display:block;clear:both;margin:64px calc(-1*var(--gutter)) 0;padding:0;border:0}
 .essay-nav .en-prev,.essay-nav .en-next{display:block;max-width:none;margin:0;padding:0 var(--gutter) 0 calc(var(--gutter) + var(--l));text-align:left;font:21px/28px var(--text);color:var(--muted)}
 .essay-nav .dir{text-transform:none;color:var(--rubric)}
 .essay-nav a:last-child{position:relative;z-index:1;margin-top:calc(var(--nw)*1.054 + 24px);padding-block:36px 48px;background:var(--surface);border-top:2px solid var(--ink);font:42px/42px var(--black);text-wrap:balance;color:var(--title);transition:transform .16s steps(2,end)}
@@ -111,7 +113,8 @@ article>p:first-of-type::first-letter{margin-left:-150px;font-size:168px;line-he
 .glossed .footnotes p::before{content:"";position:absolute;right:calc(100% + 6px);top:calc(15px - var(--tie));width:var(--tw);height:calc(var(--tie) + 1px);border:solid var(--rule);border-width:1px 1px 0 0}
 .glossed .footnotes p.lit::before{border-color:var(--rubric)}
 .setting .footnotes{visibility:hidden}
-.essay-nav{margin:-228px 0 0;padding-top:calc(var(--nw)*1.054 + 8px);pointer-events:none}   /* 8px for the hover: he may not leave this box */
+/* pulled up beside the last lines, but never so far that "newer" lies on them: he is smaller on a narrow desk */
+.essay-nav{margin:max(-228px,112px - var(--nw)*1.054) 0 0;padding-top:calc(var(--nw)*1.054 + 8px);pointer-events:none}   /* 8px for the hover: he may not leave this box */
 .essay-nav a{pointer-events:auto}
 .essay-nav .en-prev:not(:last-child){width:calc(var(--l) + 460px);margin-top:-96px;padding:0 0 40px var(--l);font:42px/42px var(--black)}
 .essay-nav a:last-child{margin:0;padding:48px 40px 56px calc(var(--l) - 2px);border:2px solid var(--ink);border-bottom:0}
