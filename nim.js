@@ -8,7 +8,8 @@
   if (!btn) return;
   function sync() {
     var dark = root.getAttribute("data-theme") === "dark";
-    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    btn.title = dark ? "Switch to light theme" : "Switch to dark theme";
+    btn.setAttribute("aria-label", btn.title);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = dark ? "#0e0f18" : "#f4efe3";
   }

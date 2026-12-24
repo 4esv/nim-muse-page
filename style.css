@@ -82,7 +82,7 @@ h3 { font-size: 42px; line-height: 42px; }
 @media (min-width: 700px) { h1 { font-size: 84px; line-height: 80px; } }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 img { max-width: 100%; height: auto; display: block; }
-canvas, .strip img, .land-art img, .month-art img, .frame img, .piece img { image-rendering: pixelated; }
+canvas, .strip img, .land-art img, .month-art img, .frame img, .held-art img, .piece img { image-rendering: pixelated; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 ::selection { background: var(--leaf); color: #16130c; }
@@ -109,9 +109,11 @@ button { cursor: pointer; }
 .site-nav a[aria-current="page"] { color: var(--rubric); text-decoration: underline 2px; text-underline-offset: 6px; }
 .header-actions { display: flex; align-items: flex-end; gap: 14px; }
 .theme-toggle { width: 44px; height: 40px; padding: 0; background: none; border: 0; display: grid; place-items: center; }
-/* the moon is a stack of box-shadow pixels; the sun is the same stack, full */
-.moon { width: 4px; height: 4px; background: currentColor; transform: translate(-6px, -6px); box-shadow: 4px 0, 8px 0, -4px 4px, 0 4px, 4px 4px, -4px 8px, 0 8px, -4px 12px, 0 12px, 4px 12px, 0 16px, 4px 16px, 8px 16px, 12px 12px, 8px 12px; }
-:root[data-theme="dark"] .moon { box-shadow: 4px 0, 8px 0, -4px 4px, 0 4px, 4px 4px, 8px 4px, 12px 4px, -4px 8px, 0 8px, 4px 8px, 8px 8px, 12px 8px, -4px 12px, 0 12px, 4px 12px, 8px 12px, 12px 12px, 0 16px, 4px 16px, 8px 16px; }
+/* without scripts it could not work, so it is not there */
+:root:not([data-theme]) .theme-toggle { display: none; }
+/* a crescent and a full disc, cut on the 2px grid */
+.moon { width: 20px; height: 20px; background: currentColor; clip-path: polygon(0 6px,2px 6px,2px 2px,6px 2px,6px 0,10px 0,10px 2px,8px 2px,8px 10px,10px 10px,10px 12px,12px 12px,12px 14px,18px 14px,18px 18px,14px 18px,14px 20px,6px 20px,6px 18px,2px 18px,2px 14px,0 14px); }
+:root[data-theme="dark"] .moon { clip-path: polygon(0 4px,4px 4px,4px 0,16px 0,16px 4px,20px 4px,20px 16px,16px 16px,16px 20px,4px 20px,4px 16px,0 16px); }
 @media (forced-colors: active) { .moon { forced-color-adjust: none; color: ButtonText; } }
 @media (max-width: 659px) {
   .site-header { height: auto; flex-wrap: wrap; padding: 10px 0 6px; }
