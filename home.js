@@ -6,7 +6,7 @@
   function one(q) { return document.querySelector(q); }
 
   /* the painting */
-  var strip = one(".strip"), nim = one(".open-nim"), haul = one(".haul"), plates = [].slice.call(strip.children), rest, pulling, last = 0;
+  var strip = one(".strip"), nim = one(".open-nim"), haul = one(".haul"), plates = [].slice.call(strip.children), rest, pulling, aim = null, last = 0;
   // the landscape under the left gutter
   function at() {
     var x = strip.scrollLeft + 2, i = plates.length - 1;
@@ -15,18 +15,24 @@
   }
   // a phone sees a third of a landscape at once, so it starts past the seam
   function start(i) { return plates[i].offsetLeft + (strip.clientWidth < 700 ? 96 : 0); }
-  function stop() { clearInterval(pulling); strip.style.scrollSnapType = ""; }
+  function stop() { clearInterval(pulling); strip.style.scrollSnapType = ""; aim = null; }
   // hand over hand: eight pulls to a landscape
   function go(i) {
-    var from = strip.scrollLeft, n = 0;
-    var to = Math.min(start(Math.max(0, Math.min(plates.length - 1, i))), strip.scrollWidth - strip.clientWidth);
+    i = Math.max(0, Math.min(plates.length - 1, i));
+    var from = strip.scrollLeft, n = 0, to = Math.min(start(i), strip.scrollWidth - strip.clientWidth);
     stop();
+    aim = i;
     strip.style.scrollSnapType = "none";         // resting places would catch it halfway
     pulling = setInterval(function () {
       n = calm.matches ? 8 : n + 1;
       strip.scrollLeft = n === 8 ? to : Math.round((from + (to - from) * n / 8) / 8) * 8;
       if (n === 8) stop();
     }, calm.matches ? 0 : 70);
+  }
+  // one landscape on or back, counted from where he is already pulling to
+  function step(on) {
+    var i = aim === null ? at() : aim;
+    go(on ? i + 1 : aim === null && strip.scrollLeft > start(i) + 4 ? i : i - 1);
   }
   function ends() {
     haul.children[0].setAttribute("aria-disabled", strip.scrollLeft < start(0) + 4);
@@ -35,7 +41,12 @@
   haul.hidden = false;
   haul.addEventListener("click", function (e) {
     var b = e.target.closest("button");
-    if (b) go(b.dataset.by > 0 ? at() + 1 : strip.scrollLeft > start(at()) + 4 ? at() : at() - 1);
+    if (b) step(b.dataset.by > 0);
+  });
+  strip.addEventListener("keydown", function (e) {
+    if (e.target !== strip || e.altKey || e.ctrlKey || e.metaKey || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    e.preventDefault();
+    step(e.key === "ArrowRight");
   });
   strip.addEventListener("scroll", function () {
     if (Math.abs(strip.scrollLeft - last) > 47) {

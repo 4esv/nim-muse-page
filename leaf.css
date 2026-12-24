@@ -56,6 +56,7 @@ a.fn[href^="#fn"]{position:relative;color:var(--rubric);text-decoration:none}
 a.fn sup{padding:0 2px;font:600 15px/0 var(--text);font-variant-numeric:lining-nums}
 a.fn[href^="#fn"]::after{content:"";position:absolute;inset:-14px -16px}
 .fn,.footnotes p{scroll-margin-block:40vh}
+.glossed :is(.fn,.footnotes p){scroll-margin-block:24px}   /* side by side, nothing needs to move */
 .footnotes{clear:both;margin:72px 0 0;padding:24px 0 0;border-top:2px solid var(--line)}
 .footnotes p,.note{font:17px/25px var(--text);color:var(--muted);overflow-wrap:anywhere}
 .footnotes p{margin:0 0 16px}

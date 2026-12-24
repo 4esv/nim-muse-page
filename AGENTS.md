@@ -243,7 +243,9 @@ The cron does this (see The weekly ritual). By hand:
    nearest neighbour. The pages use it when it is there because it is
    lighter. Without it they use the full art and look the same.
    The look (`plate.css`) is stamped into the piece between
-   `<!-- PLATE -->` markers. A picture whose subject is not in the
+   `<!-- PLATE -->` markers, and its ending, Nim holding up the week
+   before, between `<!-- PLATE-END -->` markers. An old ending copied
+   along with last week's file is replaced. A picture whose subject is not in the
    middle gets a line in `LOOK` in `grow.py`; optional.
 4. If an experiment shares the subject, link both ways.
 5. `bash scripts/check.sh`. Commit. `git pull --rebase`. Push to `main`.

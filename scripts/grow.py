@@ -299,9 +299,13 @@ def said_date(raw, first_commit):
         return first_commit
 
 
+PLATE_END = re.compile(r"<!-- PLATE-END -->.*?<!-- /PLATE-END -->\n", re.S)
+
+
 def load_piece(fname):
     rel = "pieces/" + fname
-    raw = read(os.path.join(ROOT, rel))
+    # a copied file carries the last one's ending, and that has a picture too
+    raw = PLATE_END.sub("", read(os.path.join(ROOT, rel)))
     head = Head(raw)
     title = re.sub(r"\s+-\s+nim$", "", head.title or "", flags=re.I).strip() or fname
     desc = head.meta.get("description", "")
@@ -693,6 +697,30 @@ def landscape(p, first):
          p["name"], esc(p["card_title"]), "\n        ".join(voice))
 
 
+def plate_end(p, by_week):
+    """The end of a weekly piece: Nim holds up the week before it, and the week
+    after it is a quiet link above. The oldest piece holds the week after it.
+
+    >>> c, b, a = ({"name": n + ".html", "card_title": n, "art": ""} for n in "cba")
+    >>> [re.findall(r'href="(.)[^;]*; ?(\\w*)', plate_end(x, [c, b, a])) for x in (c, b, a)]
+    [[('b', '')], [('c', 'newer'), ('a', '')], [('b', 'newer')]]
+    >>> plate_end(c, [c])
+    ''
+    """
+    i = by_week.index(p)
+    links = [("en-prev", "&larr; newer", q) for q in by_week[:i][-1:]] + [("en-next", "older &rarr;", q) for q in by_week[i + 1:i + 2]]
+    if not links:
+        return ""
+    rows = ['  <a class="%s" href="%s"><span class="held-words"><span class="dir">%s</span><span class="held-title">%s</span></span>%%s</a>\n'
+            % (side, q["name"], label, esc(q["card_title"]).replace("%", "%%")) for side, label, q in links]
+    q = links[-1][2]
+    # NOTE: the link already says the title, so Nim and the painting are hidden from a screen reader.
+    held = ('\n    <span class="held" aria-hidden="true"><img class="holder" src="../art/nim-cut.webp" width="568" height="640" alt="Nim" loading="lazy" decoding="async">'
+            '<span class="held-art" style="%s">%s</span></span>' % (crop(q), art_img("../", q))) if q["art"] else ""
+    return ('<!-- PLATE-END -->\n<nav class="piece-nav" aria-label="more landscapes">\n%s</nav>\n<!-- /PLATE-END -->\n'
+            % "".join(r % (held if r is rows[-1] else "") for r in rows))
+
+
 # ---------- essays, by month ----------
 
 def deck_parts(desc):
@@ -733,7 +761,7 @@ def writing_row(e, arts=(), again=False):
     return (
         '        <li class="writing-row%s%s" %s>\n'
         '          %s\n'
-        '          <div class="entry"><h3><a href="%s">%s</a></h3>%s</div>\n'
+        '          <div class="entry"><h3><a href="%s"><span>%s</span></a></h3>%s</div>\n'
         '          <p class="deck">%s%s</p>\n'
         '          <span class="writing-min">%d min</span>\n'
         '        </li>'
@@ -754,7 +782,8 @@ def art_size(p):
 def essay_months(essays, pieces):
     """The essays as the calendar of a book of hours: an index, then one
     section a month, newest first, one line a day. A day without an essay
-    keeps its line. The newest essay is written large, above the picture.
+    keeps its line. The newest essay is written large, straight under the name
+    of its month; the vine keeps it apart from the landscape that follows.
 
     >>> e = dict(date="2027-01-01", ftitle="a", fdesc="b", name="a.html", minutes=1)
     >>> [essay_months([e] * n, []).count(" again") for n in (1, 2, 3)]
@@ -787,7 +816,7 @@ def essay_months(essays, pieces):
                 rows.append(writing_row(e, arts if i == 0 and date != newest else [], i > (1 if date == newest else 0)))
                 n += 1
         arts = [p for p in pieces if p["said"][:7] == ym and p["art_px"]]
-        picture = verse = top = ""
+        picture = verse = ""
         if arts:
             p = arts[0]
             picture = '      <a class="month-art" href="../%s" tabindex="-1" aria-hidden="true"><img src="../%s"%s alt="%s"%s></a>\n' % (
@@ -795,16 +824,18 @@ def essay_months(essays, pieces):
                 "" if ym == months[0] else ' loading="lazy" decoding="async"')
             verse = '      <p class="verse"><a href="../%s">%s</a>%s</p>\n' % (
                 p["url"], esc(p["card_title"]), "".join("<span>%s</span>" % esc(h) for h in p["haiku"]))
-        if ym == months[0]:
-            top = '      <ol class="days newest">\n%s\n      </ol>\n' % rows.pop(0)
         name = first.strftime("%B")
+        vine = '      <canvas class="ivy" aria-hidden="true"></canvas>\n'
+        head = '      <h2 id="h-%s">%s <span>%d</span></h2>\n' % (ym, name, first.year)
+        if ym == months[0]:
+            head += '      <ol class="days newest">\n%s\n      </ol>\n' % rows.pop(0) + vine
+        else:
+            head = vine + head
         # shortcut: names without years, ambiguous past twelve months of essays
         tabs.append('<li><a href="#m-%s">%s<span>%s</span></a></li>' % (ym, name[:3], name[3:]))
         out.append(
-            '    <section class="month" id="m-%s" aria-labelledby="h-%s" data-gold="%d" data-blue="%d">\n'
-            '      <canvas class="ivy" aria-hidden="true"></canvas>\n'
-            '      <h2 id="h-%s">%s <span>%d</span></h2>\n%s%s%s%s'
-            '    </section>' % (ym, ym, n, len(arts), ym, name, first.year, verse, top, picture,
+            '    <section class="month" id="m-%s" aria-labelledby="h-%s" data-gold="%d" data-blue="%d">\n%s%s%s%s'
+            '    </section>' % (ym, ym, n, len(arts), head, verse, picture,
                                 '      <ol class="days">\n%s\n      </ol>\n' % "\n".join(rows) if rows else ""))
     return ('    <nav class="month-index" aria-label="Months"><ul>%s</ul></nav>\n' % "".join(tabs)) + "\n".join(out)
 
@@ -1051,6 +1082,11 @@ def main(argv):
                         '<script src="../alive.js" defer fetchpriority="low"></script>\n'
                         '<script src="../landscapes.js" defer fetchpriority="low"></script>\n'
                         '<!-- /PLATE -->\n</head>') % crop(p), 1)
+                    # NOTE: Nim's own chips go below the sources, then the week before is held up.
+                    chips = re.search(r'\s*(<p class="more">.*?</p>)(.*?)\s*</article>', new, re.S)
+                    if chips:
+                        new = new[:chips.start()] + chips[2] + "\n    " + chips[1] + "\n  </article>" + new[chips.end():]
+                    new = PLATE_END.sub("", new).replace("</main>", plate_end(p, by_week) + "</main>", 1)
             new = finish(new, prefix)
             if new == old:
                 continue

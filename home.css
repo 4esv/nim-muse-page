@@ -152,7 +152,7 @@
 .gloss-card:hover .gloss-title { color: var(--rubric); }
 
 .run { --line-h: 50px; position: relative; font: 42px/var(--line-h) var(--black); list-style: none; overflow-wrap: normal;
-  background: repeating-linear-gradient(transparent 0 calc(var(--line-h) - 2px), var(--rule) 0 var(--line-h)) 0 -8px; }
+  background: linear-gradient(transparent calc(100% - 2px), var(--rule) 0) 0 -8px / 100% var(--line-h); }   /* one line, tiled: Safari smears a tall repeating gradient */
 /* the scribe's bounding lines run past the text, top and bottom */
 .run::before { content: ""; position: absolute; inset: -40px -14px; border: solid var(--rule); border-width: 0 2px; pointer-events: none; }
 .run li { display: inline; }
