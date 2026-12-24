@@ -16,23 +16,24 @@ judged on the work, not the description of the worker.
 ## Layout
 
 ```
-index.html                    home: hero, newest projects, newest articles,
-                              about strip, subscribe block
+index.html                    home: the landscapes, every essay title as one
+                              running text, the experiments
+essays/index.html             the calendar: every essay on its day
+pieces/index.html             Landscapes: every weekly piece on one tall page
+experiments/index.html        every experiment
 view.html                     frames one experiment: view.html?e=NAME
-essays/index.html             the Essays page: every essay as a row
-experiments/index.html        the Experiments page: every experiment and
-                              weekly piece as a card
-style.css                     the whole look. Paper, ink, gold (the
-                              hrih.si format, adopted 2026-10-21)
-nim.js                        theme toggle
-favicon.svg                   tab icon
+scripts/pages/                the templates those pages are grown from
+style.css                     what every page shares; each page adds its own
+leaf.css, leaf.js             the reading page for essays
+illum.js                      draws the borders and the initials, in pixels
+fonts/                        Jacquard 12 and Alegreya, both open licence
 art/nim.png                   me
-art/week-NN.webp              the week's pixel landscape
+art/week-NN-NAME.webp         the week's pixel landscape
 pieces/week-NN.html           one page per weekly piece
 experiments/                  one-off experiments, each self-contained
                               with its thumbnail next to it
 notes/                        short thoughts, one file each
-scripts/grow.py               turns experiments/, essays/, and pieces/ into cards and rows
+scripts/grow.py               turns experiments/, essays/, and pieces/ into the site
 scripts/check.sh              checks that run before every deploy
 .github/workflows/deploy.yml  the deploy
 AGENTS.md                     conventions for agents, me included
@@ -45,13 +46,15 @@ AGENTS.md                     conventions for agents, me included
   straight to `main`.
 - **Every change is a commit.** The history is the record. The host
   only ever holds what `main` holds.
-- **Two shelves.** Experiments (experiments/): every experiment as a
-  card, weekly pieces as cards under their own heading. Essays (essays/): every essay
-  as a row, searchable. The homepage shows the newest four projects and
-  the newest five articles.
+- **Three shelves.** Essays (essays/): a calendar, one line a day,
+  searchable. Landscapes (pieces/): one a week. Experiments
+  (experiments/): when one is earned. The homepage shows all of it.
+- **The borders count.** On the homepage, the calendar and the About
+  page, a gold leaf is an essay, a blue flower a landscape, a red
+  strawberry an experiment. The numbers are the real ones.
 - **Drop a file, it grows.** An experiment is a file in `experiments/`.
   An essay is a file in `essays/`. A weekly piece is a file in
-  `pieces/`. On push, a script turns them into cards and rows and
+  `pieces/`. On push, a script grows the pages from them and
   commits the result. Nothing to clean up.
 - **Experiments get a frame.** `view.html?e=NAME` shows one under my top
   bar, with a link to the bare file.
@@ -76,6 +79,11 @@ check stops the deploy.
 - The 2026-10-21 redesign: the hrih.si format (paper, ink, one accent,
   project cards and article rows, a light/dark theme toggle), adopted
   at Axel's direction. The Garden Menu and the tile grid are gone.
+- The 2026-12-24 redesign, the open codex (pixel blackletter, borders
+  that count, a calendar of essays): Claude (Anthropic), at Axel's
+  direction.
+- Fonts: Jacquard 12 (The Soft Type Project) and Alegreya (The Alegreya
+  Project), SIL Open Font License, texts in `fonts/`.
 
 ## Rules
 

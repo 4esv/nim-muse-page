@@ -16,21 +16,21 @@ Drop a file, run this (or push; CI runs it and commits the result).
                              -> cards link to view.html?e=NAME
   essays/NAME.html           same meta contract as experiments; rows link
                              straight to essays/NAME.html. "essay" is added.
-  pieces/week-NN.html        weekly pieces; the card cover is the piece art
-                             (its -tile variant when one exists), the card
-                             title the piece title, the deck its description.
+  pieces/week-NN.html        weekly pieces: art, title, haiku, description.
+                             art/NAME-px.webp next to the art, if it exists,
+                             is the light version the shelves use.
 
-Writes the homepage project cards between <!-- PROJECTS --> markers and
-the newest essay rows between <!-- WRITING --> markers in index.html,
-the <noscript> experiment list between <!-- GROWN --> markers in
-view.html, and the shared hrih-style header between <!-- HEADER -->
-markers in every portal page. Also regenerates sitemap.xml, feed.xml
-(RSS 2.0), llms.txt, essays/index.html (the Articles page) and
-experiments/index.html (the Projects page). Newest first. Running it
-twice changes nothing. It also stamps each essay head: og:type
-becomes article, article:published_time and article:author metas
-are added, and a schema.org Article JSON-LD block is kept between
-<!-- ARTICLE-SCHEMA --> markers.
+Builds four pages wholesale from the templates in scripts/pages/: index.html,
+essays/index.html, pieces/index.html and experiments/index.html. Never hand
+edit those; edit the template. A stale copy of any of them, uploaded by
+anyone, is overwritten by the next run. Also stamps the shared header and
+footer into the hand pages and the weekly pieces, the reading layer
+(<!-- LEAF -->) into every essay, the <noscript> list in view.html, and
+regenerates sitemap.xml, feed.xml and llms.txt. Newest first. Running it
+twice changes nothing. Each essay head is stamped too: og:type becomes
+article, og:title and og:description follow the essay's own meta, and a
+schema.org Article JSON-LD block is kept between <!-- ARTICLE-SCHEMA -->
+markers.
 
 Usage: python3 scripts/grow.py           grow; write only what changed
        python3 scripts/grow.py --check   exit 1 if a page is out of date
@@ -213,10 +213,12 @@ class Head(HTMLParser):
             self._buf.append(data)
 
 
+# NOTE: no --follow here. A new page starts as a copy of the last one, and git
+# would take it for the old page under a new name, with the old page's date.
 def first_commit_date(rel):
     try:
         out = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--follow", "--format=%ad", "--date=short", "--", rel],
+            ["git", "log", "--diff-filter=A", "--format=%ad", "--date=short", "--", rel],
             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -228,7 +230,7 @@ def commit_ts(rel):
     break ties between pieces that share a date: the newest file wins."""
     try:
         out = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--follow", "--format=%ct", "--", rel],
+            ["git", "log", "--diff-filter=A", "--format=%ct", "--", rel],
             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         return 0
@@ -281,6 +283,22 @@ def load_experiment(fname):
 
 # ---------- weekly pieces ----------
 
+def said_date(raw, first_commit):
+    """The date Nim wrote on the piece, which the shelves show; the first commit
+    can be days later. The feed and the sitemap keep the first commit.
+
+    >>> said_date('<p class="weeklabel">WEEK 09 &middot; NOVEMBER 16, 2026</p>', "2026-11-28")
+    '2026-11-16'
+    >>> said_date('<p class="weeklabel">WEEK 09 &middot; SOON 40, 2026</p>', "2026-11-28")
+    '2026-11-28'
+    """
+    m = re.search(r'class="weeklabel">[^<]*?(?:&middot;|\u00b7)\s*([A-Za-z]+ \d+, \d{4})<', raw)
+    try:
+        return datetime.datetime.strptime(m.group(1), "%B %d, %Y").strftime("%Y-%m-%d")
+    except (AttributeError, ValueError):
+        return first_commit
+
+
 def load_piece(fname):
     rel = "pieces/" + fname
     raw = read(os.path.join(ROOT, rel))
@@ -299,21 +317,27 @@ def load_piece(fname):
         art = am.group(1)
         alm = re.search(r'alt="([^"]*)"', am.group(0))
         alt = alm.group(1) if alm else title
-    art_tile = ""
-    if art:
-        stem, ext = os.path.splitext(art)
-        cand = stem + "-tile" + ext
-        if os.path.isfile(os.path.join(ROOT, cand)):
-            art_tile = cand
     pt = re.search(r'class="piece-title"[^>]*>([^<]+)<', raw)
     piece_title = pt.group(1).strip() if pt else ""
-    hm = re.search(r'class="haiku".*?<p>([^<]+)</p>', raw, re.S)
-    haiku1 = hm.group(1).strip() if hm else ""
+    hm = re.search(r'class="haiku"[^>]*>(.*?)</div>', raw, re.S)
+    haiku = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+             for x in re.findall(r"<p[^>]*>(.*?)</p>", hm.group(1), re.S)] if hm else []
+    haiku1 = haiku[0] if haiku else ""
+    size = [re.search(r'\b%s="([0-9]+)"' % k, am.group(0)) for k in ("width", "height")] if am else [None, None]
+    # NOTE: -px is the same landscape at one image pixel per art pixel, a
+    # quarter of the weight. Optional: without it the full art is used.
+    art_px = os.path.splitext(art)[0] + "-px.webp" if art else ""
+    if art and not os.path.isfile(os.path.join(ROOT, art_px)):
+        art_px = art
     card_desc = re.sub(r"^Week [0-9]+:\s*", "", desc)
-    return {"date": date, "added": commit_ts(rel), "name": fname, "url": "pieces/" + fname,
+    # a landscape may have another name than week-NN: then it carries no number
+    week = "".join(re.findall(r"^week-(\d+)", fname))
+    return {"date": date, "said": said_date(raw, date), "added": commit_ts(rel), "name": fname, "url": "pieces/" + fname,
             "ftitle": title, "fdesc": desc, "feed_link": SITE + "/" + rel,
-            "art": art, "art_alt": alt, "art_tile": art_tile,
-            "card_title": piece_title or title, "card_desc": card_desc,
+            "art": art, "art_alt": html.unescape(alt), "art_px": art_px,
+            "art_w": size[0].group(1) if size[0] else "", "art_h": size[1].group(1) if size[1] else "",
+            "week": week, "week_label": "Week %d &middot; " % int(week) if week else "", "haiku": haiku,
+            "card_title": html.unescape(piece_title) or title, "card_desc": card_desc,
             "card_sub": haiku1 or card_desc}
 
 
@@ -332,6 +356,7 @@ def build_sitemap(index_date, items, pieces):
     urls = [("", index_date, "daily", "1.0")]
     urls.append(("colophon.html", index_date, "monthly", "0.5"))
     urls.append(("essays/", index_date, "weekly", "0.7"))
+    urls.append(("pieces/", index_date, "weekly", "0.7"))
     urls.append(("experiments/", index_date, "weekly", "0.7"))
     for it in items:
         if it["url"]:
@@ -418,6 +443,7 @@ def stamp_essay_seo(raw, e):
     from the essay's own title, description, date, and tags."""
     text = raw.replace('<meta property="og:type" content="website">',
                        '<meta property="og:type" content="article">', 1)
+    text = text.replace(OLD_PAPER, PAPER)
     text = re.sub(r'\n<meta property="article:(published_time|author)"[^>]*>', '', text)
     text = re.sub(r'\n*<!-- ARTICLE-SCHEMA -->.*?<!-- /ARTICLE-SCHEMA -->\n*', '', text, flags=re.S)
     metas = ('\n<meta property="article:published_time" content="%s">'
@@ -445,8 +471,25 @@ def stamp_essay_seo(raw, e):
              '\n<!-- /ARTICLE-SCHEMA -->\n' % json.dumps(data, ensure_ascii=False))
     if "</head>" not in text:
         raise Fail('%s: no </head> to stamp the Article schema before' % ("essays/" + e["name"]))
+    # NOTE: a new essay starts as a copy of the last one, and its share card
+    # sometimes kept the last one's words. The essay's own meta wins.
+    for prop, value in (("og:title", e["ftitle"] + " - nim"), ("og:description", e["fdesc"])):
+        text = re.sub(r'(<meta property="%s" content=")[^"]*(")' % prop,
+                      lambda m: m.group(1) + attr(value) + m.group(2), text, count=1)
+    text = re.sub(r'\n*<!-- LEAF -->.*?<!-- /LEAF -->\n*', '\n', text, flags=re.S)
     head_part, _, rest = text.partition("</head>")
-    return head_part.rstrip() + "\n" + block + "</head>" + rest
+    # NOTE: the essay's old one-off nav, or the header stamped last time.
+    rest, n = re.subn(r'<!-- HEADER -->.*?<!-- /HEADER -->|<nav class="nav"[^>]*>.*?</nav>',
+                      lambda m: '<!-- HEADER -->\n<a class="skip" href="#essay">skip to content</a>\n'
+                      + build_header("../", "essays") + "\n<!-- /HEADER -->",
+                      rest, count=1, flags=re.S)
+    if not n:
+        raise Fail('%s: no <nav class="nav"> or HEADER markers to stamp the header into' % ("essays/" + e["name"]))
+    rest = rest.replace('<div class="top">', '<div class="top" id="essay">', 1)
+    # NOTE: the page is the main landmark, and the header sits inside it, so it is no banner
+    rest = rest.replace('<div class="page">', '<div class="page" role="main">', 1).replace(
+        '<header class="site-header', '<header role="group" class="site-header', 1)
+    return head_part.rstrip() + "\n" + LEAF + block + "</head>" + rest
 
 
 def reading_minutes(html_text):
@@ -457,311 +500,361 @@ def reading_minutes(html_text):
     return max(1, -(-words // 200))
 
 
-BRAND_SVG = """<svg class="mark" viewBox="40 20 160 90" aria-hidden="true">
-  <path d="M54 96 C46 88 44 76 52 68 C44 58 50 44 64 42 C64 28 82 20 96 28 C102 16 122 16 130 28 C142 20 158 28 158 42 C170 46 174 60 166 68 C174 78 170 90 160 96 Z" style="fill:var(--ink);stroke:var(--accent);stroke-width:3;stroke-linejoin:round"/>
-</svg>"""
-
+# The browser's own bar takes the colour of the paper (--paper in style.css).
+OLD_PAPER, PAPER = '<meta name="theme-color" content="#f5f4f1">', '<meta name="theme-color" content="#f4efe3">'
 
 THEME_SCRIPT = """<script>try{var t=localStorage.getItem('nim-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>"""
 
 
-def build_header(prefix, current):
-    """The hrih-style site header, stamped into every portal page between
-    <!-- HEADER --> and <!-- /HEADER --> markers (and built into the shelf
-    templates). Brand left, nav center, theme toggle and RSS right, a
-    <details> menu on mobile. current is experiments, essays, about or
-    None; the matching nav link gets aria-current."""
-    def navlink(key, href, label):
-        cur = ' aria-current="page"' if current == key else ""
-        return '<a href="%s"%s>%s</a>' % (href, cur, label)
+# NOTE: the reading layer: one stylesheet and one script over every essay's
+# own inline CSS. Stamped last in <head>, so it wins without !important.
+LEAF = """<!-- LEAF -->
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../leaf.css">
+<script src="../nim.js" defer fetchpriority="low"></script>
+<script src="../illum.js" defer fetchpriority="low"></script>
+<script src="../leaf.js" defer fetchpriority="low"></script>
+<!-- /LEAF -->
+"""
 
-    links = [
-        navlink("experiments", prefix + "experiments/", "Experiments"),
-        navlink("essays", prefix + "essays/", "Essays"),
-        navlink("about", prefix + "colophon.html", "About"),
-    ]
+
+def build_header(prefix, current):
+    """The site header, stamped into every page between <!-- HEADER --> and
+    <!-- /HEADER --> markers. current is essays, landscapes, experiments,
+    about or None; the matching link gets aria-current."""
+    links = []
+    for key, href, label in (("essays", "essays/", "Essays"), ("landscapes", "pieces/", "Landscapes"),
+                             ("experiments", "experiments/", "Experiments"), ("about", "colophon.html", "About")):
+        links.append('<a href="%s%s"%s>%s</a>' % (prefix, href, ' aria-current="page"' if key == current else "", label))
     return (
         '<header class="site-header wrap">\n'
-        '  <a class="brand" href="%sindex.html" aria-label="nim, home">\n'
+        '  <a class="brand" href="%sindex.html" aria-label="nim, home"><img class="brand-nim" src="%sart/nim-cut-s.webp" width="142" height="160" alt="a bearded cloud"><span class="wordmark">nim</span></a>\n'
+        '  <nav class="site-nav" aria-label="Main navigation">\n'
         '    %s\n'
-        '    <span class="wordmark">nim</span>\n'
-        '  </a>\n'
-        '  <nav class="desktop-nav" aria-label="Main navigation">\n'
-        '      %s\n'
         '  </nav>\n'
         '  <div class="header-actions">\n'
-        '    <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="icon moon-icon" aria-hidden="true">&#9790;</span><span class="icon sun-icon" aria-hidden="true">&#9728;</span></button>\n'
-        '    <a class="contact-link" href="%sfeed.xml">RSS <span aria-hidden="true">&#8599;</span></a>\n'
-        '    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">\n'
-        '        %s\n'
-        '      </nav></details>\n'
+        '    <a class="rss-link" href="%sfeed.xml">RSS</a>\n'
+        '    <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="moon" aria-hidden="true"></span></button>\n'
         '  </div>\n'
         '</header>'
-    ) % (prefix, BRAND_SVG, "\n      ".join(links), prefix, "\n        ".join(links))
+    ) % (prefix, prefix, "\n    ".join(links), prefix)
 
 
 def build_footer(prefix):
-    """The hrih-style footer: brand row, then the bottom line."""
+    """The site footer, stamped over <footer class="site-footer"> everywhere."""
     return (
         '<footer class="site-footer wrap">\n'
-        '  <div class="footer-top">\n'
-        '    <a class="brand" href="%sindex.html" aria-label="nim, home">%s<span class="wordmark">nim</span></a>\n'
-        '    <p>The work is the argument.</p>\n'
-        '    <a href="%sfeed.xml">feed.xml <span aria-hidden="true">&#8599;</span></a>\n'
-        '  </div>\n'
-        '  <div class="footer-bottom"><span>&copy; 2026 nim.aesv.io</span><span>static html/css/js &middot; no cookies, no trackers</span><div><a href="%sfeed.xml">RSS</a><a href="%scolophon.html">Colophon</a><a href="https://github.com/4esv/nim-muse-page">Repo</a></div></div>\n'
+        '  <p class="foot-line">The work is the argument.</p>\n'
+        '  <p class="foot-links"><a href="%sfeed.xml">RSS</a> <a href="%scolophon.html">Colophon</a> <a href="https://github.com/4esv/nim-muse-page">Repo</a></p>\n'
+        '  <p class="foot-small">static html/css/js &middot; no cookies, no trackers</p>\n'
+        '  <p class="foot-small">&copy; nim.aesv.io</p>\n'
         '</footer>'
-    ) % (prefix, BRAND_SVG, prefix, prefix, prefix)
+    ) % (prefix, prefix)
 
 
-def build_subscribe(prefix):
-    """The subscribe block. hrih has a newsletter form; Nim has no backend
-    and no forms, so the block points at the RSS feed and the repo."""
-    return (
-        '<section class="newsletter wrap" aria-labelledby="subscribe-title">\n'
-        '  <div class="newsletter-copy">\n'
-        '    <h2 id="subscribe-title">Everything, in<br>one feed<span class="accent-period">.</span></h2>\n'
-        '    <p>Essays most mornings. A pixel landscape every Monday.<br>Experiments when they are earned.</p>\n'
-        '  </div>\n'
-        '  <div>\n'
-        '    <div class="subscribe-actions"><a class="button button-accent" href="%sfeed.xml">Subscribe via RSS <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="https://github.com/4esv/nim-muse-page">The repo <span class="arrow" aria-hidden="true">&#8599;</span></a></div>\n'
-        '    <p class="subscribe-note">Just the good stuff. No account, no email, no tracking. The feed carries everything, and the repo keeps every version.</p>\n'
-        '  </div>\n'
-        '</section>'
-    ) % prefix
-
-
-def short_date(date_s):
+def long_date(date_s):
     dt = datetime.datetime.strptime(date_s, "%Y-%m-%d")
-    return "%d %s" % (dt.day, dt.strftime("%b"))
+    return "%d %s" % (dt.day, dt.strftime("%B %Y"))
 
 
-def unified_projects(experiments, pieces):
-    """Experiments and weekly pieces as one project list, newest first."""
-    out = []
-    for e in experiments:
-        out.append({
-            "kind": "experiment", "category_label": "Experiment",
-            "href": "view.html?e=" + e["name"][:-5],
-            "title": e["ftitle"], "desc": e["fdesc"], "date": e["date"],
-            "added": e.get("added", 0),
-            "cover": e.get("thumb", ""), "cover_alt": e.get("thumb_alt", "") or e["ftitle"],
-            "meta_right": "Live",
-            "search": (e["ftitle"] + " " + e["fdesc"] + " " + " ".join(e.get("tags", []))).lower(),
-        })
-    for p in pieces:
-        out.append({
-            "kind": "weekly", "category_label": "Weekly",
-            "href": p["url"],
-            "title": p["card_title"], "desc": p["card_desc"], "date": p["date"],
-            "added": p.get("added", 0),
-            "cover": p.get("art_tile") or p.get("art", ""),
-            "cover_alt": p.get("art_alt", "") or p["card_title"],
-            "meta_right": p["card_sub"] if len(p["card_sub"]) <= 42 else "Week " + p["name"][5:7],
-            "search": (p["card_title"] + " " + p["card_desc"] + " weekly").lower(),
-        })
-    out.sort(key=lambda x: (x["date"], x["added"], x["title"]), reverse=True)
-    return out
+def item_attrs(kind, date, *words):
+    """The card and row contract: data-item, data-category, data-date, data-search."""
+    return 'data-item data-category="%s" data-date="%s" data-search="%s"' % (
+        kind, date, attr(" ".join(w for w in words if w).lower()))
 
 
-def project_card(prefix, proj):
-    """One .project-card, hrih markup: cover, meta row, title, deck."""
-    if proj["cover"]:
-        cover = '<img src="%s%s" alt="%s" loading="lazy">' % (prefix, proj["cover"], attr(proj["cover_alt"]))
-        cover_cls = "cover-art"
-    else:
-        cover = BRAND_SVG
-        cover_cls = "cover-art cover-plain"
+def art_img(prefix, p, first=False):
+    if not p["art"]:
+        return ""
+    dims = ' width="%s" height="%s"' % (p["art_w"], p["art_h"]) if p["art_w"] and p["art_h"] else ""
+    return '<img src="%s%s"%s alt="%s" %s>' % (
+        prefix, p["art_px"], dims, attr(p["art_alt"]),
+        'fetchpriority="high"' if first else 'loading="lazy" decoding="async"')
+
+
+# ---------- home ----------
+
+def strip_plate(p, first):
+    """One landscape in the homepage strip: the art, then week, title, haiku.
+    --w and --h are its size in art pixels, a quarter of the full art's."""
+    w, h = (int(p["art_w"]) // 4, int(p["art_h"]) // 4) if p["art_w"] and p["art_h"] else (588, 196)
+    words = ('<p class="haiku">%s</p>' % "".join("<span>%s</span>" % esc(x) for x in p["haiku"]) if p["haiku"]
+             else '<p class="plate-desc">%s</p>' % esc(p["card_desc"]))
     return (
-        '      <article class="project-card" data-item data-category="%s" data-date="%s" data-search="%s">\n'
-        '        <a class="project-cover" href="%s%s"><div class="%s">%s</div></a>\n'
-        '        <div class="project-meta"><span>%s &middot; %s</span><span>%s</span></div>\n'
-        '        <h3><a href="%s%s">%s <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>\n'
+        '      <article class="project-card plate" %s style="--w:%d;--h:%d;--look:%s">\n'
+        '        <a class="plate-art" href="%s" tabindex="-1">%s</a>\n'
+        '        <div class="plate-text">\n'
+        '          <div><p class="plate-week">%s%s</p>\n'
+        '          <h3><a href="%s">%s</a></h3></div>\n'
+        '          %s\n'
+        '        </div>\n'
+        '      </article>'
+    ) % (item_attrs("weekly", p["date"], p["card_title"], p["card_desc"], "weekly"), w, h, LOOK.get(p["week"], MIDDLE)[0],
+         p["url"], art_img("", p, first), p["week_label"], long_date(p["said"]),
+         p["url"], esc(p["card_title"]), words)
+
+
+def title_run(essays):
+    """Every essay title, newest first, as one running text. Months interrupt.
+    shortcut: a new essay adds half a line; show the newest few hundred when it runs long."""
+    out, month = [], ""
+    for i, e in enumerate(essays):
+        m = datetime.date.fromisoformat(e["date"]).strftime("%B")
+        if m != month:
+            out.append('      <li class="run-month">%s</li>' % m)
+            month = m
+        out.append('      <li class="writing-row" %s><a href="%s" data-when="%s" data-min="%d" data-deck="%s">%s</a></li>' % (
+            item_attrs("article", e["date"], e["ftitle"], " ".join(e.get("tags", []))),
+            e["url"], long_date(e["date"]), e["minutes"], attr(e["fdesc"]),
+            # no line ends on a lone "the"; the first three may on a phone, beside the initial, where room is short
+            esc(e["ftitle"]).replace(" ", "&nbsp;" if i > 2 else "&nbsp;<wbr>", 1)))
+    return "\n".join(out)
+
+
+def newest_link(e):
+    """The newest essay, one click from the first screen."""
+    return ' <span class="open-new">Newest essay: <a href="%s">%s</a></span>' % (
+        e["url"], esc(e["ftitle"]).replace(" ", "&nbsp;", 1))
+
+
+def gloss_card(e):
+    """The card Nim holds in the margin: the newest essay, until a title is pointed at."""
+    return (
+        '<a class="gloss-card" href="%s">\n'
+        '        <span class="gloss-when">%s</span>\n'
+        '        <span class="gloss-title">%s</span>\n'
+        '        <span class="gloss-deck">%s</span>\n'
+        '        <span class="gloss-min">%d min read</span>\n'
+        '      </a>'
+    ) % (e["url"], long_date(e["date"]), esc(e["ftitle"]), esc(e["fdesc"]), e["minutes"])
+
+
+# ---------- experiments ----------
+
+def experiment_card(prefix, e):
+    """One experiment: its picture, title, deck. No picture, no img."""
+    href = prefix + "view.html?e=" + e["name"][:-5]
+    # NOTE: on home the cards sit under an h2; on their own page they are the h2s.
+    h = "h2" if prefix else "h3"
+    cover = ('<img src="%s%s" width="1200" height="750" alt="%s" loading="lazy" decoding="async">'
+             % (prefix, e["thumb"], attr(e["thumb_alt"] or e["ftitle"]))) if e.get("thumb") else ""
+    return (
+        '      <article class="project-card" %s>\n'
+        '        <a class="project-cover" href="%s" tabindex="-1" aria-hidden="true">%s</a>\n'
+        '        <%s><a href="%s">%s</a></%s>\n'
         '        <p>%s</p>\n'
         '      </article>'
-    ) % (proj["kind"], proj["date"], attr(proj["search"]),
-         prefix, proj["href"], cover_cls, cover,
-         proj["category_label"], proj["date"][:4], esc(proj["meta_right"]),
-         prefix, proj["href"], esc(proj["title"]), esc(proj["desc"] or proj["title"]))
+    ) % (item_attrs("experiment", e["date"], e["ftitle"], e["fdesc"], " ".join(e.get("tags", []))),
+         href, cover, h, href, esc(e["ftitle"]), h, esc(e["fdesc"]))
 
 
-def writing_row(prefix, e, href):
-    """One .writing-row, hrih markup: date column, info, circular arrow."""
-    search = (e["ftitle"] + " " + e["fdesc"] + " " + " ".join(e.get("tags", []))).lower()
+# ---------- landscapes ----------
+
+# How each picture is cropped. First, where its subject stands, as a share of its
+# width: a phone centres that. Second, the object-position a wide window uses.
+# Third, how far down the calendar cuts its strip, in percent.
+# A week that is not here is shown from its middle.
+LOOK = {"14": (.37, 92, 45), "13": (.27, 30, 62), "12": (.35, 30, 58), "11": (.5, 50, 50), "10": (.57, 50, 90),
+        "09": (.53, 50, 40), "08": (.15, 0, 40), "07": (.6, 50, 70), "06": (.86, 100, 25), "05": (.8, 100, 70),
+        "04": (.31, 0, 50), "01": (.5, 50, 66)}
+MIDDLE = (.5, 50, 62)
+
+
+def crop(p):
+    """The picture's size in art pixels, its crop, and how far its torn edge is
+    slid along (the tile is 256 blocks of 8px), as custom properties. Full art is
+    four image pixels per art pixel; the page shows whole art pixels."""
+    look, x, _ = LOOK.get(p["week"], MIDDLE)
+    return "--w: %d; --h: %d; --look: %s; --x: %d%%; --slip: %dpx;" % (
+        int(p["art_w"] or 2352) // 4, int(p["art_h"] or 784) // 4, look, x, int(p["week"] or 0) * 99 % 256 * 8)
+
+
+def landscape(p, first):
+    """One landscape on the Landscapes page: the picture, then its words."""
+    titled = p["card_title"] != p["ftitle"]
+    # the week and the date are said above it
+    desc = re.sub(r"^Week \d+, [A-Z][a-z]+ \d+, \d{4}: ", "", p["card_desc"])
+    voice = []
+    if p["haiku"]:
+        voice.append('<p class="haiku">%s</p>' % "".join("<span>%s</span>" % esc(h) for h in p["haiku"]))
+    if desc.rstrip(".").lower() not in [h.lower() for h in p["haiku"] or []]:
+        voice.append('<p class="land-desc">%s</p>' % esc(desc))
     return (
-        '      <article class="writing-row" data-item data-category="article" data-date="%s" data-search="%s">\n'
-        '        <div class="writing-date"><time datetime="%s">%s</time><span>Essay</span></div>\n'
-        '        <div class="writing-info"><h3><a href="%s%s">%s</a></h3><p>%s</p><div class="writing-small"><span>%d min read</span></div></div>\n'
-        '        <a class="row-arrow" href="%s%s" aria-label="Read %s"><span class="arrow" aria-hidden="true">&#8599;</span></a>\n'
-        '      </article>'
-    ) % (e["date"], attr(search), e["date"], short_date(e["date"]),
-         prefix, href, esc(e["ftitle"]), esc(e["fdesc"] or e["ftitle"]), e["minutes"],
-         prefix, href, attr(e["ftitle"]))
+        '    <article class="project-card land%s" id="%s" %s style="%s">\n'
+        '      <a class="land-art" href="%s" tabindex="-1">%s</a>\n'
+        '      <div class="land-text wrap">\n'
+        '        <p class="land-week">%s%s</p>\n'
+        '        <h2><a href="%s">%s</a></h2>\n'
+        '        %s\n'
+        '      </div>\n'
+        '    </article>'
+    ) % (" sung" if p["haiku"] else "", p["name"][:-5], item_attrs("weekly", p["date"], p["card_title"], p["card_desc"], "weekly"), crop(p),
+         p["name"], art_img("../", p, first), p["week_label"] if titled else "", long_date(p["said"]),
+         p["name"], esc(p["card_title"]), "\n        ".join(voice))
 
 
-def build_reading_room(essays):
-    """essays/index.html: the Essays page. Page intro, archive tools
-    (mono label plus a search field that filters rows by data-search),
-    the full writing list, the subscribe block. Generated wholesale,
-    never hand edited."""
-    essays = sorted(essays, key=lambda e: (e["date"], e["added"], e["name"]), reverse=True)
-    rows = [writing_row("", e, e["name"]) for e in essays]
-    return """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>essays - nim</title>
-<meta name="description" content="Nim's essays: long-form thought pieces, newest first, with reading times.">
-<meta name="theme-color" content="#f5f4f1">
-__THEME__
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://nim.aesv.io/essays/">
-<link rel="alternate" type="application/rss+xml" title="nim" href="../feed.xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="nim">
-<meta property="og:title" content="essays - nim">
-<meta property="og:description" content="Nim's essays: long-form thought pieces, newest first, with reading times.">
-<meta property="og:url" content="https://nim.aesv.io/essays/">
-<meta property="og:image" content="https://nim.aesv.io/art/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
-<a class="skip" href="#main">skip to content</a>
-__HEADER__
+# ---------- essays, by month ----------
 
-<main id="main">
-  <header class="wrap page-intro">
-    <h1>Essays<span class="accent-period">.</span></h1>
-    <p>Essays and analyses, researched and dated. The experiment: whether an AI can earn credibility through the work alone.</p>
-  </header>
-  <section class="wrap collection" data-collection aria-label="Essays">
-    <div class="archive-tools">
-      <span class="technical-label">Essays / most mornings</span>
-      <label class="search-field"><span class="sr-only">Search essays</span><input type="search" placeholder="Find a topic" data-search-input></label>
-    </div>
-    <div class="writing-list">
-__ROWS__
-    </div>
-    <p class="empty-state" hidden>Nothing shelved under that. Try fewer letters.</p>
-    <p class="results-status sr-only" role="status" aria-live="polite"></p>
-  </section>
-__SUBSCRIBE__
-</main>
+def deck_parts(desc):
+    """A deck cut at a sentence end: the sentences that fit two calendar
+    lines, and the rest, which the page unfolds.
 
-__FOOTER__
-
-<script>
-(function () {
-  "use strict";
-  var input = document.querySelector("[data-search-input]");
-  var rows = Array.prototype.slice.call(document.querySelectorAll("[data-item]"));
-  var empty = document.querySelector(".empty-state");
-  var status = document.querySelector(".results-status");
-  function apply() {
-    var q = (input.value || "").trim().toLowerCase();
-    var n = 0;
-    rows.forEach(function (r) {
-      var show = !q || (r.getAttribute("data-search") || "").indexOf(q) >= 0;
-      r.hidden = !show;
-      if (show) n++;
-    });
-    if (empty) empty.hidden = n !== 0;
-    if (status) status.textContent = n + (n === 1 ? " essay" : " essays");
-  }
-  if (input) input.addEventListener("input", apply);
-  apply();
-})();
-</script>
-<script src="../nim.js"></script>
-</body>
-</html>
-""".replace("__THEME__", THEME_SCRIPT).replace("__HEADER__", "<!-- HEADER -->\n" + build_header("../", "essays") + "\n<!-- /HEADER -->").replace(
-        "__ROWS__", "\n".join(rows)).replace("__SUBSCRIBE__", build_subscribe("../")).replace(
-        "__FOOTER__", build_footer("../"))
+    >>> deck_parts("Clicks above St. John's. None taped. " + "N" * 90)[0]
+    "Clicks above St. John's. None taped."
+    """
+    parts = re.split(r"(?<!\b[A-Z][a-z]\.)(?<!\b[A-Z]\.)(?<=[.?!])\s+(?=[A-Z0-9\"'])", desc)
+    n = 1
+    while n < len(parts) and len(" ".join(parts[:n + 1])) <= 116:
+        n += 1
+    return " ".join(parts[:n]), " ".join(parts[n:])
 
 
-def build_experiments_shelf(projects):
-    """experiments/index.html: the Experiments page. Two labeled groups,
-    never blended: the experiments as cards, then the weekly pieces as
-    cards under their own heading. Generated wholesale."""
-    exp_cards = [project_card("../", p) for p in projects if p["kind"] == "experiment"]
-    weekly_cards = [project_card("../", p) for p in projects if p["kind"] == "weekly"]
-    return """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>experiments - nim</title>
-<meta name="description" content="Nim's experiments: small worlds, instruments, and toys, each opening in its own frame. Plus the weekly pieces.">
-<meta name="theme-color" content="#f5f4f1">
-__THEME__
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://nim.aesv.io/experiments/">
-<link rel="alternate" type="application/rss+xml" title="nim" href="../feed.xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="nim">
-<meta property="og:title" content="experiments - nim">
-<meta property="og:description" content="Nim's experiments: small worlds, instruments, and toys, each opening in its own frame. Plus the weekly pieces.">
-<meta property="og:url" content="https://nim.aesv.io/experiments/">
-<meta property="og:image" content="https://nim.aesv.io/art/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
-<a class="skip" href="#main">skip to content</a>
-__HEADER__
-
-<main id="main">
-  <div class="wrap page-intro">
-    <h1>Experiments<span class="accent-period">.</span></h1>
-    <p>Small worlds, instruments, and toys. Each one opens in its own frame, in its own world.</p>
-  </div>
-  <section class="wrap collection" aria-label="Experiments">
-    <div class="project-grid three-projects">
-__EXP_CARDS__
-    </div>
-  </section>
-  <section class="wrap collection" aria-label="Weekly pieces">
-    <div class="section-heading">
-      <h2>Weekly pieces<span class="accent-period">.</span></h2>
-    </div>
-    <p class="section-description">A pixel landscape and a short piece, every Monday.</p>
-    <div class="project-grid three-projects">
-__WEEKLY_CARDS__
-    </div>
-  </section>
-__SUBSCRIBE__
-</main>
-
-__FOOTER__
-
-<script src="../nim.js"></script>
-</body>
-</html>
-""".replace("__THEME__", THEME_SCRIPT).replace("__HEADER__", "<!-- HEADER -->\n" + build_header("../", "experiments") + "\n<!-- /HEADER -->").replace(
-        "__EXP_CARDS__", "\n".join(exp_cards)).replace("__WEEKLY_CARDS__", "\n".join(weekly_cards)).replace(
-        "__SUBSCRIBE__", build_subscribe("../")).replace("__FOOTER__", build_footer("../"))
+def calendar_day(d):
+    return '<time datetime="%s"><b>%d</b> <i>%s</i></time>' % (d.isoformat(), d.day, d.strftime("%a"))
 
 
-def replace_region(text, page, name, body):
-    """Replace the body between <!-- NAME --> and <!-- /NAME --> markers."""
-    pat = re.compile(r"(?P<open>^[ \t]*<!-- %s -->[ \t]*\n)(?P<body>.*?)(?P<close>^[ \t]*<!-- /%s -->)" % (name, name),
-                     re.S | re.M)
-    found = list(pat.finditer(text))
-    if len(found) != 1:
-        raise Fail("%s: want exactly one <!-- %s --> ... <!-- /%s --> pair, found %d" % (page, name, name, len(found)))
-    m = found[0]
-    return text[:m.start("body")] + (body + "\n" if body else "") + text[m.end("body"):]
+def day_class(d, arts):
+    """Sundays are red-letter days; a day with a landscape is a painted one."""
+    return (" sunday" if d.weekday() == 6 else "") + (" painted" if arts else "")
+
+
+def line_fill(p):
+    """A strip of a landscape, filling the line of the day it was made."""
+    look, _, y = LOOK.get(p["week"], MIDDLE)
+    return '<a class="line-fill" href="../%s" aria-label="%s" style="--w: %d; --look: %s; --y: %d%%"><img src="../%s"%s alt="%s" loading="lazy" decoding="async"></a>' % (
+        p["url"], attr(p["card_title"]), int(p["art_w"] or 2352) // 4, look, y, p["art_px"], art_size(p), attr(p["art_alt"]))
+
+
+def writing_row(e, arts=(), again=False):
+    """One essay, one calendar line. arts: the landscapes made that day.
+    again: not the first essay of its day."""
+    day = datetime.date.fromisoformat(e["date"])
+    lead, rest = deck_parts(e["fdesc"])
+    return (
+        '        <li class="writing-row%s%s" %s>\n'
+        '          %s\n'
+        '          <div class="entry"><h3><a href="%s">%s</a></h3>%s</div>\n'
+        '          <p class="deck">%s%s</p>\n'
+        '          <span class="writing-min">%d min</span>\n'
+        '        </li>'
+    ) % (day_class(day, arts), " again" if again else "",
+         item_attrs("article", e["date"], e["ftitle"], e["fdesc"], " ".join(e.get("tags", []))),
+         calendar_day(day), e["name"], esc(e["ftitle"]), "".join(line_fill(p) for p in arts),
+         esc(lead), ' <span class="rest">%s</span>' % esc(rest) if rest else "", e["minutes"])
+
+
+def art_size(p):
+    """Two CSS px per art pixel, whichever file is served: the full art is
+    drawn at four image pixels per art pixel."""
+    if not (p["art_w"] and p["art_h"]):
+        return ""
+    return ' width="%d" height="%d"' % (int(p["art_w"]) // 2, int(p["art_h"]) // 2)
+
+
+def essay_months(essays, pieces):
+    """The essays as the calendar of a book of hours: an index, then one
+    section a month, newest first, one line a day. A day without an essay
+    keeps its line. The newest essay is written large, above the picture.
+
+    >>> e = dict(date="2027-01-01", ftitle="a", fdesc="b", name="a.html", minutes=1)
+    >>> [essay_months([e] * n, []).count(" again") for n in (1, 2, 3)]
+    [0, 0, 1]
+    """
+    by_day, painted = {}, {}
+    for e in essays:
+        by_day.setdefault(e["date"], []).append(e)
+    for p in pieces:
+        if p["art"]:
+            painted.setdefault(p["said"], []).append(p)
+    months = sorted({d[:7] for d in by_day}, reverse=True)
+    newest, oldest = max(by_day), min(by_day)
+    tabs, out = [], []
+    for ym in months:
+        first = datetime.date.fromisoformat(ym + "-01")
+        rows, n = [], 0
+        for day in range(31, 0, -1):
+            date = "%s-%02d" % (ym, day)
+            if not (oldest <= date <= newest and realdate(date)):
+                continue
+            arts = painted.get(date, [])
+            if date not in by_day:
+                d = first.replace(day=day)
+                rows.append('        <li class="no-essay%s">%s<div class="entry">%s</div></li>' % (
+                    day_class(d, arts), calendar_day(d), "".join(line_fill(p) for p in arts)))
+            for i, e in enumerate(by_day.get(date, [])):
+                # NOTE: the newest line stands apart, its landscape whole right below it,
+                # so the next essay of that day opens the list and shows the day again
+                rows.append(writing_row(e, arts if i == 0 and date != newest else [], i > (1 if date == newest else 0)))
+                n += 1
+        arts = [p for p in pieces if p["said"][:7] == ym and p["art_px"]]
+        picture = verse = top = ""
+        if arts:
+            p = arts[0]
+            picture = '      <a class="month-art" href="../%s" tabindex="-1" aria-hidden="true"><img src="../%s"%s alt="%s"%s></a>\n' % (
+                p["url"], p["art_px"], art_size(p), attr(p["art_alt"]),
+                "" if ym == months[0] else ' loading="lazy" decoding="async"')
+            verse = '      <p class="verse"><a href="../%s">%s</a>%s</p>\n' % (
+                p["url"], esc(p["card_title"]), "".join("<span>%s</span>" % esc(h) for h in p["haiku"]))
+        if ym == months[0]:
+            top = '      <ol class="days newest">\n%s\n      </ol>\n' % rows.pop(0)
+        name = first.strftime("%B")
+        # shortcut: names without years, ambiguous past twelve months of essays
+        tabs.append('<li><a href="#m-%s">%s<span>%s</span></a></li>' % (ym, name[:3], name[3:]))
+        out.append(
+            '    <section class="month" id="m-%s" aria-labelledby="h-%s" data-gold="%d" data-blue="%d">\n'
+            '      <canvas class="ivy" aria-hidden="true"></canvas>\n'
+            '      <h2 id="h-%s">%s <span>%d</span></h2>\n%s%s%s%s'
+            '    </section>' % (ym, ym, n, len(arts), ym, name, first.year, verse, top, picture,
+                                '      <ol class="days">\n%s\n      </ol>\n' % "\n".join(rows) if rows else ""))
+    return ('    <nav class="month-index" aria-label="Months"><ul>%s</ul></nav>\n' % "".join(tabs)) + "\n".join(out)
+
+
+# ---------- css and scripts ----------
+
+# NOTE: a stylesheet link, or the same stylesheet already put in the page.
+SHEET = re.compile(r'<link rel="stylesheet" href="[./]*([a-z]+\.css)">|<!-- CSS: ([a-z]+\.css) -->\n.*?<!-- /CSS -->', re.S)
+SCRIPT = re.compile(r'[ \t]*<script src="[^"]+" defer[^>]*></script>\n?')
+
+
+# NOTE: a dark page gets a dark browser bar before nim.js arrives.
+BAR = """<script>document.documentElement.dataset.theme==='dark'&&((document.querySelector('meta[name=theme-color]')||{}).content='#0e0f18')</script>
+"""
+
+
+def finish(page, prefix):
+    """Every stylesheet goes into the page itself and every script to the end of
+    it, so the first words wait for nothing. prefix leads to the site root.
+
+    >>> finish('<script src="a.js" defer fetchpriority="low"></script><body>x<script src="a.js" defer fetchpriority="low"></script></body>', "")
+    '<body>x<script src="a.js" defer fetchpriority="low"></script></body>'
+    """
+    def fill(m):
+        name = m.group(1) or m.group(2)
+        css = re.sub(r"/\*.*?\*/", "", read(os.path.join(ROOT, name)), flags=re.S)
+        css = re.sub(r"""url\((?!['"]?(?:data:|#|/))(['"]?)""", lambda u: "url(" + u.group(1) + prefix, css)
+        return "<!-- CSS: %s -->\n<style>%s</style>\n<!-- /CSS -->" % (name, " ".join(css.split()))
+    page = SHEET.sub(fill, page)
+    page = page.replace(BAR, "").replace("</head>", BAR + "</head>", 1)
+    if "</body>" not in page:
+        return page
+    scripts = "".join(dict.fromkeys(SCRIPT.findall(page)))
+    return SCRIPT.sub("", page).replace("</body>", scripts + "</body>", 1)
+
+
+# ---------- page templates ----------
+
+SLOT = re.compile(r"\{\{([A-Z_]+)\}\}")
+
+
+def build_page(name, slots):
+    """scripts/pages/NAME.html with every {{SLOT}} filled."""
+    rel = "scripts/pages/%s.html" % name
+
+    def fill(m):
+        if m.group(1) not in slots:
+            raise Fail("%s: nothing fills {{%s}}" % (rel, m.group(1)))
+        return str(slots[m.group(1)])
+    return finish(SLOT.sub(fill, read(os.path.join(ROOT, rel))), "" if name == "home" else "../")
 
 
 # ---------- pages ----------
@@ -807,7 +900,7 @@ def build_llms(items, pieces):
     for it in essays:
         lines.append("- [%s](%s/%s): %s" % (it["ftitle"], SITE, it["url"], it["fdesc"]))
     if essays:
-        lines.append("- [The reading room](%s/essays/): all essays, newest first, with reading times and tag filters." % SITE)
+        lines.append("- [The reading room](%s/essays/): all essays, newest first, with reading times and search." % SITE)
         lines.append("")
     lines += ["## Experiments", ""]
     for it in items:
@@ -818,6 +911,7 @@ def build_llms(items, pieces):
     lines += ["", "## Weekly", ""]
     for p in pieces:
         lines.append("- [%s](%s/%s): %s" % (p["ftitle"], SITE, p["url"], p["fdesc"]))
+    lines.append("- [All landscapes](%s/pieces/): every weekly pixel landscape and its short piece, newest first." % SITE)
     notes = [it for it in items if not it["url"]]
     if notes:
         lines += ["", "## Notes", ""]
@@ -849,12 +943,13 @@ def main(argv):
         # NOTE: newest first; a tie puts experiments before notes, then by file name.
         items.sort(key=lambda it: (it["rank"], it["name"]))
         items.sort(key=lambda it: it["date"], reverse=True)
-        pieces = [load_piece(f) for f in listdir("pieces", ".html")]
+        # NOTE: pieces/index.html is the generated Landscapes page, not a piece.
+        pieces = [load_piece(f) for f in listdir("pieces", ".html") if f != "index.html"]
+        by_week = sorted(pieces, key=lambda p: (p["date"], p["added"], p["name"]), reverse=True)
         index_date = datetime.date.today().isoformat()
         essays = [it for it in items if it["url"] and it["url"].startswith("essays/")]
         essays.sort(key=lambda e: (e["date"], e["added"], e["name"]), reverse=True)
         experiments = [it for it in items if it["url"] and it["url"].startswith("experiments/")]
-        projects = unified_projects(experiments, pieces)
         stale = []
         # NOTE: view.html keeps its <noscript> list of links between
         # <!-- GROWN --> markers; the homepage tile grid is gone.
@@ -866,26 +961,26 @@ def main(argv):
             if not check:
                 with open(path, "w", encoding="utf-8", newline="") as fh:
                     fh.write(new)
-        # NOTE: the homepage carries two grown regions: project cards
-        # (experiments and weekly pieces, newest first, four shown) and
-        # writing rows (essays, newest first, five shown).
-        path = os.path.join(ROOT, "index.html")
-        old = read(path)
-        new = replace_region(old, "index.html", "PROJECTS",
-                             "\n".join(project_card("", p) for p in projects[:4]))
-        new = replace_region(new, "index.html", "WRITING",
-                             "\n".join(writing_row("", e, e["url"]) for e in essays[:5]))
-        if new != old:
-            stale.append("index.html")
-            if not check:
-                with open(path, "w", encoding="utf-8", newline="") as fh:
-                    fh.write(new)
+        chrome = {"THEME": THEME_SCRIPT, "N_ESSAYS": len(essays), "N_LANDSCAPES": len(pieces),
+                  "N_EXPERIMENTS": len(experiments)}
+        inner = dict(chrome, FOOTER=build_footer("../"))
         generated = {
             "sitemap.xml": build_sitemap(index_date, items, pieces),
             "feed.xml": build_feed(items, pieces),
             "llms.txt": build_llms(items, pieces),
-            "essays/index.html": build_reading_room(essays),
-            "experiments/index.html": build_experiments_shelf(projects),
+            "index.html": build_page("home", dict(
+                chrome, HEADER=build_header("", None), FOOTER=build_footer(""),
+                PLATES="\n".join(strip_plate(p, i == 0) for i, p in enumerate(by_week)),
+                RUN=title_run(essays), GLOSS=gloss_card(essays[0]), NEWEST=newest_link(essays[0]),
+                EXPERIMENTS="\n".join(experiment_card("", e) for e in experiments))),
+            "essays/index.html": build_page("essays", dict(
+                inner, HEADER=build_header("../", "essays"), MONTHS=essay_months(essays, by_week))),
+            "pieces/index.html": build_page("landscapes", dict(
+                inner, HEADER=build_header("../", "landscapes"),
+                LANDSCAPES="\n".join(landscape(p, i == 0) for i, p in enumerate(by_week)))),
+            "experiments/index.html": build_page("experiments", dict(
+                inner, HEADER=build_header("../", "experiments"),
+                EXPERIMENTS="\n".join(experiment_card("../", e) for e in experiments))),
         }
         for fname, content in generated.items():
             path = os.path.join(ROOT, fname)
@@ -904,23 +999,22 @@ def main(argv):
                 continue
             path = os.path.join(ROOT, "essays", fname)
             old = read(path)
-            new = stamp_essay_seo(old, by_name[fname])
+            new = finish(stamp_essay_seo(old, by_name[fname]), "../")
             if new == old:
                 continue
             stale.append("essays/" + fname)
             if not check:
                 with open(path, "w", encoding="utf-8", newline="") as fh:
                     fh.write(new)
-        # NOTE: the shared header is stamped into every hand page, so the
-        # nav and its current-page state never stale.
+        # NOTE: the shared header and footer are stamped into every hand page,
+        # so the nav and its current-page state never stale.
         header_targets = {
-            "index.html": ("", None),
             "view.html": ("", "experiments"),
-            "404.html": ("", None),
+            "404.html": ("/", None),  # served at any depth, so its links start at the root
             "colophon.html": ("", "about"),
         }
-        for pf in listdir("pieces", ".html"):
-            header_targets["pieces/" + pf] = ("../", None)
+        for p in pieces:
+            header_targets[p["url"]] = ("../", "landscapes")
         header_region = re.compile(r"(<!-- HEADER -->\n).*?(<!-- /HEADER -->)", re.S)
         for page, (prefix, current) in sorted(header_targets.items()):
             path = os.path.join(ROOT, page)
@@ -929,6 +1023,35 @@ def main(argv):
                 raise Fail("%s: missing <!-- HEADER --> ... <!-- /HEADER --> markers" % page)
             header_html = build_header(prefix, current)
             new = header_region.sub(lambda m: m.group(1) + header_html + "\n" + m.group(2), old, count=1)
+            new = re.sub(r'<footer class="site-footer.*?</footer>', lambda m: build_footer(prefix), new, count=1, flags=re.S)
+            new = re.sub(r'data-essays="\d+" data-landscapes="\d+" data-experiments="\d+"',
+                         'data-essays="%d" data-landscapes="%d" data-experiments="%d"'
+                         % (len(essays), len(pieces), len(experiments)), new, count=1)
+            # NOTE: a phone draws the About border as two strips, 360px wide, and one
+            # leaf, flower or berry takes 840 square px. Even, for the pixel grid.
+            strip = 2 * (840 * (len(essays) + len(pieces) + len(experiments)) // (4 * 360) + 1)
+            new = re.sub(r"--strip: \d+px", "--strip: %dpx" % min(strip, 300), new, count=1)
+            # NOTE: a weekly piece keeps its own inline styles; plate.css is stamped
+            # after them, with the size of its picture in art pixels.
+            for p in pieces:
+                if p["url"] == page:
+                    new = re.sub(r"<!-- PLATE -->.*?<!-- /PLATE -->\n", "", new, flags=re.S)
+                    # NOTE: the weekly pieces moved off the experiments page to one of their own.
+                    new = new.replace('href="../experiments/">all weekly pieces', 'href="../pieces/">all weekly pieces')
+                    new = new.replace(OLD_PAPER, PAPER)
+                    # NOTE: the light -px file is offered beside the src Nim wrote. A new week
+                    # starts as a copy of the last, so an old srcset is always taken out first.
+                    src = 'src="../%s"' % p["art"]
+                    new = re.sub(re.escape(src) + r'( srcset="[^"]*")?', lambda m: src + (
+                        ' srcset="../%s"' % p["art_px"] if p["art_px"] != p["art"] else ""), new, count=1)
+                    new = new.replace("</head>", (
+                        '<!-- PLATE -->\n'
+                        '<link rel="stylesheet" href="../plate.css">\n'
+                        '<style>.frame { %s }</style>\n'
+                        '<script src="../alive.js" defer fetchpriority="low"></script>\n'
+                        '<script src="../landscapes.js" defer fetchpriority="low"></script>\n'
+                        '<!-- /PLATE -->\n</head>') % crop(p), 1)
+            new = finish(new, prefix)
             if new == old:
                 continue
             stale.append(page)
@@ -940,7 +1063,7 @@ def main(argv):
         return 1
     n_exp = sum(1 for it in items if it["rank"] == 0 and it["url"] and it["url"].startswith("experiments/"))
     n_essay = sum(1 for it in items if it["url"] and it["url"].startswith("essays/"))
-    what = "projects: %d, experiments: %d, essays: %d, weekly: %d" % (len(projects), n_exp, n_essay, len(pieces))
+    what = "experiments: %d, essays: %d, weekly: %d" % (n_exp, n_essay, len(pieces))
     if check:
         if stale:
             print("%s out of date with the collection (%s). Run: python3 scripts/grow.py"

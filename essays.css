@@ -1,0 +1,170 @@
+/* essays.css: the archive as the calendar at the front of a book of hours.
+   One section a month, one ruled line a day: number, weekday, title, deck,
+   minutes. Sundays are red, painted days are blue, the newest is written large. */
+
+.essays { --feast: var(--rubric); --day: 68px; --shade: var(--ink); }
+:root[data-theme="dark"] .essays { --feast: var(--title); --shade: var(--leaf-lo); }
+
+/* ---------- opening: heading, purpose, search ---------- */
+.essays .page-intro { padding: 20px 0 16px; }
+.essays .page-intro > p { margin-top: 12px; font-size: 19px; line-height: 26px; }
+.find { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; border-bottom: 2px solid var(--ink); color: var(--muted); font-size: 17px; line-height: 24px; }
+.search-field { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+.search-field span { flex: none; }
+.search-field input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 21px; appearance: none; -webkit-appearance: none; }
+.search-field input::-webkit-search-cancel-button { filter: grayscale(1); }
+.results-status { line-height: 48px; }
+/* the theme script sets data-theme, so its absence means no script: no field, no ivy */
+:root:not([data-theme]) :is(.search-field, .ivy) { display: none; }
+
+/* ---------- month index: a strip on small screens, fore-edge tabs on wide ones ---------- */
+.month-index { position: sticky; top: 0; z-index: 5; margin-inline: calc(-1 * var(--gutter)); background: var(--paper); border-bottom: 2px solid var(--line); }
+.month-index ul { display: flex; list-style: none; overflow-x: auto; padding-inline: calc(var(--gutter) - 10px); scrollbar-width: none; }
+.month-index a { display: block; padding: 10px; line-height: 24px; text-decoration: none; white-space: nowrap; font-size: 18px; }
+.month-index a:hover { text-decoration: underline; }
+.month-index a[aria-current] { color: var(--feast); text-decoration: underline 2px; text-underline-offset: 6px; }
+.month-index a:focus-visible { outline-offset: -4px; }
+.month-index a[aria-current]:focus-visible { outline-color: currentColor; }
+@media (max-width: 429px) { .month-index span { display: none; } }
+/* anchors and focused titles stop clear of the strip */
+@media (max-width: 1199px) { html { scroll-padding-top: 56px; } }
+
+/* ---------- a month ---------- */
+/* shortcut: every month is laid out at once, 20 ms for 96 lines; past 500 lines try
+   content-visibility, which today makes the index land 46px off on a phone */
+.month { position: relative; padding: 16px 0 48px; }
+.ivy { display: block; width: calc(100% + 2 * var(--gutter)); height: 80px; margin: 0 calc(-1 * var(--gutter)) 12px; }
+.month h2 { position: relative; margin: 0 0 44px -4px; font-size: 63px; line-height: 60px; }
+/* the year stands in the day column, on a line the h2 keeps free; a verse, if the month has one, shares it */
+.month h2 span { position: absolute; left: 4px; top: 100%; font-size: 42px; line-height: 40px; }
+.verse { min-height: 44px; margin: -44px 0 0 var(--day); font-style: italic; font-size: 19px; line-height: 24px; color: var(--muted); }
+.verse a { display: block; padding: 9px 0; line-height: 26px; font-style: normal; color: var(--ink); }
+.verse span { display: block; }
+.month-art { display: block; width: fit-content; max-width: calc(100% + 2 * var(--gutter)); margin: 24px calc(-1 * var(--gutter)) 12px; overflow: hidden; border-block: 4px solid var(--leaf); }
+.month-art img { max-width: none; position: relative; left: var(--x, 50%); transform: translateX(calc(-1 * var(--x, 50%))); }
+
+/* ---------- the days ---------- */
+.days { position: relative; list-style: none; }
+.days::before { content: ""; position: absolute; top: 0; bottom: -16px; left: calc(var(--day) - 12px); border-left: 2px solid var(--rule); }
+.days > li { position: relative; display: grid; grid-template: auto 1fr / var(--day) minmax(0, 1fr); min-height: 114px; border-bottom: 2px solid var(--rule); padding: 12px 0 16px; }
+.days time { grid-row: 1 / 3; color: var(--muted); }
+.days time b { display: block; font: 42px/40px var(--black); color: var(--ink); }
+.days time i { display: block; font-style: normal; font-size: 16px; line-height: 20px; }
+.entry { grid-column: 2; grid-row: 1; }
+.days .no-essay { min-height: 0; }
+.entry h3 { line-height: 40px; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a:visited { color: var(--muted); }
+.entry h3 a::after { content: ""; position: absolute; inset: 0; }
+.deck { grid-column: 2; grid-row: 2; margin-top: 6px; font-size: 17px; line-height: 22px; color: var(--muted); }
+.rest { display: none; }
+.finding .rest, .newest .rest { display: inline; }
+.writing-min { position: absolute; left: 0; top: 73px; font-size: 16px; line-height: 20px; color: var(--muted); }
+/* a painted day fills its line with a strip of that landscape */
+.line-fill { position: relative; z-index: 1; display: block; height: 48px; margin-top: 8px; overflow: hidden; }
+.line-fill img { max-width: none; position: absolute; left: clamp(100% - var(--w) * 2px, 50% - var(--look) * var(--w) * 2px, 0px); top: var(--y); transform: translateY(calc(-1 * var(--y))); image-rendering: pixelated; }   /* its subject in the middle */
+/* where a crop at the usual place would miss the point of the picture */
+[href$="week-01.html"] { --y: 76%; }
+[href$="week-04.html"] { --y: 50%; }
+[href$="week-06.html"] { --x: 90%; }
+[href$="week-09.html"] { --y: 46%; }
+[href$="week-10.html"] { --y: 90%; }
+[href$="week-14.html"] { --x: 31%; --y: 44%; }
+
+.sunday time b, .sunday time i { color: var(--rubric); }
+.sunday h3 a { color: var(--feast); }
+.painted time b, .painted time i { color: var(--lapis); }
+.newest time b, .newest h3 a, .newest h3 a:visited { color: var(--feast); }
+.again time b, .again time i { visibility: hidden; }
+.finding .again time b, .finding .again time i { visibility: visible; }
+
+.calendar:not(.finding) .newest li { padding: 16px 0 20px; }
+.calendar:not(.finding) .newest h3 { font-size: 63px; line-height: 60px; }
+.calendar:not(.finding) .newest .writing-min { top: 77px; }
+.calendar:not(.finding) .newest .deck { margin-top: 10px; font-size: 19px; line-height: 26px; }
+
+/* searching: only the lines, right under the field, each month a small label */
+.finding :is(.month-index, .ivy, .verse, .month-art, .no-essay) { display: none; }
+.finding .month { padding-block: 12px; }
+.finding .days::before { top: 0; bottom: 0; }
+.finding .month h2 { margin: 0 0 6px; font: italic 19px/24px var(--text); color: var(--muted); }
+.finding .month h2 span { position: static; font: inherit; }
+.empty-state { padding-top: 24px; font-size: 21px; }
+
+@media (min-width: 380px) { .month h2 { font-size: 84px; line-height: 76px; } }
+
+@media (min-width: 700px) {
+  .month h2 { font-size: 126px; line-height: 112px; }
+  .entry { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .line-fill { flex: 1 1 96px; margin: 0; }
+}
+
+@media (min-width: 1200px) {
+  .essays { --notes: 412px; }
+  .essays .page-intro { display: grid; grid-template-columns: auto minmax(0, 1fr) var(--notes); column-gap: 48px; align-items: end; padding: 56px 0 32px; }
+  .essays .page-intro > p { margin: 0 0 8px; }
+  .find { margin: 0; }
+
+  .month { display: grid; grid-template-columns: 104px minmax(0, 1fr) var(--notes); padding-block: 56px 40px; }
+  .month > * { grid-column: 2 / -1; }
+  .ivy { grid-column: 1; position: absolute; left: 0; top: 192px; width: 88px; height: calc(100% - 232px); margin: 0; }
+  .month h2 { grid-column: 1 / 3; grid-row: 1; align-self: end; margin: 0 0 0 -6px; white-space: nowrap; }
+  .month h2 span { position: static; }
+  .verse { grid-column: 3; grid-row: 1; align-self: end; margin: 0; padding-bottom: 14px; font-size: 20px; line-height: 26px; }
+  .month-art { max-width: 100%; margin: 32px 0; border-inline: 4px solid var(--leaf); }
+
+  .days::before { left: calc(var(--day) - 12px); width: 60px; top: -8px; border-right: 2px solid var(--rule); }
+  .days > li { grid-template: auto / var(--day) 68px minmax(0, 1fr) calc(var(--notes) - 56px) 56px; min-height: 56px; padding: 4px 0; }
+  .days .no-essay .entry { align-self: start; }
+  .days time { display: contents; }
+  .days time b, .days time i, .entry { grid-row: 1; align-self: first baseline; }
+  .days time b { grid-column: 1; line-height: 48px; }
+  .days time i { grid-column: 2; width: 36px; font-size: 17px; text-align: center; }
+  .entry { grid-column: 3; padding-right: 12px; }
+  .entry h3 { line-height: 48px; }
+  .deck { grid-column: 4; grid-row: 1; align-self: start; position: relative; margin: 2px 0; padding-right: 20px; font-size: 16px; line-height: 22px; }
+  .writing-min { position: static; grid-column: 5; grid-row: 1; margin: 2px 0; line-height: 22px; text-align: right; }
+  .calendar:not(.finding) .newest li { padding: 16px 0; }
+  .calendar:not(.finding) .newest h3 { font-size: 84px; line-height: 80px; }
+  .calendar:not(.finding) .newest time b { font-size: 63px; line-height: 80px; }
+  .calendar:not(.finding) .newest .deck { margin-top: 4px; }
+  .calendar:not(.finding) .newest .writing-min { margin-top: 7px; }
+  .newest { margin-top: 16px; }
+
+  .finding .month h2 { grid-column: 2; }
+  .finding .newest { margin: 0; }
+}
+
+@media (min-width: 1400px) {
+  .essays { --notes: 448px; }
+  .deck { font-size: 17px; }
+  .calendar:not(.finding) h2 { margin-left: -8px; font-size: 168px; line-height: 144px; }
+  .calendar:not(.finding) h2 span { margin-left: -16px; }
+  .ivy { top: 216px; height: calc(100% - 256px); }
+}
+
+@media (min-width: 1200px) {
+  .month-index { position: fixed; right: 0; top: 50%; margin: 0; transform: translateY(-50%); background: none; border: 0; }
+  .month-index ul { display: block; padding: 0; }
+  .month-index span { display: none; }
+  .month-index a { width: 52px; margin-top: -2px; padding: 9px 0 9px 10px; background: var(--paper); border: 2px solid var(--line); border-right: 0; font-size: 17px; }
+  .month-index a:hover { text-decoration: none; border-color: var(--ink); position: relative; }
+  .month-index a[aria-current] { background: var(--feast); border-color: var(--feast); color: var(--paper); text-decoration: none; }
+}
+
+/* a deck unfolds whole on a slip laid over the lines below: nothing moves, its first line
+   least of all. The keyboard opens it, and a pointer where there is one: a touch screen
+   would spend its first tap on it. Two boxes, one behind the lead, one under it */
+@media (min-width: 1200px) {
+  .days:not(.newest) > li:has(h3 a:focus-visible) { --slip: block; --deck: var(--ink); z-index: 3; }
+  .deck { z-index: 2; color: var(--deck, var(--muted)); pointer-events: none; }
+  .calendar:not(.finding) .days:not(.newest) .rest,
+  .calendar:not(.finding) .days:not(.newest) .deck:has(.rest)::before { display: var(--slip, none); position: absolute; left: -16px; right: 4px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px var(--shade); }
+  .calendar:not(.finding) .days:not(.newest) .deck:has(.rest)::before { content: ""; z-index: -1; top: -12px; bottom: 0; border-bottom: 0; }
+  .calendar:not(.finding) .days:not(.newest) .rest { top: 100%; padding: 0 14px 10px; border-top: 0; }
+  .calendar.shut li { --slip: none !important; }   /* Escape puts the slip away */
+}
+@media (min-width: 1200px) and (hover: hover) {
+  .writing-row:hover h3 a { text-decoration: underline 2px; text-underline-offset: 6px; }
+  .days:not(.newest) > li:hover { --slip: block; --deck: var(--ink); z-index: 4; }
+}

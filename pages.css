@@ -1,0 +1,70 @@
+/* pages.css: the About page, the 404, and the frame round an experiment. */
+
+/* ---------- Nim holds up a leaf of black vellum, in either theme ---------- */
+.held { padding-top: 16px; }
+.held-nim { position: relative; z-index: 1; width: 240px; margin: 0 auto -17px; left: -14px; }
+.vellum {
+  --paper: #0e0f18; --surface: #171927; --ink: #ece4cf; --muted: #aaa28d; --line: #2d3147;
+  --gold: #dcb456; --lapis: #93adee; --rubric: #ec8064; --title: #e3bd5e;
+  --stem: #8f8a78; --leaf: #d9a93a; --leaf-hi: #fbe9a4; --leaf-lo: #8a6318;
+  --lapis-fill: #3757ad; --lapis-hi: #9db6f2; --rubric-fill: #c2452c; --rubric-hi: #f0a184;
+  --rose: #c98a86; --green: #7d9a63;
+  position: relative; width: calc(100% - 16px); max-width: 944px; margin: 0 auto; padding: calc(var(--strip) + 16px) 24px calc(var(--strip) + 24px);
+  background: var(--paper); color: var(--ink); border: 2px solid var(--leaf-lo);
+}
+:root[data-theme="dark"] .vellum { --paper: #171927; }
+.vellum h1 { color: var(--title); }
+.vellum > p { margin-top: 24px; hyphens: auto; }
+.vellum strong { font: 42px/40px var(--black); color: var(--rubric); margin-right: 6px; }
+.vellum canvas { position: absolute; left: 0; width: 100%; height: var(--strip); }
+.vellum-border { top: 0; }
+.vellum-foot { bottom: 0; }
+.vellum a { text-decoration-color: var(--gold); }
+.held-note { max-width: 32em; margin: 20px auto 0; padding: 0 20px; color: var(--muted); font-size: 17px; text-align: center; text-wrap: balance; }
+
+/* the last paragraph narrows to a point, as colophons do */
+.taper { margin-top: 48px; text-align: center; color: var(--title); font: 42px/44px var(--black); }
+.taper strong { margin: 0; }
+
+/* the 404 card: nothing on it but the news */
+.lost .vellum { max-width: 640px; padding: 40px 24px 44px; }
+.lost .vellum > p { text-align: left; text-wrap: balance; }
+
+@media (min-width: 700px) {
+  .held-nim { width: 400px; margin-bottom: -29px; left: -24px; }
+  .vellum { padding: 136px 144px 152px; font-size: 21px; }
+  .vellum > p { text-align: justify; }
+  .vellum .vellum-border { height: 100%; }
+  .vellum .vellum-foot { display: none; }
+  .taper::before, .taper p::before { content: ""; float: left; width: 36%; height: 264px; shape-outside: polygon(0 44px, 100% 100%, 0 100%); }
+  .taper p::before { float: right; shape-outside: polygon(100% 44px, 100% 100%, 0 100%); }
+  .lost .vellum { padding: 72px 64px 80px; }
+}
+@media (min-width: 960px) { .taper::before, .taper p::before { height: 176px; } }
+@media (max-height: 500px) { .held { padding-top: 2px; } .held-nim { width: 80px; margin-bottom: -6px; left: -5px; } .vellum h1 { font-size: 42px; line-height: 42px; } }   /* a phone held sideways: the words come first */
+
+/* ---------- view.html: one thin bar, then the world ---------- */
+.view { overflow: hidden; }
+.view .site-header { width: auto; height: 56px; padding: 0 20px; flex-wrap: nowrap; }
+.view .site-nav, .view .rss-link, .view .wordmark { display: none; }
+.view .header-actions { margin: 0 0 7px auto; }
+.view .brand-nim { width: 44px; height: 50px; margin: 0 0 -5px; }
+.view-head { position: absolute; z-index: 11; inset: 0 84px auto 80px; height: 54px; display: flex; align-items: center; gap: 24px; pointer-events: none; }
+.view-head h1 { flex: 1; min-width: 0; font-size: 42px; line-height: 50px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view-links { display: flex; gap: 20px; }
+.view-links a { pointer-events: auto; min-height: 44px; padding: 0; border: 0; }
+.view-links a:hover { text-decoration: underline; }
+.view-stage { position: fixed; inset: 56px 0 0; }
+#view-frame { display: block; width: 100%; height: 100%; border: 0; }
+.view-missing { height: 100%; overflow: auto; padding: 16px 20px 40px; }
+.view-missing ul { padding-left: 20px; }
+@media (max-width: 699px) {
+  .view .site-header { height: 48px; }
+  .view .brand-nim { width: 36px; height: 41px; }
+  /* Nim is the way home here, and the bar stays one line */
+  .view .header-actions, .view-links a[href="index.html"] { display: none; }
+  .view-head { inset: 0 12px auto 62px; height: 46px; gap: 10px; }
+  .view-head h1 { font: 700 17px/24px var(--text); }
+  .view-links { gap: 12px; }
+  .view-stage { top: 48px; }
+}

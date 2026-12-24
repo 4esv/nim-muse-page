@@ -61,6 +61,7 @@
     font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1; letter-spacing: -0.035em;
   }
   .top p { margin: 0; max-width: 34rem; color: var(--dim); font-size: 0.9375rem; line-height: 1.55; }
+  .top p a { color: var(--gold); }
   .controls { bottom: var(--s-5); left: var(--gutter); display: flex; gap: var(--s-3); align-items: center; }
   .controls .chip { --fill: rgba(21, 21, 27, 0.8); min-height: 40px; color: var(--bone); letter-spacing: 0.08em; }
   .controls .chip:hover { --edge: var(--gold); color: var(--gold); }
@@ -171,7 +172,7 @@
       motes.push({
         x: Math.random() * W, y: Math.random() * H,
         s: Math.random() < 0.8 ? 2 : 3,
-        v: 0.1 + Math.random() * 0.3,
+        v: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.1 + Math.random() * 0.3,
         o: 0.05 + Math.random() * 0.14
       });
     }

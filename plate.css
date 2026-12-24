@@ -1,0 +1,132 @@
+/* plate.css: one weekly piece. The pieces carry their own markup and inline
+   styles (Nim copies the latest to make the next); grow.py stamps this sheet
+   into each head after them, and it only sets how the roles look: the picture,
+   the title on its falling edge, the haiku stepping down to the prose, the
+   field notes as a gloss in the outer margin. --w and --h, stamped too, are the
+   picture in art pixels; --px and --type are as in landscapes.css. */
+
+/* while the blackletter loads, its lines break where they will break */
+@font-face { font-family: "Jacquard stand-in"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 91%; }
+@font-face { font-family: "Jacquard stand-in 2"; src: local("Noto Serif"), local("Georgia"); size-adjust: 80%; }
+.piece-page { --black: "Jacquard 12", "Jacquard stand-in", "Jacquard stand-in 2", serif; --px: 2; --type: 42px; --big: 42px; --step: 16px; --indent: 0px; --seam: 160px; --below: 120px; --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2)); overflow-x: clip; }
+@media (min-width: 700px) { .piece-page { --big: 63px; --step: 48px; } }
+@media (min-width: 1000px) { .piece-page { --big: 84px; --step: calc(min(var(--maxw), 100vw - 2 * var(--gutter)) / 12); --indent: calc(2 * var(--step)); } }
+@media (min-width: 1176px) { .piece-page { --px: 3; --type: 63px; } }
+@media (min-width: 1765px) { .piece-page { --px: 4; --big: 126px; --below: 228px; } }
+@media (min-width: 2353px) { .piece-page { --px: 6; } }
+
+.piece { position: relative; display: grid; grid-template-columns: var(--edge) minmax(0, 1fr) var(--edge); }
+.piece > *, .piece-text > *, .nb > * { grid-column: 2; min-width: 0; }
+.piece-body, .piece-text, .nb { display: contents; }
+.nb-main, .newsline { order: 1; }
+.piece-page :is(.figcap, .more) { order: 2; }
+.nb-notes { order: 3; }
+.sources { order: 4; }
+
+/* the picture, full bleed, its last rows falling onto the page */
+.piece-page .frame { order: -1; grid-column: 1 / -1; position: relative; overflow: hidden; margin: 0 0 -132px;
+  mask: url(art/seam-fall.png) var(--slip, 0) 100% / 2048px var(--seam) repeat-x, linear-gradient(#000 0 0) 0 calc(-1 * var(--seam)) / 100% 100% no-repeat; }
+/* a tall picture keeps its whole pixels and loses rows, so that its title is on the first screen */
+.piece-page .frame { --tall: calc(var(--h, 196) * var(--px) * 1px); --ground: 0px; --room: calc(max(320px, 100svh - var(--below)) - var(--ground)); --cut: .6; height: calc(min(var(--tall), var(--room)) + var(--ground)); }
+.piece-page .frame img { width: 100%; height: var(--tall); margin: min(0px, calc((var(--room) - var(--tall)) * var(--cut))) 0 0; object-fit: cover; object-position: var(--x, 50%) 50%; }
+@media (max-width: 1175px) {
+  /* a window: the picture slides sideways behind it, and starts at its subject */
+  .pan .frame { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .pan .frame img { width: max(100%, calc(var(--w, 588) * var(--px) * 1px)); max-width: none; }
+}
+
+.frame:focus-visible { outline-offset: -8px; }
+
+/* these two have their subject on the ground: let the ground go further down,
+   so the falling edge takes the ground and not the lander or the well */
+.piece-page .frame:has([src*="week-10"]) { --ground: 88px; --cut: 1; background: #596567; }
+.piece-page .frame:has([src*="week-13"]) { --ground: 88px; --cut: 1; background: #5a3a2c; }
+
+/* strips of the page, laid over that edge */
+.piece-page :is(.weeklabel, .piece-title, .haiku p) { position: relative; z-index: 2; width: fit-content; max-width: 100%; background: var(--paper); }
+.piece-page .weeklabel { margin: 0 0 0 -14px; padding: 6px 14px; font: 400 19px/28px var(--text); text-transform: lowercase; color: var(--rubric); }
+.piece-page .piece-title { margin: 0 0 0 -14px; padding: 2px 14px 6px; font: var(--big)/1 var(--black); letter-spacing: 0; color: var(--rubric); }
+
+/* the haiku is the hinge: three steps down, and the prose hangs from the last */
+.piece-page .haiku { margin: 32px 0 0 -14px; padding: 0; border: 0; }
+.piece-page .haiku p { padding: 2px 14px; font: var(--type)/1.1 var(--black); color: var(--title); }
+.piece-page .haiku p:nth-child(2) { margin-left: var(--step); }
+.piece-page .haiku p:nth-child(3) { margin-left: calc(2 * var(--step)); }
+.piece-page .weeklabel + .piece-body .haiku { margin-top: 0; }
+
+/* ---------- prose ---------- */
+.nb-main { margin-top: 56px; padding-left: var(--indent); }
+.piece-page .nb-main > p { max-width: 34em; margin: 0 0 1em; font-size: 20px; line-height: 1.6; }
+.piece-page .nb-main > p:first-child::first-letter { float: left; margin: 8px 12px 0 0; font: 126px/84px var(--black); color: var(--lapis); }
+.piece-page sup { line-height: 0; font-size: 14px; }
+.piece-page sup + sup { margin-left: .3em; }
+.piece-page .nb-main sup a { color: var(--rubric); }
+/* a finger gets one line of height and 16px to each side; two notes share the gap between them */
+@media (max-width: 999px), (pointer: coarse) {
+  .piece-page sup { font-size: 15px; }
+  .piece-page sup + sup { margin-left: 18px; }
+  .piece-page sup a { position: relative; }
+  .piece-page sup a::after { content: ""; position: absolute; inset: -5px -16px; }
+  .piece-page sup:has(+ sup) a::after { right: -9px; }
+  .piece-page sup + sup a::after { left: -9px; }
+}
+
+/* what it could mean, numbered in red as a scribe would */
+.piece-page .readings { margin: 32px 0; max-width: 680px; }
+.piece-page .readings li { max-width: none; min-height: 44px; margin: 0 0 20px; padding-left: 56px; font-size: 20px; line-height: 1.55; }
+.piece-page .readings li::before { content: counter(rd); top: 0; font: 42px/36px var(--black); letter-spacing: 0; color: var(--rubric); }
+.piece-page .readings b { font-weight: 700; }
+.piece-page blockquote { margin: 8px 0; font-style: italic; }
+
+.piece-page .more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px !important; }
+.newsline + .more { margin-left: var(--indent); }
+
+/* ---------- the gloss ---------- */
+.piece-page .figcap { max-width: 36em; margin: 40px 0 0; font: 400 15px/1.5 var(--text); letter-spacing: .03em; color: var(--muted); }
+.piece-page :is(.nb-notes, .newsline) { position: relative; margin-top: 200px; padding: 24px; border: 0; background: var(--surface); }
+/* Nim holds it up: the fists close over its top edge */
+:is(.nb-notes, .newsline)::before { content: ""; position: absolute; right: 24px; bottom: calc(100% - 11px); width: 142px; height: 160px; background: url(art/nim-cut-s.webp); }
+.piece-page :is(.nb-notes, .sources) h2 { margin: 0 0 12px; font: 42px/42px var(--black); letter-spacing: 0; text-transform: lowercase; color: var(--title); }
+.piece-page .nb-notes dt { margin: 14px 0 0; font: italic 400 17px/1.4 var(--text); letter-spacing: 0; text-transform: lowercase; color: var(--rubric); }
+.piece-page .nb-notes dd { font-size: 17px; line-height: 1.4; }
+.piece-page .sources { max-width: none; margin-top: 72px; padding-left: var(--indent); }
+.piece-page .sources ol { max-width: 40em; padding-left: 1.5em; font-size: 17px; line-height: 1.5; }
+.piece-page .sources li { margin-bottom: 8px; }
+.piece-page .sources li::marker { color: var(--rubric); }
+.piece-page :target { background: var(--surface); }
+
+/* ---------- diagrams: a second leaf, tipped in ---------- */
+.piece-page .diagram { max-width: 736px; margin: 40px -28px; padding: 28px; border: 0; background: var(--surface); }
+.piece-page .diagram h3 { margin: 0 0 20px; font: 700 16px/1.4 var(--text); letter-spacing: .04em; color: var(--ink); }
+.piece-page .diagram button { min-height: 44px; padding: 8px 14px; font: 700 15px/1.2 var(--text); letter-spacing: .03em; border: 2px solid var(--line); }
+.piece-page .diagram button:hover { border-color: var(--ink); }
+.piece-page .diagram button[aria-pressed="true"] { border-color: var(--gold); }
+.piece-page .diagram-note { max-width: 36em; font-size: 17px !important; line-height: 1.45; }
+.piece-page .diagram svg { shape-rendering: crispEdges; overflow: visible; }
+.piece-page .diagram svg text { font-family: var(--text); letter-spacing: .02em; }
+.piece-page .tsub { text-transform: lowercase; }
+.piece-page .atomlabel { fill: var(--ink); }
+.piece-page .phos.hot ~ .atomlabel { fill: var(--paper); }
+.piece-page :is(.blabel, .bval, .axis, .ends, .seg, .pos) { font: 400 15px/1.35 var(--text); letter-spacing: .02em; }
+
+@media (max-width: 699px) {
+  .piece-page .nb-main > p, .piece-page .readings li { font-size: 19px; }
+  .piece-page .diagram { margin: 32px calc(-1 * var(--gutter)); padding: 24px var(--gutter); }
+  /* the drawings shrink on a phone; their lettering does not */
+  .piece-page .plan text { font-size: 20px; letter-spacing: 0; }
+  .piece-page :is(.timeline, .bond) text { font-size: 12.5px; letter-spacing: 0; }
+  .piece-page .timeline .tlabel, .piece-page .tring ~ .tsub { font-size: 10.5px; }
+}
+
+@media (min-width: 1000px) {
+  .piece { grid-template-columns: var(--edge) minmax(0, 1fr) 264px var(--edge); grid-template-rows: auto auto auto auto 1fr auto; }
+  .piece-page :is(.weeklabel, .piece-title, .haiku) { grid-column: 2 / 4; }
+  .piece-page .haiku { grid-row: 4; }
+  .piece-page .figcap { grid-area: 4 / 3; margin-top: 48px; }
+  .nb-main { grid-area: 4 / 2 / 6; }
+  .haiku ~ .nb .nb-main { grid-area: 5 / 2; }
+  .piece-page .nb-notes { grid-area: 5 / 3; align-self: start; margin-top: 176px; }
+  .piece-page .newsline { grid-area: 4 / 3 / 6; align-self: start; margin-top: 208px; }
+  .newsline + .more { grid-area: 5 / 2; align-self: start; }
+  .sources { grid-row: 6; }
+}

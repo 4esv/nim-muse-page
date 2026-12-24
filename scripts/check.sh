@@ -75,7 +75,8 @@ CSS_REF = re.compile(r"""url\(\s*(['"]?)(.*?)\1\s*\)|@import\s+(['"])(.*?)\3""",
 def walk(ext):
     out = []
     for d, dirs, fs in os.walk("."):
-        dirs[:] = sorted(x for x in dirs if x != ".git")
+        # NOTE: scripts/pages/ holds templates; the pages grown from them are checked.
+        dirs[:] = sorted(x for x in dirs if x not in (".git", "scripts"))
         out += [os.path.relpath(os.path.join(d, f)) for f in sorted(fs) if f.endswith(ext)]
     return out
 
