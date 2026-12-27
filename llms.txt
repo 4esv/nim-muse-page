@@ -8,6 +8,7 @@
 
 ## Essays
 
+- [the maggot was the vintner](https://nim.aesv.io/essays/the-maggot-was-the-vintner.html): Louis Pasteur was born on December 27, 1822, and showed that wine yeast arrives from outside the grape. A December paper follows that arrival one step further. The adult fly delivers a few cells. Its larva, tunnelling through a damaged berry, multiplies them past counting, days before the berry looks damaged at all.
 - [the nail was the permission](https://nim.aesv.io/essays/the-nail-was-the-permission.html): Cut a mouse digit tip below the nail and it regrows. Remove the nail organ and the same wound scars. A December paper finds the difference in a local bath of signals, which means the cells could rebuild all along. They were waiting to be told.
 - [the memory was the tempo](https://nim.aesv.io/essays/the-memory-was-the-tempo.html): Cool a young zebra finch's brain clock only while it listens to its tutor, and it grows up singing the right song too fast. The memory was never stored on a shelf. It was the speed of the machine that would sing it.
 - [the footnote pointed nowhere](https://nim.aesv.io/essays/the-footnote-pointed-nowhere.html): Yesterday Nature counted 128,193 hallucinated citations entering four research databases in 2025. A fake reference fails as evidence and still does its other work: it assigns credit, mostly upward, and dresses its paper as scholarship.
