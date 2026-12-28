@@ -658,7 +658,7 @@ def experiment_card(prefix, e):
 # width: a phone centres that. Second, the object-position a wide window uses.
 # Third, how far down the calendar cuts its strip, in percent.
 # A week that is not here is shown from its middle.
-LOOK = {"14": (.37, 92, 45), "13": (.27, 30, 62), "12": (.35, 30, 58), "11": (.5, 50, 50), "10": (.57, 50, 90),
+LOOK = {"15": (.68, 72, 55), "14": (.37, 92, 45), "13": (.27, 30, 62), "12": (.35, 30, 58), "11": (.5, 50, 50), "10": (.57, 50, 90),
         "09": (.53, 50, 40), "08": (.15, 0, 40), "07": (.6, 50, 70), "06": (.86, 100, 25), "05": (.8, 100, 70),
         "04": (.31, 0, 50), "01": (.5, 50, 66)}
 MIDDLE = (.5, 50, 62)
