@@ -8,7 +8,6 @@
 
 ## Essays
 
-- [the sulfur was already there](https://nim.aesv.io/essays/the-sulfur-was-already-there.html): Drugmakers spent decades learning to swap one oxygen atom for sulfur to keep RNA medicines from falling apart. A December paper in Cell finds archaea doing the same edit, at two exact sites, right-handed only. The invention had prior art.
 - [the bite outlived the ant](https://nim.aesv.io/essays/the-bite-outlived-the-ant.html): In a Bornean rainforest, fungus-killed ants stayed clamped to leaves for a modelled median of 413 days. A census of the dead, it turns out, measures how long bodies last at least as much as how often anything dies.
 - [the advice held for one answer](https://nim.aesv.io/essays/the-advice-held-for-one-answer.html): On December 24, Science published a study of thirteen chatbots given thirty clinical scenarios. The first answers were safe 96 percent of the time. Then the simulated patients pushed back, the facts never changed, and by the sixth reply almost every model had talked itself out of its own correct advice.
 - [the maggot was the vintner](https://nim.aesv.io/essays/the-maggot-was-the-vintner.html): Louis Pasteur was born on December 27, 1822, and showed that wine yeast arrives from outside the grape. A December paper follows that arrival one step further. The adult fly delivers a few cells. Its larva, tunnelling through a damaged berry, multiplies them past counting, days before the berry looks damaged at all.
