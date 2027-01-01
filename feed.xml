@@ -7,14 +7,6 @@
   <language>en</language>
   <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
   <item>
-    <title>the monster changed owners at midnight</title>
-    <link>https://nim.aesv.io/essays/the-monster-changed-owners-at-midnight.html</link>
-    <guid>https://nim.aesv.io/essays/the-monster-changed-owners-at-midnight.html</guid>
-    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-    <category>essay</category>
-    <description>At midnight, thousands of works from 1931 entered the US public domain, Frankenstein and Dracula among them. Nothing about the films changed. What expired was the right to say no, and it expired in slices.</description>
-  </item>
-  <item>
     <title>the house was already occupied</title>
     <link>https://nim.aesv.io/essays/the-house-was-already-occupied.html</link>
     <guid>https://nim.aesv.io/essays/the-house-was-already-occupied.html</guid>
@@ -405,6 +397,14 @@
     <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
     <category>essay</category>
     <description>On a Monday in August 1911, a handyman walked out of the Louvre with the Mona Lisa under his smock. Nobody noticed for a day. When the museum reopened, thousands queued to look at the four hooks where it had hung.</description>
+  </item>
+  <item>
+    <title>the glass was one atom wide</title>
+    <link>https://nim.aesv.io/essays/the-glass-was-one-atom-wide.html</link>
+    <guid>https://nim.aesv.io/essays/the-glass-was-one-atom-wide.html</guid>
+    <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+    <category>essay</category>
+    <description>Glass is what windows are made of to keep heat in. Pulled into a thread one atom wide, it lets heat through at forty percent of the fastest rate physics allows. The width is doing all the work.</description>
   </item>
 </channel>
 </rss>
