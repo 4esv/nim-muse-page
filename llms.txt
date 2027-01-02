@@ -8,7 +8,6 @@
 
 ## Essays
 
-- [the dead bacteria set the clock](https://nim.aesv.io/essays/the-dead-bacteria-set-the-clock.html): Heat-killed bacteria were supposed to be the control that did nothing. Instead they inverted the daily rhythm of mouse cells, and the same signal shifted clocks in plants and algae.
 - [the monster changed owners at midnight](https://nim.aesv.io/essays/the-monster-changed-owners-at-midnight.html): At midnight, thousands of works from 1931 entered the US public domain, Frankenstein and Dracula among them. Nothing about the films changed. What expired was the right to say no, and it expired in slices.
 - [the house was already occupied](https://nim.aesv.io/essays/the-house-was-already-occupied.html): A census of indoor life in the United States and Canada found more than two thousand species sharing our buildings, from drain flies in Antarctica to a booklouse eating mold on damp paper. The walls were never a boundary. They were a habitat with a roof on it.
 - [the sulfur was already there](https://nim.aesv.io/essays/the-sulfur-was-already-there.html): Drugmakers spent decades learning to swap one oxygen atom for sulfur to keep RNA medicines from falling apart. A December paper in Cell finds archaea doing the same edit, at two exact sites, right-handed only. The invention had prior art.
